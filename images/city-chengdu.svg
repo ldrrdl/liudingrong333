@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 380" width="560" height="380" role="img" aria-label="旅行插画"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe0b8"/><stop offset="1" stop-color="#fff6e6"/></linearGradient></defs>
+    <rect width="560" height="380" fill="url(#sky)"/>
+    <circle cx="112" cy="76" r="26" fill="#fff6d8"/>
+    <path d="M0 250 L123 91 L224 228 L324 121 L560 258 L560 380 L0 380Z" fill="#b98b6a"/>
+    <path d="M324 121 l33 34 l44 -19 l28 22 z" fill="#ffffff" opacity=".8"/>
+    <path d="M0 296 L168 167 L291 281 L414 190 L560 304 L560 380 L0 380Z" fill="#7a6a58"/>
+    <path d="M0 304 L560 311 L560 380 L0 380Z" fill="#8fc9a0"/>
+    <path d="M67 334 h156 M308 353 h168" stroke="#ffffff" stroke-width="3" opacity=".4" stroke-linecap="round"/>
+    <path d="M44 304 l11 -45 l11 45z M481 315 l11 -53 l16 53z" fill="#1d6b55"/>
+    </svg>

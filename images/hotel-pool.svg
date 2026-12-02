@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" width="560" height="360" role="img" aria-label="旅行插画"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8e0f7"/><stop offset="1" stop-color="#e8f8ff"/></linearGradient><linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#43c6e7"/><stop offset="1" stop-color="#187bb5"/></linearGradient></defs>
+    <rect width="560" height="360" fill="url(#sky)"/>
+    <circle cx="436" cy="64" r="28" fill="#fff6bf"/>
+    <rect y="151" width="560" height="208" fill="url(#water)"/>
+    <path d="M0 201 q 56 -12 112 0 t 112 0 t 112 0 t 112 0 t 112 0" fill="none" stroke="#fff" stroke-width="4" opacity=".5"/>
+    <g fill="#ffffff"><rect x="56" y="198" width="112" height="14" rx="8"/><rect x="308" y="223" width="112" height="14" rx="8"/></g>
+    <g fill="#f08a5d"><rect x="72" y="165" width="78" height="28" rx="6"/><rect x="324" y="190" width="78" height="28" rx="6"/></g>
+    </svg>

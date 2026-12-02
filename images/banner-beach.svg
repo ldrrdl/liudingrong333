@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460" role="img" aria-label="旅行插画"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cd2f5"/><stop offset="1" stop-color="#d7f3ff"/></linearGradient><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1596d8"/><stop offset="1" stop-color="#54c8e8"/></linearGradient></defs>
+    <rect width="1200" height="460" fill="url(#sky)"/>
+    <circle cx="912" cy="110" r="41" fill="#fff3c4" opacity=".92"/>
+    <circle cx="912" cy="110" r="59" fill="#fff3c4" opacity=".24"/>
+    <path d="M0 253 Q 240 230 504 257 T 1200 243 L1200 460 L0 460Z" fill="url(#sea)"/>
+    <path d="M0 303 q 96 -10 192 0 t 192 0 t 192 0 t 192 0 t 192 0" fill="none" stroke="#ffffff" stroke-width="4" opacity=".45"/>
+    <path d="M0 345 q 120 -12 240 0 t 240 0 t 240 0 t 240 0" fill="none" stroke="#ffffff" stroke-width="3" opacity=".35"/>
+    <path d="M0 358 Q 360 322 1200 368 L1200 460 L0 460Z" fill="#f7dfb2"/>
+    <path d="M144 368 q -6 -115 12 -156" stroke="#6b5b43" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M156 211 q -120 -18 -156 8 q 84 -3 156 -8 q 36 -108 144 -4 q -108 5 -144 4" fill="#2fa37a"/>
+    <path d="M156 211 q 144 -22 216 4 q -120 -4 -216 -4 q 96 2 156 12 q -108 -8 -156 -12" fill="#48c393"/>
+    </svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" width="560" height="360" role="img" aria-label="旅行插画"><defs><linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8f6f2"/><stop offset="1" stop-color="#e9eef4"/></linearGradient><linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8e7c6"/><stop offset="1" stop-color="#f4f9e8"/></linearGradient></defs>
+    <rect width="560" height="360" fill="url(#wall)"/>
+    <rect x="44" y="36" width="280" height="165" rx="6" fill="url(#win)" stroke="#ffffff" stroke-width="8"/>
+    <path d="M184 36 v165 M44 118 h280" stroke="#ffffff" stroke-width="6"/>
+    
+    <rect x="22" y="223" width="431" height="86" rx="10" fill="#ffffff"/>
+    <rect x="22" y="223" width="431" height="32" rx="8" fill="#7fb98a" opacity=".85"/>
+    <rect x="56" y="201" width="140" height="43" rx="7" fill="#e7d9c8"/>
+    <rect x="240" y="201" width="140" height="43" rx="7" fill="#e7d9c8"/>
+    <rect x="481" y="50" width="33" height="158" fill="#d7cbb8"/>
+    <circle cx="498" cy="216" r="21" fill="#7fb98a" opacity=".75"/>
+    <path d="M498 237 q -28 36 -11 64 q 22 -32 11 -64" fill="#57a67a"/>
+    </svg>
