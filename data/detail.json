@@ -1,0 +1,906 @@
+{
+  "d1": {
+    "type": "destination",
+    "id": "d1",
+    "title": "三亚旅行指南",
+    "subtitle": "碧海蓝天 · 热带天堂",
+    "image": "images/city-sanya.svg",
+    "gallery": [
+      "images/city-sanya.svg",
+      "images/banner-beach.svg",
+      "images/banner-city.svg"
+    ],
+    "price": 680,
+    "city": "三亚",
+    "intro": "三亚是一座值得慢慢品味的城市。碧海蓝天 · 热带天堂。这里既有让人流连的自然风光，也有充满烟火气的街头美食。跟随这份指南，用几天时间感受最地道的三亚。",
+    "highlights": [
+      "精选当地经典路线，少走回头路",
+      "交通、住宿与门票一站式规划",
+      "真实游客评价，避坑更安心"
+    ],
+    "features": [
+      "最佳旅行季节：春秋两季",
+      "建议游玩天数：3 至 5 天",
+      "人均预算：约 680 元起"
+    ],
+    "reviews": [
+      {
+        "user": "旅行的猫",
+        "score": 5,
+        "text": "按照攻略走下来非常顺畅，景色比想象中还美！"
+      },
+      {
+        "user": "小饼干",
+        "score": 4,
+        "text": "路线安排合理，就是周末人会稍微多一些。"
+      }
+    ]
+  },
+  "d2": {
+    "type": "destination",
+    "id": "d2",
+    "title": "成都旅行指南",
+    "subtitle": "熊猫故里 · 慢生活",
+    "image": "images/city-chengdu.svg",
+    "gallery": [
+      "images/city-chengdu.svg",
+      "images/banner-beach.svg",
+      "images/banner-city.svg"
+    ],
+    "price": 420,
+    "city": "成都",
+    "intro": "成都是一座值得慢慢品味的城市。熊猫故里 · 慢生活。这里既有让人流连的自然风光，也有充满烟火气的街头美食。跟随这份指南，用几天时间感受最地道的成都。",
+    "highlights": [
+      "精选当地经典路线，少走回头路",
+      "交通、住宿与门票一站式规划",
+      "真实游客评价，避坑更安心"
+    ],
+    "features": [
+      "最佳旅行季节：春秋两季",
+      "建议游玩天数：3 至 5 天",
+      "人均预算：约 420 元起"
+    ],
+    "reviews": [
+      {
+        "user": "旅行的猫",
+        "score": 5,
+        "text": "按照攻略走下来非常顺畅，景色比想象中还美！"
+      },
+      {
+        "user": "小饼干",
+        "score": 4,
+        "text": "路线安排合理，就是周末人会稍微多一些。"
+      }
+    ]
+  },
+  "d3": {
+    "type": "destination",
+    "id": "d3",
+    "title": "厦门旅行指南",
+    "subtitle": "海上花园 · 文艺之城",
+    "image": "images/city-xiamen.svg",
+    "gallery": [
+      "images/city-xiamen.svg",
+      "images/banner-beach.svg",
+      "images/banner-city.svg"
+    ],
+    "price": 530,
+    "city": "厦门",
+    "intro": "厦门是一座值得慢慢品味的城市。海上花园 · 文艺之城。这里既有让人流连的自然风光，也有充满烟火气的街头美食。跟随这份指南，用几天时间感受最地道的厦门。",
+    "highlights": [
+      "精选当地经典路线，少走回头路",
+      "交通、住宿与门票一站式规划",
+      "真实游客评价，避坑更安心"
+    ],
+    "features": [
+      "最佳旅行季节：春秋两季",
+      "建议游玩天数：3 至 5 天",
+      "人均预算：约 530 元起"
+    ],
+    "reviews": [
+      {
+        "user": "旅行的猫",
+        "score": 5,
+        "text": "按照攻略走下来非常顺畅，景色比想象中还美！"
+      },
+      {
+        "user": "小饼干",
+        "score": 4,
+        "text": "路线安排合理，就是周末人会稍微多一些。"
+      }
+    ]
+  },
+  "d4": {
+    "type": "destination",
+    "id": "d4",
+    "title": "北京旅行指南",
+    "subtitle": "古都风韵 · 文化之旅",
+    "image": "images/city-beijing.svg",
+    "gallery": [
+      "images/city-beijing.svg",
+      "images/banner-beach.svg",
+      "images/banner-city.svg"
+    ],
+    "price": 560,
+    "city": "北京",
+    "intro": "北京是一座值得慢慢品味的城市。古都风韵 · 文化之旅。这里既有让人流连的自然风光，也有充满烟火气的街头美食。跟随这份指南，用几天时间感受最地道的北京。",
+    "highlights": [
+      "精选当地经典路线，少走回头路",
+      "交通、住宿与门票一站式规划",
+      "真实游客评价，避坑更安心"
+    ],
+    "features": [
+      "最佳旅行季节：春秋两季",
+      "建议游玩天数：3 至 5 天",
+      "人均预算：约 560 元起"
+    ],
+    "reviews": [
+      {
+        "user": "旅行的猫",
+        "score": 5,
+        "text": "按照攻略走下来非常顺畅，景色比想象中还美！"
+      },
+      {
+        "user": "小饼干",
+        "score": 4,
+        "text": "路线安排合理，就是周末人会稍微多一些。"
+      }
+    ]
+  },
+  "d5": {
+    "type": "destination",
+    "id": "d5",
+    "title": "杭州旅行指南",
+    "subtitle": "西湖烟雨 · 江南诗意",
+    "image": "images/city-hangzhou.svg",
+    "gallery": [
+      "images/city-hangzhou.svg",
+      "images/banner-beach.svg",
+      "images/banner-city.svg"
+    ],
+    "price": 390,
+    "city": "杭州",
+    "intro": "杭州是一座值得慢慢品味的城市。西湖烟雨 · 江南诗意。这里既有让人流连的自然风光，也有充满烟火气的街头美食。跟随这份指南，用几天时间感受最地道的杭州。",
+    "highlights": [
+      "精选当地经典路线，少走回头路",
+      "交通、住宿与门票一站式规划",
+      "真实游客评价，避坑更安心"
+    ],
+    "features": [
+      "最佳旅行季节：春秋两季",
+      "建议游玩天数：3 至 5 天",
+      "人均预算：约 390 元起"
+    ],
+    "reviews": [
+      {
+        "user": "旅行的猫",
+        "score": 5,
+        "text": "按照攻略走下来非常顺畅，景色比想象中还美！"
+      },
+      {
+        "user": "小饼干",
+        "score": 4,
+        "text": "路线安排合理，就是周末人会稍微多一些。"
+      }
+    ]
+  },
+  "d6": {
+    "type": "destination",
+    "id": "d6",
+    "title": "上海旅行指南",
+    "subtitle": "魔都夜色 · 摩登都市",
+    "image": "images/city-shanghai.svg",
+    "gallery": [
+      "images/city-shanghai.svg",
+      "images/banner-beach.svg",
+      "images/banner-city.svg"
+    ],
+    "price": 610,
+    "city": "上海",
+    "intro": "上海是一座值得慢慢品味的城市。魔都夜色 · 摩登都市。这里既有让人流连的自然风光，也有充满烟火气的街头美食。跟随这份指南，用几天时间感受最地道的上海。",
+    "highlights": [
+      "精选当地经典路线，少走回头路",
+      "交通、住宿与门票一站式规划",
+      "真实游客评价，避坑更安心"
+    ],
+    "features": [
+      "最佳旅行季节：春秋两季",
+      "建议游玩天数：3 至 5 天",
+      "人均预算：约 610 元起"
+    ],
+    "reviews": [
+      {
+        "user": "旅行的猫",
+        "score": 5,
+        "text": "按照攻略走下来非常顺畅，景色比想象中还美！"
+      },
+      {
+        "user": "小饼干",
+        "score": 4,
+        "text": "路线安排合理，就是周末人会稍微多一些。"
+      }
+    ]
+  },
+  "g1": {
+    "type": "guide",
+    "id": "g1",
+    "title": "三亚海岛慢游指南：把五天过成夏天",
+    "subtitle": "作者 旅行研究社 · 发布于 2026-11-18",
+    "image": "images/guide-sanya.svg",
+    "gallery": [
+      "images/guide-sanya.svg",
+      "images/banner-city.svg",
+      "images/banner-mountain.svg"
+    ],
+    "price": 0,
+    "city": "全国",
+    "intro": "这是一份由资深旅行者撰写的原创攻略，记录了行程中真实的交通、住宿、餐饮体验，并整理了容易被忽略的小细节，希望能让每一次出发都更从容。",
+    "highlights": [
+      "每日行程详细拆解，时间松紧适中",
+      "标注真实消费与交通接驳方式",
+      "附赠本地人才知道的小众路线"
+    ],
+    "features": [
+      "阅读时长：约 8 分钟",
+      "适合人群：自由行新手",
+      "关键词：美食、摄影、慢旅行"
+    ],
+    "reviews": [
+      {
+        "user": "在路上",
+        "score": 5,
+        "text": "写得非常细致，照着玩完全不用再做功课了。"
+      },
+      {
+        "user": "阿栗",
+        "score": 5,
+        "text": "收藏了，下次出行就按这个路线安排！"
+      }
+    ]
+  },
+  "g2": {
+    "type": "guide",
+    "id": "g2",
+    "title": "成都美食地图：本地人私藏的 12 家小店",
+    "subtitle": "作者 吃在路上 · 发布于 2026-11-12",
+    "image": "images/guide-chengdu.svg",
+    "gallery": [
+      "images/guide-chengdu.svg",
+      "images/banner-city.svg",
+      "images/banner-mountain.svg"
+    ],
+    "price": 0,
+    "city": "全国",
+    "intro": "这是一份由资深旅行者撰写的原创攻略，记录了行程中真实的交通、住宿、餐饮体验，并整理了容易被忽略的小细节，希望能让每一次出发都更从容。",
+    "highlights": [
+      "每日行程详细拆解，时间松紧适中",
+      "标注真实消费与交通接驳方式",
+      "附赠本地人才知道的小众路线"
+    ],
+    "features": [
+      "阅读时长：约 8 分钟",
+      "适合人群：自由行新手",
+      "关键词：美食、摄影、慢旅行"
+    ],
+    "reviews": [
+      {
+        "user": "在路上",
+        "score": 5,
+        "text": "写得非常细致，照着玩完全不用再做功课了。"
+      },
+      {
+        "user": "阿栗",
+        "score": 5,
+        "text": "收藏了，下次出行就按这个路线安排！"
+      }
+    ]
+  },
+  "g3": {
+    "type": "guide",
+    "id": "g3",
+    "title": "厦门鼓浪屿三日行，写给第一次去的你",
+    "subtitle": "作者 海岛日记 · 发布于 2026-11-05",
+    "image": "images/guide-xiamen.svg",
+    "gallery": [
+      "images/guide-xiamen.svg",
+      "images/banner-city.svg",
+      "images/banner-mountain.svg"
+    ],
+    "price": 0,
+    "city": "全国",
+    "intro": "这是一份由资深旅行者撰写的原创攻略，记录了行程中真实的交通、住宿、餐饮体验，并整理了容易被忽略的小细节，希望能让每一次出发都更从容。",
+    "highlights": [
+      "每日行程详细拆解，时间松紧适中",
+      "标注真实消费与交通接驳方式",
+      "附赠本地人才知道的小众路线"
+    ],
+    "features": [
+      "阅读时长：约 8 分钟",
+      "适合人群：自由行新手",
+      "关键词：美食、摄影、慢旅行"
+    ],
+    "reviews": [
+      {
+        "user": "在路上",
+        "score": 5,
+        "text": "写得非常细致，照着玩完全不用再做功课了。"
+      },
+      {
+        "user": "阿栗",
+        "score": 5,
+        "text": "收藏了，下次出行就按这个路线安排！"
+      }
+    ]
+  },
+  "g4": {
+    "type": "guide",
+    "id": "g4",
+    "title": "上海周末 citywalk：梧桐区散步路线",
+    "subtitle": "作者 城市漫游者 · 发布于 2026-10-28",
+    "image": "images/guide-shanghai.svg",
+    "gallery": [
+      "images/guide-shanghai.svg",
+      "images/banner-city.svg",
+      "images/banner-mountain.svg"
+    ],
+    "price": 0,
+    "city": "全国",
+    "intro": "这是一份由资深旅行者撰写的原创攻略，记录了行程中真实的交通、住宿、餐饮体验，并整理了容易被忽略的小细节，希望能让每一次出发都更从容。",
+    "highlights": [
+      "每日行程详细拆解，时间松紧适中",
+      "标注真实消费与交通接驳方式",
+      "附赠本地人才知道的小众路线"
+    ],
+    "features": [
+      "阅读时长：约 8 分钟",
+      "适合人群：自由行新手",
+      "关键词：美食、摄影、慢旅行"
+    ],
+    "reviews": [
+      {
+        "user": "在路上",
+        "score": 5,
+        "text": "写得非常细致，照着玩完全不用再做功课了。"
+      },
+      {
+        "user": "阿栗",
+        "score": 5,
+        "text": "收藏了，下次出行就按这个路线安排！"
+      }
+    ]
+  },
+  "h1": {
+    "type": "hotel",
+    "id": "h1",
+    "title": "三亚亚龙湾海景度假酒店",
+    "subtitle": "亚龙湾国家旅游度假区",
+    "image": "images/hotel-sea.svg",
+    "gallery": [
+      "images/hotel-sea.svg",
+      "images/hotel-pool.svg",
+      "images/hotel-night.svg"
+    ],
+    "price": 899,
+    "city": "三亚",
+    "intro": "面朝南海，推窗即见一线海景，步行 3 分钟到达私人沙滩。酒店评分 4.9 分，累计 3286 条真实住客点评。",
+    "highlights": [
+      "海景房",
+      "私人沙滩",
+      "含双早",
+      "免费 Wi-Fi",
+      "24 小时前台"
+    ],
+    "features": [
+      "入住时间：14:00 后",
+      "退房时间：12:00 前",
+      "支持在线预订与到店付款"
+    ],
+    "reviews": [
+      {
+        "user": "海风",
+        "score": 5,
+        "text": "房间干净整洁，视野很棒，下次还会选择这里。"
+      },
+      {
+        "user": " wanderer",
+        "score": 4,
+        "text": "位置不错，早餐种类再多一点就更好了。"
+      }
+    ]
+  },
+  "h2": {
+    "type": "hotel",
+    "id": "h2",
+    "title": "三亚海棠湾亲子温泉酒店",
+    "subtitle": "海棠湾免税店旁",
+    "image": "images/hotel-pool.svg",
+    "gallery": [
+      "images/hotel-pool.svg",
+      "images/hotel-pool.svg",
+      "images/hotel-night.svg"
+    ],
+    "price": 1260,
+    "city": "三亚",
+    "intro": "专为亲子家庭打造，室内儿童乐园与露天温泉让孩子尽情玩耍。酒店评分 4.8 分，累计 2140 条真实住客点评。",
+    "highlights": [
+      "亲子乐园",
+      "温泉",
+      "免费停车",
+      "免费 Wi-Fi",
+      "24 小时前台"
+    ],
+    "features": [
+      "入住时间：14:00 后",
+      "退房时间：12:00 前",
+      "支持在线预订与到店付款"
+    ],
+    "reviews": [
+      {
+        "user": "海风",
+        "score": 5,
+        "text": "房间干净整洁，视野很棒，下次还会选择这里。"
+      },
+      {
+        "user": " wanderer",
+        "score": 4,
+        "text": "位置不错，早餐种类再多一点就更好了。"
+      }
+    ]
+  },
+  "h3": {
+    "type": "hotel",
+    "id": "h3",
+    "title": "成都太古里设计感公寓",
+    "subtitle": "锦江区中纱帽街",
+    "image": "images/hotel-city.svg",
+    "gallery": [
+      "images/hotel-city.svg",
+      "images/hotel-pool.svg",
+      "images/hotel-night.svg"
+    ],
+    "price": 458,
+    "city": "成都",
+    "intro": "位于市中心商圈，步行可达太古里与春熙路，交通十分便利。酒店评分 4.7 分，累计 1682 条真实住客点评。",
+    "highlights": [
+      "地铁口",
+      "可做饭",
+      "商圈",
+      "免费 Wi-Fi",
+      "24 小时前台"
+    ],
+    "features": [
+      "入住时间：14:00 后",
+      "退房时间：12:00 前",
+      "支持在线预订与到店付款"
+    ],
+    "reviews": [
+      {
+        "user": "海风",
+        "score": 5,
+        "text": "房间干净整洁，视野很棒，下次还会选择这里。"
+      },
+      {
+        "user": " wanderer",
+        "score": 4,
+        "text": "位置不错，早餐种类再多一点就更好了。"
+      }
+    ]
+  },
+  "h4": {
+    "type": "hotel",
+    "id": "h4",
+    "title": "厦门鼓浪屿海景民宿",
+    "subtitle": "鼓浪屿内厝澳路",
+    "image": "images/hotel-home.svg",
+    "gallery": [
+      "images/hotel-home.svg",
+      "images/hotel-pool.svg",
+      "images/hotel-night.svg"
+    ],
+    "price": 568,
+    "city": "厦门",
+    "intro": "老别墅改造的文艺民宿，露台可眺望鹭江与厦门岛夜景。酒店评分 4.8 分，累计 973 条真实住客点评。",
+    "highlights": [
+      "海岛",
+      "文艺",
+      "海景阳台",
+      "免费 Wi-Fi",
+      "24 小时前台"
+    ],
+    "features": [
+      "入住时间：14:00 后",
+      "退房时间：12:00 前",
+      "支持在线预订与到店付款"
+    ],
+    "reviews": [
+      {
+        "user": "海风",
+        "score": 5,
+        "text": "房间干净整洁，视野很棒，下次还会选择这里。"
+      },
+      {
+        "user": " wanderer",
+        "score": 4,
+        "text": "位置不错，早餐种类再多一点就更好了。"
+      }
+    ]
+  },
+  "h5": {
+    "type": "hotel",
+    "id": "h5",
+    "title": "上海外滩江景精品酒店",
+    "subtitle": "黄浦区中山东一路",
+    "image": "images/hotel-night.svg",
+    "gallery": [
+      "images/hotel-night.svg",
+      "images/hotel-pool.svg",
+      "images/hotel-night.svg"
+    ],
+    "price": 1088,
+    "city": "上海",
+    "intro": "坐拥外滩一线江景，夜晚可欣赏陆家嘴璀璨天际线。酒店评分 4.9 分，累计 4052 条真实住客点评。",
+    "highlights": [
+      "江景",
+      "行政酒廊",
+      "近地铁",
+      "免费 Wi-Fi",
+      "24 小时前台"
+    ],
+    "features": [
+      "入住时间：14:00 后",
+      "退房时间：12:00 前",
+      "支持在线预订与到店付款"
+    ],
+    "reviews": [
+      {
+        "user": "海风",
+        "score": 5,
+        "text": "房间干净整洁，视野很棒，下次还会选择这里。"
+      },
+      {
+        "user": " wanderer",
+        "score": 4,
+        "text": "位置不错，早餐种类再多一点就更好了。"
+      }
+    ]
+  },
+  "h6": {
+    "type": "hotel",
+    "id": "h6",
+    "title": "杭州西湖庭院式酒店",
+    "subtitle": "西湖区北山街",
+    "image": "images/hotel-garden.svg",
+    "gallery": [
+      "images/hotel-garden.svg",
+      "images/hotel-pool.svg",
+      "images/hotel-night.svg"
+    ],
+    "price": 658,
+    "city": "杭州",
+    "intro": "白墙黛瓦的江南庭院，距西湖步行仅 5 分钟，静谧宜人。酒店评分 4.7 分，累计 1356 条真实住客点评。",
+    "highlights": [
+      "西湖边",
+      "园林",
+      "含双早",
+      "免费 Wi-Fi",
+      "24 小时前台"
+    ],
+    "features": [
+      "入住时间：14:00 后",
+      "退房时间：12:00 前",
+      "支持在线预订与到店付款"
+    ],
+    "reviews": [
+      {
+        "user": "海风",
+        "score": 5,
+        "text": "房间干净整洁，视野很棒，下次还会选择这里。"
+      },
+      {
+        "user": " wanderer",
+        "score": 4,
+        "text": "位置不错，早餐种类再多一点就更好了。"
+      }
+    ]
+  },
+  "h7": {
+    "type": "hotel",
+    "id": "h7",
+    "title": "北京胡同文化主题酒店",
+    "subtitle": "东城区南锣鼓巷",
+    "image": "images/hotel-courtyard.svg",
+    "gallery": [
+      "images/hotel-courtyard.svg",
+      "images/hotel-pool.svg",
+      "images/hotel-night.svg"
+    ],
+    "price": 728,
+    "city": "北京",
+    "intro": "住在老北京四合院里，体验原汁原味的胡同生活。酒店评分 4.6 分，累计 880 条真实住客点评。",
+    "highlights": [
+      "四合院",
+      "近地铁",
+      "文化体验",
+      "免费 Wi-Fi",
+      "24 小时前台"
+    ],
+    "features": [
+      "入住时间：14:00 后",
+      "退房时间：12:00 前",
+      "支持在线预订与到店付款"
+    ],
+    "reviews": [
+      {
+        "user": "海风",
+        "score": 5,
+        "text": "房间干净整洁，视野很棒，下次还会选择这里。"
+      },
+      {
+        "user": " wanderer",
+        "score": 4,
+        "text": "位置不错，早餐种类再多一点就更好了。"
+      }
+    ]
+  },
+  "h8": {
+    "type": "hotel",
+    "id": "h8",
+    "title": "青岛海边轻奢公寓",
+    "subtitle": "市南区香港中路",
+    "image": "images/hotel-sea.svg",
+    "gallery": [
+      "images/hotel-sea.svg",
+      "images/hotel-pool.svg",
+      "images/hotel-night.svg"
+    ],
+    "price": 328,
+    "city": "青岛",
+    "intro": "紧邻第二海水浴场，宽敞明亮的公寓空间适合家庭出行。酒店评分 4.5 分，累计 621 条真实住客点评。",
+    "highlights": [
+      "近海边",
+      "性价比",
+      "可做饭",
+      "免费 Wi-Fi",
+      "24 小时前台"
+    ],
+    "features": [
+      "入住时间：14:00 后",
+      "退房时间：12:00 前",
+      "支持在线预订与到店付款"
+    ],
+    "reviews": [
+      {
+        "user": "海风",
+        "score": 5,
+        "text": "房间干净整洁，视野很棒，下次还会选择这里。"
+      },
+      {
+        "user": " wanderer",
+        "score": 4,
+        "text": "位置不错，早餐种类再多一点就更好了。"
+      }
+    ]
+  },
+  "p1": {
+    "type": "ticket",
+    "id": "p1",
+    "title": "三亚亚特兰蒂斯水世界",
+    "subtitle": "三亚 · 景点门票",
+    "image": "images/ticket-water.svg",
+    "gallery": [
+      "images/ticket-water.svg",
+      "images/banner-beach.svg",
+      "images/banner-city.svg"
+    ],
+    "price": 368,
+    "city": "三亚",
+    "intro": "三亚亚特兰蒂斯水世界是三亚人气很高的景点门票项目，已售出 12580 张，评分 4.9 分。",
+    "highlights": [
+      "电子票即时出票，无需排队取票",
+      "支持指定日期入园",
+      "随时退改，出行更灵活"
+    ],
+    "features": [
+      "开放时间：08:30 - 18:00",
+      "入园方式：凭二维码入园",
+      "儿童票请在景区现场购买"
+    ],
+    "reviews": [
+      {
+        "user": "欢乐一家",
+        "score": 5,
+        "text": "出票很快，现场扫码入园非常方便。"
+      },
+      {
+        "user": "小鱼",
+        "score": 4,
+        "text": "体验很好，建议避开节假日高峰。"
+      }
+    ]
+  },
+  "p2": {
+    "type": "ticket",
+    "id": "p2",
+    "title": "成都大熊猫繁育研究基地",
+    "subtitle": "成都 · 景点门票",
+    "image": "images/ticket-panda.svg",
+    "gallery": [
+      "images/ticket-panda.svg",
+      "images/banner-beach.svg",
+      "images/banner-city.svg"
+    ],
+    "price": 55,
+    "city": "成都",
+    "intro": "成都大熊猫繁育研究基地是成都人气很高的景点门票项目，已售出 20341 张，评分 4.8 分。",
+    "highlights": [
+      "电子票即时出票，无需排队取票",
+      "支持指定日期入园",
+      "随时退改，出行更灵活"
+    ],
+    "features": [
+      "开放时间：08:30 - 18:00",
+      "入园方式：凭二维码入园",
+      "儿童票请在景区现场购买"
+    ],
+    "reviews": [
+      {
+        "user": "欢乐一家",
+        "score": 5,
+        "text": "出票很快，现场扫码入园非常方便。"
+      },
+      {
+        "user": "小鱼",
+        "score": 4,
+        "text": "体验很好，建议避开节假日高峰。"
+      }
+    ]
+  },
+  "p3": {
+    "type": "ticket",
+    "id": "p3",
+    "title": "厦门鼓浪屿往返船票",
+    "subtitle": "厦门 · 船票",
+    "image": "images/ticket-ferry.svg",
+    "gallery": [
+      "images/ticket-ferry.svg",
+      "images/banner-beach.svg",
+      "images/banner-city.svg"
+    ],
+    "price": 35,
+    "city": "厦门",
+    "intro": "厦门鼓浪屿往返船票是厦门人气很高的船票项目，已售出 18902 张，评分 4.7 分。",
+    "highlights": [
+      "电子票即时出票，无需排队取票",
+      "支持指定日期入园",
+      "随时退改，出行更灵活"
+    ],
+    "features": [
+      "开放时间：08:30 - 18:00",
+      "入园方式：凭二维码入园",
+      "儿童票请在景区现场购买"
+    ],
+    "reviews": [
+      {
+        "user": "欢乐一家",
+        "score": 5,
+        "text": "出票很快，现场扫码入园非常方便。"
+      },
+      {
+        "user": "小鱼",
+        "score": 4,
+        "text": "体验很好，建议避开节假日高峰。"
+      }
+    ]
+  },
+  "p4": {
+    "type": "ticket",
+    "id": "p4",
+    "title": "上海迪士尼乐园一日票",
+    "subtitle": "上海 · 景点门票",
+    "image": "images/ticket-park.svg",
+    "gallery": [
+      "images/ticket-park.svg",
+      "images/banner-beach.svg",
+      "images/banner-city.svg"
+    ],
+    "price": 599,
+    "city": "上海",
+    "intro": "上海迪士尼乐园一日票是上海人气很高的景点门票项目，已售出 31204 张，评分 4.9 分。",
+    "highlights": [
+      "电子票即时出票，无需排队取票",
+      "支持指定日期入园",
+      "随时退改，出行更灵活"
+    ],
+    "features": [
+      "开放时间：08:30 - 18:00",
+      "入园方式：凭二维码入园",
+      "儿童票请在景区现场购买"
+    ],
+    "reviews": [
+      {
+        "user": "欢乐一家",
+        "score": 5,
+        "text": "出票很快，现场扫码入园非常方便。"
+      },
+      {
+        "user": "小鱼",
+        "score": 4,
+        "text": "体验很好，建议避开节假日高峰。"
+      }
+    ]
+  },
+  "p5": {
+    "type": "ticket",
+    "id": "p5",
+    "title": "杭州西湖游船票",
+    "subtitle": "杭州 · 玩乐",
+    "image": "images/ticket-boat.svg",
+    "gallery": [
+      "images/ticket-boat.svg",
+      "images/banner-beach.svg",
+      "images/banner-city.svg"
+    ],
+    "price": 65,
+    "city": "杭州",
+    "intro": "杭州西湖游船票是杭州人气很高的玩乐项目，已售出 8931 张，评分 4.6 分。",
+    "highlights": [
+      "电子票即时出票，无需排队取票",
+      "支持指定日期入园",
+      "随时退改，出行更灵活"
+    ],
+    "features": [
+      "开放时间：08:30 - 18:00",
+      "入园方式：凭二维码入园",
+      "儿童票请在景区现场购买"
+    ],
+    "reviews": [
+      {
+        "user": "欢乐一家",
+        "score": 5,
+        "text": "出票很快，现场扫码入园非常方便。"
+      },
+      {
+        "user": "小鱼",
+        "score": 4,
+        "text": "体验很好，建议避开节假日高峰。"
+      }
+    ]
+  },
+  "p6": {
+    "type": "ticket",
+    "id": "p6",
+    "title": "北京故宫博物院门票",
+    "subtitle": "北京 · 景点门票",
+    "image": "images/ticket-museum.svg",
+    "gallery": [
+      "images/ticket-museum.svg",
+      "images/banner-beach.svg",
+      "images/banner-city.svg"
+    ],
+    "price": 60,
+    "city": "北京",
+    "intro": "北京故宫博物院门票是北京人气很高的景点门票项目，已售出 27650 张，评分 4.9 分。",
+    "highlights": [
+      "电子票即时出票，无需排队取票",
+      "支持指定日期入园",
+      "随时退改，出行更灵活"
+    ],
+    "features": [
+      "开放时间：08:30 - 18:00",
+      "入园方式：凭二维码入园",
+      "儿童票请在景区现场购买"
+    ],
+    "reviews": [
+      {
+        "user": "欢乐一家",
+        "score": 5,
+        "text": "出票很快，现场扫码入园非常方便。"
+      },
+      {
+        "user": "小鱼",
+        "score": 4,
+        "text": "体验很好，建议避开节假日高峰。"
+      }
+    ]
+  }
+}

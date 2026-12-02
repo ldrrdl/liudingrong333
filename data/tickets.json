@@ -1,0 +1,8 @@
+[
+  { "id": "p1", "name": "三亚亚特兰蒂斯水世界", "city": "三亚", "category": "景点门票", "image": "images/ticket-water.svg", "price": 368, "score": 4.9, "sales": 12580, "tag": "亲子必玩" },
+  { "id": "p2", "name": "成都大熊猫繁育研究基地", "city": "成都", "category": "景点门票", "image": "images/ticket-panda.svg", "price": 55, "score": 4.8, "sales": 20341, "tag": "人气景点" },
+  { "id": "p3", "name": "厦门鼓浪屿往返船票", "city": "厦门", "category": "船票", "image": "images/ticket-ferry.svg", "price": 35, "score": 4.7, "sales": 18902, "tag": "限时优惠" },
+  { "id": "p4", "name": "上海迪士尼乐园一日票", "city": "上海", "category": "景点门票", "image": "images/ticket-park.svg", "price": 599, "score": 4.9, "sales": 31204, "tag": "热门" },
+  { "id": "p5", "name": "杭州西湖游船票", "city": "杭州", "category": "玩乐", "image": "images/ticket-boat.svg", "price": 65, "score": 4.6, "sales": 8931, "tag": "随买随用" },
+  { "id": "p6", "name": "北京故宫博物院门票", "city": "北京", "category": "景点门票", "image": "images/ticket-museum.svg", "price": 60, "score": 4.9, "sales": 27650, "tag": "文化之旅" }
+]

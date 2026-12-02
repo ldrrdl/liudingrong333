@@ -1,0 +1,10 @@
+[
+  { "id": "h1", "name": "三亚亚龙湾海景度假酒店", "city": "三亚", "image": "images/hotel-sea.svg", "star": 5, "price": 899, "score": 4.9, "comments": 3286, "tags": ["海景房", "私人沙滩", "含双早"], "address": "亚龙湾国家旅游度假区", "desc": "面朝南海，推窗即见一线海景，步行 3 分钟到达私人沙滩。" },
+  { "id": "h2", "name": "三亚海棠湾亲子温泉酒店", "city": "三亚", "image": "images/hotel-pool.svg", "star": 5, "price": 1260, "score": 4.8, "comments": 2140, "tags": ["亲子乐园", "温泉", "免费停车"], "address": "海棠湾免税店旁", "desc": "专为亲子家庭打造，室内儿童乐园与露天温泉让孩子尽情玩耍。" },
+  { "id": "h3", "name": "成都太古里设计感公寓", "city": "成都", "image": "images/hotel-city.svg", "star": 4, "price": 458, "score": 4.7, "comments": 1682, "tags": ["地铁口", "可做饭", "商圈"], "address": "锦江区中纱帽街", "desc": "位于市中心商圈，步行可达太古里与春熙路，交通十分便利。" },
+  { "id": "h4", "name": "厦门鼓浪屿海景民宿", "city": "厦门", "image": "images/hotel-home.svg", "star": 4, "price": 568, "score": 4.8, "comments": 973, "tags": ["海岛", "文艺", "海景阳台"], "address": "鼓浪屿内厝澳路", "desc": "老别墅改造的文艺民宿，露台可眺望鹭江与厦门岛夜景。" },
+  { "id": "h5", "name": "上海外滩江景精品酒店", "city": "上海", "image": "images/hotel-night.svg", "star": 5, "price": 1088, "score": 4.9, "comments": 4052, "tags": ["江景", "行政酒廊", "近地铁"], "address": "黄浦区中山东一路", "desc": "坐拥外滩一线江景，夜晚可欣赏陆家嘴璀璨天际线。" },
+  { "id": "h6", "name": "杭州西湖庭院式酒店", "city": "杭州", "image": "images/hotel-garden.svg", "star": 4, "price": 658, "score": 4.7, "comments": 1356, "tags": ["西湖边", "园林", "含双早"], "address": "西湖区北山街", "desc": "白墙黛瓦的江南庭院，距西湖步行仅 5 分钟，静谧宜人。" },
+  { "id": "h7", "name": "北京胡同文化主题酒店", "city": "北京", "image": "images/hotel-courtyard.svg", "star": 4, "price": 728, "score": 4.6, "comments": 880, "tags": ["四合院", "近地铁", "文化体验"], "address": "东城区南锣鼓巷", "desc": "住在老北京四合院里，体验原汁原味的胡同生活。" },
+  { "id": "h8", "name": "青岛海边轻奢公寓", "city": "青岛", "image": "images/hotel-sea.svg", "star": 3, "price": 328, "score": 4.5, "comments": 621, "tags": ["近海边", "性价比", "可做饭"], "address": "市南区香港中路", "desc": "紧邻第二海水浴场，宽敞明亮的公寓空间适合家庭出行。" }
+]

@@ -1,0 +1,26 @@
+{
+  "banners": [
+    { "id": "b1", "image": "images/banner-beach.svg", "title": "海岛度假季", "subtitle": "三亚往返机票低至 3 折，邂逅碧海蓝天", "link": "detail.html?type=guide&id=g1", "theme": "blue" },
+    { "id": "b2", "image": "images/banner-city.svg", "title": "城市漫游计划", "subtitle": "穿梭沪上街头，发现城市另一面", "link": "detail.html?type=guide&id=g4", "theme": "purple" },
+    { "id": "b3", "image": "images/banner-mountain.svg", "title": "山野徒步正当时", "subtitle": "去看雪山与湖泊，给心情放个假", "link": "detail.html?type=guide&id=g2", "theme": "green" }
+  ],
+  "destinations": [
+    { "id": "d1", "city": "三亚", "image": "images/city-sanya.svg", "price": 680, "desc": "碧海蓝天 · 热带天堂", "tag": "海岛游" },
+    { "id": "d2", "city": "成都", "image": "images/city-chengdu.svg", "price": 420, "desc": "熊猫故里 · 慢生活", "tag": "美食" },
+    { "id": "d3", "city": "厦门", "image": "images/city-xiamen.svg", "price": 530, "desc": "海上花园 · 文艺之城", "tag": "小清新" },
+    { "id": "d4", "city": "北京", "image": "images/city-beijing.svg", "price": 560, "desc": "古都风韵 · 文化之旅", "tag": "历史文化" },
+    { "id": "d5", "city": "杭州", "image": "images/city-hangzhou.svg", "price": 390, "desc": "西湖烟雨 · 江南诗意", "tag": "周边游" },
+    { "id": "d6", "city": "上海", "image": "images/city-shanghai.svg", "price": 610, "desc": "魔都夜色 · 摩登都市", "tag": "城市游" }
+  ],
+  "guides": [
+    { "id": "g1", "title": "三亚海岛慢游指南：把五天过成夏天", "image": "images/guide-sanya.svg", "author": "旅行研究社", "views": 12860, "date": "2026-11-18" },
+    { "id": "g2", "title": "成都美食地图：本地人私藏的 12 家小店", "image": "images/guide-chengdu.svg", "author": "吃在路上", "views": 9342, "date": "2026-11-12" },
+    { "id": "g3", "title": "厦门鼓浪屿三日行，写给第一次去的你", "image": "images/guide-xiamen.svg", "author": "海岛日记", "views": 7615, "date": "2026-11-05" },
+    { "id": "g4", "title": "上海周末 citywalk：梧桐区散步路线", "image": "images/guide-shanghai.svg", "author": "城市漫游者", "views": 6228, "date": "2026-10-28" }
+  ],
+  "notices": [
+    "机票频道新增低价日历功能，帮您找到更划算的出发日",
+    "酒店频道上线「亲子友好」筛选，带娃出行更省心",
+    "会员积分规则升级：每笔订单都可累积积分"
+  ]
+}

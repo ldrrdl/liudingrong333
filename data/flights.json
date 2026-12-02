@@ -1,0 +1,10 @@
+[
+  { "id": "f1", "airline": "中国南方航空", "code": "CZ6749", "from": "北京大兴", "to": "三亚凤凰", "depart": "07:20", "arrive": "11:05", "duration": "3小时45分", "price": 780, "original": 1560, "plane": "空客A330", "tag": "直飞", "seats": 5 },
+  { "id": "f2", "airline": "海南航空", "code": "HU7181", "from": "北京首都", "to": "三亚凤凰", "depart": "09:40", "arrive": "13:25", "duration": "3小时45分", "price": 890, "original": 1480, "plane": "波音787", "tag": "直飞", "seats": 3 },
+  { "id": "f3", "airline": "中国东方航空", "code": "MU5101", "from": "北京大兴", "to": "上海虹桥", "depart": "10:15", "arrive": "12:35", "duration": "2小时20分", "price": 560, "original": 1120, "plane": "空客A350", "tag": "热门", "seats": 8 },
+  { "id": "f4", "airline": "春秋航空", "code": "9C8573", "from": "北京大兴", "to": "厦门高崎", "depart": "13:05", "arrive": "16:00", "duration": "2小时55分", "price": 430, "original": 980, "plane": "空客A320", "tag": "特惠", "seats": 2 },
+  { "id": "f5", "airline": "四川航空", "code": "3U8882", "from": "北京首都", "to": "成都天府", "depart": "15:30", "arrive": "18:35", "duration": "3小时05分", "price": 620, "original": 1250, "plane": "空客A321", "tag": "直飞", "seats": 6 },
+  { "id": "f6", "airline": "吉祥航空", "code": "HO1252", "from": "北京大兴", "to": "上海浦东", "depart": "18:10", "arrive": "20:40", "duration": "2小时30分", "price": 510, "original": 1030, "plane": "波音787", "tag": "晚班机", "seats": 4 },
+  { "id": "f7", "airline": "中国国航", "code": "CA1837", "from": "北京首都", "to": "杭州萧山", "depart": "19:20", "arrive": "21:45", "duration": "2小时25分", "price": 670, "original": 1340, "plane": "空客A330", "tag": "直飞", "seats": 7 },
+  { "id": "f8", "airline": "厦门航空", "code": "MF8128", "from": "北京大兴", "to": "厦门高崎", "depart": "20:55", "arrive": "23:50", "duration": "2小时55分", "price": 480, "original": 1060, "plane": "波音737", "tag": "特惠", "seats": 9 }
+]
