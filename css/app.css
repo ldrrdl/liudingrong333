@@ -394,3 +394,244 @@ body { margin: 0; }
 .liu_app .liu_coupon { flex-basis: 92px; }
 .liu_app .liu_mine_grid b { font-size: 16px; }
 .liu_app .liu_money_grid b { font-size: 15px; }
+
+/* ================================================================
+   高精度还原覆盖层：按 1179×2362 手机截图等比换算到 375px 画布
+   ================================================================ */
+.liu_app { background: #f4f6f9; }
+.liu_tabbar { height: 56px; }
+.liu_tab_item { font-size: 9px; gap: 2px; }
+.liu_tab_icon svg, .liu_icon { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.liu_mine_top_icon svg, .liu_world_icons svg, .liu_broadcast_icon svg, .liu_mine_notice svg, .liu_vip_perks svg, .liu_order_grid svg, .liu_wallet svg, .liu_mine_five svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.liu_mine_top_icon svg { width: 18px; height: 18px; color: #33475e; }
+.liu_broadcast_icon svg { width: 16px; height: 16px; }
+
+/* 首页 */
+.liu_home_hero { height: 132px; }
+.liu_home_top { top: 9px; left: 10px; right: 10px; gap: 6px; }
+.liu_home_top .liu_search_pill { height: 32px; padding: 3px 3px 3px 12px; border-radius: 18px; }
+.liu_home_top .liu_search_pill input { font-size: 12px; }
+.liu_home_top .liu_search_pill button { height: 26px; padding: 0 12px; border-radius: 14px; font-size: 11px; }
+.liu_search_icon { font-size: 12px; color: #94a0ad; }
+.liu_home_fav { font-size: 9px; gap: 0; }
+.liu_home_fav svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 1.5; stroke-linecap: round; }
+.liu_home_hero_text { top: 42px; }
+.liu_home_hero_text strong { font-size: 30px; letter-spacing: 4px; }
+.liu_home_hero_text em { font-size: 14px; letter-spacing: 8px; margin-top: 2px; }
+.liu_home_hero_text small { font-size: 5px; letter-spacing: 1px; margin-top: 4px; }
+.liu_home_meta { bottom: 7px; left: 10px; right: 10px; font-size: 7px; }
+.liu_home_meta span { padding: 1px 4px; background: rgba(0, 0, 0, .28); }
+.liu_home_meta span:last-child { text-align: right; line-height: 1.3; }
+.liu_entry_grid { grid-template-columns: 1.42fr 1fr 1fr 1fr; margin: -13px 10px 0; padding: 5px; border-radius: 14px; }
+.liu_entry { height: 54px; font-size: 11px; gap: 1px; }
+.liu_entry b { font-size: 18px; }
+.liu_entry_main { padding: 12px 0 0 10px; }
+.liu_entry_main strong { font-size: 14px; }
+.liu_entry_main small { font-size: 8px; }
+.liu_entry_main b { font-size: 20px; right: 6px; bottom: 6px; }
+.liu_badge { font-size: 7px; padding: 1px 4px; border-radius: 0 6px 0 6px; }
+.liu_promo { height: 92px; margin: 10px 10px 0; border-radius: 12px; }
+.liu_promo_text strong { font-size: 22px; letter-spacing: 1px; }
+.liu_promo_text span { font-size: 9px; margin-top: 3px; }
+.liu_promo_round { position: absolute; right: 12px; top: 32px; width: 30px; height: 30px; border-radius: 50%; background: #ffe14a; color: #d63a1f; display: grid; place-items: center; font-size: 15px; font-weight: 900; }
+.liu_coupon_row { padding: 9px 10px 2px; gap: 6px; }
+.liu_coupon { flex: 0 0 68px; min-height: 62px; padding: 8px 3px; border-radius: 8px; }
+.liu_coupon b { font-size: 10px; }
+.liu_coupon small { font-size: 8px; margin-top: 2px; }
+.liu_coupon i { font-size: 13px; margin-top: 2px; }
+.liu_home_pair { margin: 8px 10px 0; gap: 6px; }
+.liu_photo_top { left: 8px; right: 8px; top: 6px; bottom: auto; font-size: 8px; text-align: right; }
+
+/* 行程 */
+.liu_trip_hero { height: 340px; }
+.liu_trip_tabs { top: 12px; left: 12px; right: 12px; gap: 16px; }
+.liu_trip_tabs button { font-size: 13px; }
+.liu_trip_tabs button.liu_active { font-size: 15px; }
+.liu_trip_hero_text { left: 20px; top: 112px; }
+.liu_trip_hero_text strong { font-size: 32px; letter-spacing: 3px; }
+.liu_trip_hero_text span { font-size: 13px; margin-top: 8px; }
+.liu_trip_button { margin-top: 18px; padding: 8px 20px; font-size: 12px; }
+.liu_trip_sheet { margin-top: -18px; padding: 16px 12px 20px; border-radius: 20px 20px 0 0; }
+.liu_inspire_title { margin: 0 0 12px; font-size: 16px; font-weight: 800; color: var(--liu_ink); }
+.liu_inspire_pair { gap: 8px; }
+.liu_inspire_card img { height: 200px; border-radius: 8px; }
+.liu_inspire_card p { font-size: 11px; line-height: 1.5; margin: 7px 0 0; }
+
+/* 客服 */
+.liu_service_head { height: 118px; }
+.liu_service_head_top { top: 12px; left: 10px; right: 10px; }
+.liu_service_pill { font-size: 10px; padding: 6px 10px; border-radius: 16px; }
+.liu_service_complaint { font-size: 9px; }
+.liu_service_complaint svg { width: 18px; height: 18px; fill: none; stroke: #33475e; stroke-width: 1.6; stroke-linecap: round; }
+.liu_service_complaint small { display: block; }
+.liu_service_sheet { margin-top: -14px; padding: 14px 12px 20px; }
+.liu_service_title { font-size: 17px; margin: 0 0 6px; }
+.liu_service_item { padding: 10px 0; gap: 10px; }
+.liu_service_icon { flex-basis: 34px; width: 34px; height: 34px; font-size: 17px; }
+.liu_service_item b { font-size: 13px; }
+.liu_service_item small { font-size: 10px; margin-top: 2px; }
+.liu_service_time { font-size: 10px; margin: 10px 0; }
+
+/* 看世界 */
+.liu_world_head { height: 176px; }
+.liu_world_top { top: 10px; left: 10px; right: 10px; gap: 8px; }
+.liu_world_top span { font-size: 10px; }
+.liu_world_top strong { font-size: 17px; letter-spacing: 1px; }
+.liu_world_top .liu_world_city i { font-style: normal; }
+.liu_world_icons { gap: 6px; }
+.liu_world_icons i { width: 26px; height: 26px; }
+.liu_world_icons svg { width: 15px; height: 15px; color: #fff; }
+.liu_world_search { left: 10px; right: 10px; bottom: 10px; }
+.liu_world_search .liu_search_pill { height: 34px; padding-left: 12px; }
+.liu_world_search .liu_search_pill input { font-size: 12px; }
+.liu_app_section_title { margin: 14px 10px 8px; font-size: 16px; }
+.liu_chip_row { padding: 0 10px 4px; gap: 6px; }
+.liu_chip { min-width: 88px; height: 44px; padding: 6px 9px; font-size: 11px; border-radius: 8px; }
+.liu_chip small { font-size: 8px; }
+.liu_world_grid { grid-template-columns: 1.06fr 1fr 1fr; grid-auto-rows: 152px; gap: 6px; margin: 8px 10px 0; }
+.liu_world_card.liu_big { grid-row: span 2; }
+.liu_world_card.liu_big img { height: 100%; }
+.liu_world_card_label { left: 6px; right: 6px; bottom: 8px; padding: 4px 6px; font-size: 10px; }
+.liu_world_card:not(.liu_big) { display: flex; flex-direction: column; background: #fff; }
+.liu_world_thumb { height: 88px; overflow: hidden; }
+.liu_world_thumb img { width: 100%; height: 100%; object-fit: cover; }
+.liu_world_info { padding: 5px 6px; }
+.liu_world_info b { display: block; font-size: 11px; color: var(--liu_ink); }
+.liu_world_info small { display: block; margin-top: 2px; font-size: 8px; color: var(--liu_gray); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.liu_dots { margin: 9px 0 5px; }
+.liu_broadcast { margin: 8px 10px; padding: 9px 10px; border-radius: 8px; font-size: 11px; gap: 6px; }
+.liu_broadcast b { font-size: 11px; }
+.liu_broadcast_text { font-size: 10px; }
+.liu_broadcast_more { font-size: 14px; color: #98a2ae; }
+.liu_world_promo { height: 108px; margin: 0 10px; border-radius: 8px; }
+.liu_world_promo_text { left: 10px; top: 12px; font-size: 15px; }
+.liu_world_promo_text small { font-size: 7px; }
+.liu_world_add { width: 40px; height: 40px; font-size: 24px; bottom: 64px; right: 12px; }
+
+/* 我的 */
+.liu_mine_head { padding: 10px 12px 12px; height: 96px; }
+.liu_mine_top { display: flex; justify-content: flex-end; gap: 12px; }
+.liu_mine_user { gap: 9px; margin-top: 8px; }
+.liu_mine_user img { width: 50px; height: 50px; border: 2px solid #fff; }
+.liu_mine_info b { font-size: 14px; }
+.liu_mine_info small { font-size: 9px; }
+.liu_student_card { padding: 4px 7px; border-radius: 14px; font-size: 8px; }
+.liu_student_card b { font-size: 10px; }
+.liu_vip { margin: 10px 10px 0; padding: 10px 12px 0; border-radius: 12px; }
+.liu_vip_main { display: flex; justify-content: space-between; align-items: flex-start; }
+.liu_vip strong { font-size: 17px; }
+.liu_vip_perks { gap: 6px; margin: 8px 0 10px; font-size: 9px; }
+.liu_vip_perks span { display: inline-flex; align-items: center; gap: 2px; }
+.liu_vip_perks svg { width: 11px; height: 11px; }
+.liu_crown svg { width: 48px; height: 42px; fill: #4aa3d8; stroke: #2b7fb8; stroke-width: 2; }
+.liu_vip_foot { margin: 0 -12px; padding: 8px 12px; background: rgba(255, 255, 255, .45); border-radius: 0 0 12px 12px; font-size: 9px; }
+.liu_mine_card { margin: 10px; padding: 12px 6px; border-radius: 12px; }
+.liu_mine_grid b { font-size: 15px; }
+.liu_mine_grid small { font-size: 10px; }
+.liu_order_grid { display: grid; grid-template-columns: repeat(5, 1fr); text-align: center; padding: 12px 4px; }
+.liu_order_grid a { display: flex; flex-direction: column; align-items: center; gap: 5px; color: #5d6c7e; }
+.liu_order_grid svg { width: 22px; height: 22px; }
+.liu_order_grid .liu_order_last { position: relative; color: #16c2b3; }
+.liu_order_last svg { color: #16c2b3; }
+.liu_order_last::before { content: ""; position: absolute; left: -8px; top: 2px; bottom: 2px; width: 1px; background: #e8edf3; }
+.liu_order_grid small, .liu_mine_five small { font-size: 9px; }
+.liu_mine_notice { margin: 0 10px 10px; padding: 9px 10px; font-size: 10px; }
+.liu_mine_notice svg { width: 16px; height: 16px; }
+.liu_money_grid { display: grid; grid-template-columns: repeat(5, 1fr); text-align: center; }
+.liu_money_grid b { font-size: 13px; }
+.liu_money_grid small { font-size: 8px; line-height: 1.35; }
+.liu_wallet { color: #16c2b3; }
+.liu_wallet svg { width: 22px; height: 22px; }
+.liu_wallet small { display: block; margin-top: 4px; font-size: 9px; color: #16c2b3; }
+.liu_mine_five { display: grid; grid-template-columns: repeat(5, 1fr); text-align: center; padding-bottom: 18px; }
+.liu_mine_five a { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.liu_mine_five svg { width: 22px; height: 22px; color: #687687; }
+.liu_page_dot { grid-column: 1 / -1; position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); width: 16px; height: 3px; border-radius: 2px; background: #16c2b3; }
+.liu_photo_mine_text { position: absolute; left: 8px; top: 10px; color: #fff; font-size: 13px; font-weight: 900; line-height: 1.2; text-shadow: 0 2px 6px rgba(0, 0, 0, .35); }
+
+/* ================================================================
+   高精度还原第三轮：按原图逐区块校对后的最终覆盖
+   ================================================================ */
+/* 首页：左上角品牌字样与底部左右角标 */
+.liu_home_brand {
+  position: absolute; left: 10px; top: 46px; z-index: 2;
+  color: #fff; font-size: 8px; font-weight: 700; letter-spacing: .4px;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, .6);
+}
+.liu_home_brand i { font-style: normal; opacity: .75; margin: 0 2px; }
+.liu_home_meta { display: flex; justify-content: space-between; align-items: flex-end; }
+.liu_home_meta span { font-size: 7px; padding: 1px 5px; background: rgba(0, 0, 0, .32); }
+.liu_home_meta span:last-child { text-align: right; line-height: 1.2; }
+
+/* 首页：第一列 3 个大入口 + 右侧 3×3 小入口 */
+.liu_entry_grid {
+  display: grid; grid-template-columns: 1.14fr 1fr 1fr 1fr;
+  grid-auto-rows: 76px; margin: -12px 10px 0; padding: 5px;
+  border-radius: 14px; overflow: hidden;
+}
+.liu_entry {
+  height: auto; min-width: 0; gap: 2px; font-size: 11px;
+  border-right: 1px solid #fff; border-bottom: 1px solid #fff;
+}
+.liu_entry_main {
+  grid-column: 1; justify-content: flex-start; align-items: flex-start;
+  padding: 18px 0 0 12px; border-right: 2px solid #fff;
+}
+.liu_entry_main strong { font-size: 19px; line-height: 1.15; }
+.liu_entry_main small { font-size: 10px; margin-top: 2px; opacity: .95; }
+.liu_entry_main b {
+  position: absolute; right: 4px; top: 50%; bottom: auto;
+  transform: translateY(-50%); font-size: 34px; opacity: .95;
+}
+.liu_entry:not(.liu_entry_main) b { font-size: 25px; }
+.liu_entry:not(.liu_entry_main) span { font-size: 11px; }
+.liu_entry:nth-child(4), .liu_entry:nth-child(8), .liu_entry:nth-child(12) { border-right: 0; }
+.liu_entry:nth-child(10), .liu_entry:nth-child(11), .liu_entry:nth-child(12) { border-bottom: 0; }
+.liu_badge { font-size: 8px; padding: 1px 5px; }
+
+/* 行程：双卡片与下方露出的第二行 */
+.liu_inspire_card img { height: 220px; border-radius: 8px; }
+.liu_inspire_card p { font-size: 12px; line-height: 1.5; min-height: 36px; }
+.liu_inspire_extra { margin-top: 6px; }
+.liu_inspire_mini {
+  display: flex; align-items: center; gap: 4px;
+  font-size: 9px; color: #5c6878; min-height: 46px;
+}
+.liu_inspire_mini small { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.liu_inspire_mini > span { margin-left: auto; color: #98a2ae; flex-shrink: 0; }
+.liu_mini_avatar {
+  flex: 0 0 18px; width: 18px; height: 18px; border-radius: 50%;
+  background: #26313f; border: 1px solid #fff;
+}
+.liu_mini_avatar_blue { background: #79b8e8; }
+
+/* 客服：头图人物靠左，气泡右移，白色面板提前 */
+.liu_service_head { height: 108px; }
+.liu_service_pill { margin-left: 62px; font-size: 11px; }
+.liu_service_sheet { margin-top: -35px; padding: 20px 12px 20px; }
+.liu_service_title { font-size: 18px; }
+
+/* 看世界：卡片网格压到原图比例，活动小字修正 */
+.liu_world_grid { grid-auto-rows: 112px; }
+.liu_world_thumb { height: 68px; }
+.liu_world_promo { height: 92px; }
+.liu_world_promo_text { top: 8px; font-size: 14px; }
+.liu_world_promo_text small { font-size: 7px; margin-top: 4px; }
+.liu_world_promo_badge {
+  position: absolute; left: 50%; top: 0; transform: translateX(-50%);
+  padding: 2px 12px; border-radius: 0 0 10px 10px;
+  background: linear-gradient(90deg, #ff8a4c, #f64a30);
+  color: #fff6c8; font-size: 9px; font-weight: 800; letter-spacing: 1px;
+}
+.liu_world_add { bottom: 58px; }
+
+/* 我的：底部左侧卡片中英双语文字 */
+.liu_photo_mine_text {
+  left: 14px; top: 8px; color: #1b2733; font-size: 9px;
+  line-height: 1.3; text-shadow: none;
+}
+.liu_photo_mine_cn {
+  position: absolute; left: 16px; top: 30px; color: #ffd400;
+  font-size: 21px; font-weight: 900; letter-spacing: 1px;
+  text-shadow: 0 2px 4px rgba(90, 70, 0, .18);
+}

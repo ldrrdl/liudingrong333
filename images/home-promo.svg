@@ -1,7 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 351 122" width="351" height="122" role="img" aria-label="旅行插画"><defs><linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a4c"/><stop offset="0.55" stop-color="#f64a30"/><stop offset="1" stop-color="#d72f2b"/></linearGradient></defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 351 122" width="351" height="122" role="img" aria-label="旅行插画"><defs><linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a54"/><stop offset="0.5" stop-color="#f64a30"/><stop offset="1" stop-color="#cf2b2b"/></linearGradient></defs>
     <rect width="351" height="122" fill="url(#red)"/>
-    <circle cx="175" cy="61" r="58" fill="#ffd76a" opacity=".22"/>
-    <g fill="#ffd76a" opacity=".9"><rect x="35" y="36" width="46" height="46" rx="6"/><rect x="273" y="26" width="56" height="56" rx="6"/></g>
-    <path d="M35 36 h46 M115 36 v46 M273 26 h56 M340 26 v56" stroke="#f04b34" stroke-width="7"/>
-    <g fill="#ffe9a8" opacity=".75"><circle cx="84" cy="97" r="12"/><circle cx="266" cy="95" r="12"/></g>
+    <circle cx="175" cy="61" r="56" fill="#ffd76a" opacity=".2"/>
+    <g fill="#ffd76a" opacity=".9"><rect x="21" y="29" width="40" height="40" rx="6"/><rect x="287" y="21" width="46" height="46" rx="6"/></g>
+    <path d="M21 29 h40 M91 29 v40 M287 21 h46 M336 21 v46" stroke="#f04b34" stroke-width="6"/>
+    <g fill="#ffe9a8" opacity=".7"><circle cx="70" cy="95" r="10"/><circle cx="266" cy="92" r="10"/></g>
+    <g fill="#fff6d8" opacity=".85"><circle cx="42" cy="14" r="2"/><circle cx="126" cy="9" r="2"/><circle cx="224" cy="12" r="2"/></g>
     </svg>

@@ -1,11 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 375 340" width="375" height="340" role="img" aria-label="旅行插画"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#62c4f2"/><stop offset="1" stop-color="#ffe3ad"/></linearGradient><linearGradient id="field" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8c46c"/><stop offset="1" stop-color="#b98b3c"/></linearGradient></defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 375 340" width="375" height="340" role="img" aria-label="旅行插画"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6bc8f4"/><stop offset="0.55" stop-color="#c8e3e0"/><stop offset="1" stop-color="#ffe0a6"/></linearGradient><linearGradient id="field" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8c86e"/><stop offset="1" stop-color="#a87834"/></linearGradient><filter id="sun" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="12"/></filter></defs>
     <rect width="375" height="340" fill="url(#sky)"/>
-    <circle cx="262" cy="54" r="26" fill="#fff3c1"/>
-    <path d="M0 163 Q105 115 206 170 T375 156 L375 340 L0 340Z" fill="#8bbd72"/>
-    <path d="M0 210 Q112 176 375 224 L375 340 L0 340Z" fill="url(#field)"/>
-    <path d="M135 340 Q165 251 225 221" fill="none" stroke="#f6e6c0" stroke-width="16"/>
-    <g fill="#e8892b"><circle cx="45" cy="108" r="52"/><circle cx="90" cy="85" r="46"/><circle cx="337" cy="102" r="58"/><circle cx="292" cy="81" r="44"/></g>
-    <g fill="#a8561e"><rect x="37" y="115" width="9" height="108"/><rect x="330" y="108" width="10" height="118"/></g>
-    <path d="M232 340 L292 244 L352 340Z" fill="#f2a45c"/>
-    <path d="M292 244 L292 340" stroke="#8a5326" stroke-width="3"/>
+    <circle cx="277" cy="47" r="34" fill="#fff4c8" filter="url(#sun)"/>
+    <circle cx="277" cy="47" r="18" fill="#fff7d8"/>
+    <path d="M0 142 Q112 102 232 149 T375 136 L375 340 L0 340Z" fill="#7fb277" opacity=".7"/>
+    <path d="M0 190 Q105 149 225 197 T375 176 L375 340 L0 340Z" fill="url(#field)"/>
+    <path d="M75 340 Q142 244 202 231" fill="none" stroke="#f4e3b8" stroke-width="13" opacity=".9"/>
+    <path d="M202 231 Q262 251 337 340" fill="none" stroke="#f4e3b8" stroke-width="13" opacity=".9"/>
+    <g fill="#a8561e"><rect x="30" y="102" width="7" height="102"/><rect x="337" y="95" width="8" height="108"/><rect x="105" y="115" width="6" height="88"/></g>
+    <g fill="#e8912f" opacity=".95">
+      <circle cx="30" cy="88" r="34"/><circle cx="75" cy="71" r="28"/>
+      <circle cx="337" cy="85" r="38"/><circle cx="292" cy="64" r="30"/>
+      <circle cx="105" cy="102" r="24"/>
+    </g>
+    <g fill="#ffc65a" opacity=".6"><circle cx="45" cy="74" r="16"/><circle cx="322" cy="68" r="18"/></g>
+    <path d="M232 340 L300 258 L367 340Z" fill="#f2a45c"/>
+    <path d="M300 258 L300 340" stroke="#8a5326" stroke-width="3"/>
+    <path d="M300 258 L236 340" stroke="#fff0c8" stroke-width="2" opacity=".8"/>
+    <g fill="#fff6cc" opacity=".55"><circle cx="135" cy="68" r="3"/><circle cx="187" cy="54" r="2"/><circle cx="240" cy="81" r="3"/></g>
     </svg>

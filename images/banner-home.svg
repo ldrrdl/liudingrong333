@@ -1,9 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 375 250" width="375" height="250" role="img" aria-label="旅行插画"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8b46c"/><stop offset="0.45" stop-color="#d77e73"/><stop offset="1" stop-color="#5b4b7a"/></linearGradient><linearGradient id="rock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6c4d50"/><stop offset="1" stop-color="#241f35"/></linearGradient></defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 375 250" width="375" height="250" role="img" aria-label="旅行插画"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8bb72"/><stop offset="0.42" stop-color="#d47870"/><stop offset="1" stop-color="#4a3a67"/></linearGradient><linearGradient id="rock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c5d61"/><stop offset="1" stop-color="#1e1a2c"/></linearGradient><filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="12"/></filter></defs>
     <rect width="375" height="250" fill="url(#sky)"/>
-    <circle cx="247" cy="80" r="32" fill="#ffe6a8" opacity=".85"/>
-    <path d="M0 145 L67 70 L142 150 L217 90 L375 155 L375 250 L0 250Z" fill="#7a5a68" opacity=".7"/>
-    <path d="M0 180 L82 112 L168 190 L262 125 L375 185 L375 250 L0 250Z" fill="url(#rock)"/>
-    <path d="M7 250 L67 155 L127 250Z" fill="#1e1b2d"/>
-    <g fill="#191827"><circle cx="292" cy="115" r="8"/><path d="M292 130 l-9 34 l5 3 l8 -20 l8 20 l5 -3z"/><path d="M285 145 l-16 20 l4 4 l18 -14z"/></g>
-    <path d="M247 80 L356 165" stroke="#ffe5a8" stroke-width="14" opacity=".14"/>
+    <circle cx="270" cy="70" r="40" fill="#ffe8b4" opacity=".9" filter="url(#glow)"/>
+    <circle cx="270" cy="70" r="17" fill="#fff4d2"/>
+    <path d="M0 130 L56 55 L127 140 L195 75 L270 145 L375 85 L375 250 L0 250Z" fill="#9a6f70" opacity=".55"/>
+    <path d="M0 170 L60 95 L142 180 L217 110 L292 175 L375 125 L375 250 L0 250Z" fill="url(#rock)" opacity=".95"/>
+    <path d="M0 205 L45 145 L112 250 L0 250Z" fill="#1d1a2c"/>
+    <path d="M157 250 L217 155 L270 250Z" fill="#272036"/>
+    <path d="M217 155 L270 250 L232 250Z" fill="#15131f" opacity=".6"/>
+    <g fill="#15131f">
+      <circle cx="292" cy="115" r="4"/>
+      <path d="M292 127 l-5 16 l3 2 l4 -9 l4 9 l3 -2z"/>
+      <rect x="283" y="132" width="10" height="12" rx="4"/>
+      <path d="M285 165 l-4 12 h4 l2 -8 l2 8 h4 l-4 -12z"/>
+    </g>
+    <path d="M270 70 L375 175" stroke="#ffe5a8" stroke-width="18" opacity=".12"/>
+    <g fill="#fff" opacity=".18"><circle cx="45" cy="45" r="2"/><circle cx="93" cy="30" r="1.5"/><circle cx="322" cy="50" r="2"/></g>
     </svg>

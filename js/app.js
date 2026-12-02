@@ -42,10 +42,10 @@
     });
 
     // 看世界搜索：按卡片标题本地过滤
-    const worldSearch = document.getElementById('liu_world_search_btn');
+    const worldSearch = document.getElementById('liu_world_search');
     if (worldSearch) {
-      worldSearch.addEventListener('click', function () {
-        const keyword = document.getElementById('liu_world_search').value.trim();
+      worldSearch.addEventListener('input', function () {
+        const keyword = worldSearch.value.trim();
         const cards = document.querySelectorAll('.liu_world_card');
         let count = 0;
         cards.forEach(function (card) {

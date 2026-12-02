@@ -1,7 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 375 196" width="375" height="196" role="img" aria-label="旅行插画"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2a03c"/><stop offset="0.5" stop-color="#f6c98d"/><stop offset="1" stop-color="#cfe2ec"/></linearGradient></defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 375 196" width="375" height="196" role="img" aria-label="旅行插画"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4a24a"/><stop offset="0.42" stop-color="#f6c98d"/><stop offset="1" stop-color="#cfe2ec"/></linearGradient><filter id="sun" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="12"/></filter></defs>
     <rect width="375" height="196" fill="url(#sky)"/>
-    <circle cx="187" cy="82" r="34" fill="#fff1c4" opacity=".8"/>
-    <path d="M0 121 L75 58 L150 117 L232 47 L307 113 L375 70 L375 196 L0 196Z" fill="#6e7d8c" opacity=".7"/>
-    <path d="M0 148 L82 90 L168 141 L247 98 L375 152 L375 196 L0 196Z" fill="#404d5c"/>
-    <path d="M0 172 Q112 152 375 172 L375 196 L0 196Z" fill="#2d3a46"/>
+    <circle cx="187" cy="82" r="30" fill="#fff1c4" filter="url(#sun)"/>
+    <circle cx="187" cy="82" r="16" fill="#fff6d8"/>
+    <path d="M0 121 L75 50 L150 117 L232 39 L307 113 L375 66 L375 196 L0 196Z" fill="#8592a0" opacity=".55"/>
+    <path d="M0 145 L82 86 L168 141 L247 94 L375 152 L375 196 L0 196Z" fill="#4c5b69" opacity=".85"/>
+    <path d="M0 168 Q112 145 232 168 T375 164 L375 196 L0 196Z" fill="#2e3a46"/>
+    <g fill="none" stroke="#fff" stroke-width="2" opacity=".6"><path d="M67 58 q8 -6 16 0 q8 -6 16 0"/><path d="M262 43 q7 -5 14 0 q7 -5 14 0"/></g>
     </svg>

@@ -1,11 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 140" width="170" height="140" role="img" aria-label="旅行插画"><defs><linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e4dc"/><stop offset="1" stop-color="#cfc9c2"/></linearGradient></defs>
     <rect width="170" height="140" fill="url(#wall)"/>
-    <rect x="13" y="14" width="142" height="58" fill="#cabfb3"/>
-    <rect x="20" y="19" width="64" height="47" fill="#8fa7b5"/>
-    <circle cx="51" cy="43" r="16" fill="#fff0cf" opacity=".8"/>
-    <rect x="98" y="22" width="47" height="42" fill="#b9a99a"/>
-    <g fill="#d8d2c9"><ellipse cx="61" cy="89" rx="34" ry="10"/><ellipse cx="118" cy="98" rx="30" ry="9"/></g>
-    <g fill="#9a7b63"><rect x="57" y="91" width="5" height="28"/><rect x="115" y="99" width="5" height="22"/></g>
-    <g fill="#4a4a52"><circle cx="122" cy="70" r="11"/><path d="M122 77 q-18 6 -14 35 l28 0 q4 -29 -14 -35z"/></g>
-    <path d="M27 78 l14 -26 l14 26z" fill="#f7e6c8"/>
+    <rect x="10" y="8" width="149" height="61" fill="#cabfb3"/>
+    <rect x="17" y="14" width="68" height="50" fill="#8fa7b5"/>
+    <circle cx="51" cy="39" r="14" fill="#fff0cf" opacity=".8"/>
+    <rect x="95" y="16" width="51" height="44" fill="#b9a99a"/>
+    <g fill="#d8d2c9"><ellipse cx="61" cy="86" rx="30" ry="9"/><ellipse cx="118" cy="98" rx="26" ry="8"/></g>
+    <g fill="#9a7b63"><rect x="57" y="86" width="4" height="25"/><rect x="115" y="98" width="4" height="16"/></g>
+    <g fill="#4a4a52"><circle cx="118" cy="67" r="10"/><path d="M118 74 q-16 6 -12 32 l24 0 q4 -26 -12 -32z"/></g>
+    <path d="M27 81 l12 -24 l12 24z" fill="#f7e6c8"/>
+    <g fill="none" stroke="#fff" stroke-width="2" opacity=".7"><path d="M6 19 h57"/><path d="M88 14 h68"/></g>
     </svg>
