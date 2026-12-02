@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="去哪儿旅行网页仿制作品 - 24002120516 刘丁荣">
+  <title>订单填写 - 24002120516 刘丁荣</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- 学号：24002120516  姓名：刘丁荣 -->
+<header class="liu_header">
+  <div class="liu_wrap liu_header_inner">
+    <a class="liu_logo" href="index.html">
+      <img src="images/logo.svg" alt="去哪儿旅行站点标记">
+      <span class="liu_logo_text">去哪儿旅行<small>QUNAR TRAVEL</small></span>
+    </a>
+    <nav class="liu_nav">
+      <a class="liu_nav_link" href="index.html">首页</a>
+      <a class="liu_nav_link" href="flight.html">机票</a>
+      <a class="liu_nav_link" href="hotel.html">酒店</a>
+      <a class="liu_nav_link" href="train.html">火车票</a>
+      <a class="liu_nav_link" href="ticket.html">门票玩乐</a>
+      <a class="liu_nav_link" href="user.html">我的</a>
+      <a class="liu_nav_link" href="admin.html">后台管理</a>
+    </nav>
+    <div class="liu_header_actions">
+      <span class="liu_user_badge"><img src="images/avatar.svg" alt="用户头像"><span id="liu_header_user">你好，游客</span></span>
+      <a class="liu_btn liu_btn_small" href="login.html" id="liu_login_link">登录 / 注册</a>
+    </div>
+  </div>
+</header>
+<main class="liu_main">
+<div class="liu_wrap">
+  <div class="liu_crumb"><a href="index.html">首页</a> › 订单填写</div>
+  <div class="liu_form_page">
+    <form class="liu_card liu_form_card" id="liu_order_form">
+      <h2>填写订单信息</h2>
+      <div class="liu_card" id="liu_product_info" style="padding:14px;margin-bottom:18px;background:#f6faff"></div>
+      <div class="liu_form_grid">
+        <div class="liu_field"><label>联系人姓名 *</label><input id="liu_contact" placeholder="请输入真实姓名"><div class="liu_form_error" id="liu_contact_error"></div></div>
+        <div class="liu_field"><label>手机号码 *</label><input id="liu_phone" placeholder="11 位手机号码"><div class="liu_form_error" id="liu_phone_error"></div></div>
+        <div class="liu_field"><label>证件号码 *</label><input id="liu_idcard" placeholder="身份证号后 6 位即可"><div class="liu_form_error" id="liu_idcard_error"></div></div>
+        <div class="liu_field"><label>出行日期</label><input type="date" id="liu_order_date"></div>
+        <div class="liu_field"><label>出行人数 *</label><select id="liu_count"><option value="1">1 人</option><option value="2">2 人</option><option value="3">3 人</option><option value="4">4 人</option><option value="5">5 人</option></select></div>
+        <div class="liu_field"><label>备注</label><input id="liu_remark" placeholder="选填，如需要无烟房"></div>
+      </div>
+      <button class="liu_btn liu_btn_orange liu_btn_block" type="submit" id="liu_submit_order">提交订单</button>
+      <div class="liu_form_error" id="liu_form_error"></div>
+    </form>
+    <aside class="liu_card liu_order_summary">
+      <h3>费用明细</h3>
+      <div class="liu_summary_row"><span>产品名称</span><span id="liu_sum_title">—</span></div>
+      <div class="liu_summary_row"><span>单价</span><span id="liu_sum_unit">¥ 0</span></div>
+      <div class="liu_summary_row"><span>人数</span><span id="liu_sum_count">1 人</span></div>
+      <div class="liu_summary_row"><span>优惠</span><span class="liu_text_orange">新客立减 ¥ 0</span></div>
+      <div class="liu_summary_total"><span>应付总额</span><span id="liu_total_price">¥ 0</span></div>
+      <p class="liu_text_muted" style="font-size:12px;margin-top:16px">本页面为课程项目演示，提交后订单保存在本地 Mock 数据中，不会产生真实交易。</p>
+    </aside>
+  </div>
+</div>
+</main>
+<footer class="liu_footer">
+  <div class="liu_wrap liu_footer_grid">
+    <div>
+      <h4>关于去哪儿旅行</h4>
+      <p>专注机票、酒店、火车票与景点门票的一站式旅行服务。</p>
+      <p>让每一次出发都更轻松、更划算。</p>
+    </div>
+    <div>
+      <h4>快速导航</h4>
+      <p><a href="flight.html">机票预订</a></p>
+      <p><a href="hotel.html">酒店预订</a></p>
+      <p><a href="train.html">火车票查询</a></p>
+    </div>
+    <div>
+      <h4>服务支持</h4>
+      <p><a href="user.html">我的订单</a></p>
+      <p><a href="user.html">个人设置</a></p>
+      <p><a href="admin.html">后台管理</a></p>
+    </div>
+    <div>
+      <h4>原创声明</h4>
+      <p>本项目为网页设计课程作业，使用原生 HTML、CSS、JavaScript 编写。</p>
+      <p>作者：刘丁荣　学号：24002120516</p>
+    </div>
+  </div>
+  <div class="liu_footer_bottom">© 2026 去哪儿旅行网页仿制作品　|　24002120516 刘丁荣　|　仅用于课程学习展示</div>
+</footer>
+<button class="liu_back_top" title="返回顶部">↑</button>
+<script src="js/fallback-data.js"></script>
+<script src="js/api.js"></script>
+<script src="js/common.js"></script>
+
+<script src="js/order.js"></script>
+</body>
+</html>

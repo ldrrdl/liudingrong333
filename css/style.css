@@ -1,0 +1,332 @@
+/* 去哪儿旅行网页仿制项目 - 全局样式
+   作者：刘丁荣  学号：24002120516
+   所有布局选择器均以 liu_ 开头，从零编写，未使用任何框架 */
+:root {
+  --liu-primary: #1f8cf5;
+  --liu-primary-dark: #0d6fd8;
+  --liu-primary-light: #e7f2ff;
+  --liu-orange: #ff7a24;
+  --liu-green: #17b888;
+  --liu-red: #f2544b;
+  --liu-text: #22304a;
+  --liu-muted: #7282a0;
+  --liu-bg: #f4f7fc;
+  --liu-card: #ffffff;
+  --liu-border: #e5ecf6;
+  --liu-radius: 16px;
+  --liu-shadow: 0 10px 30px rgba(32, 89, 168, .08);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--liu-bg);
+  color: var(--liu-text);
+  font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+button, input, select { font-family: inherit; font-size: inherit; }
+button { cursor: pointer; }
+ul { margin: 0; padding: 0; list-style: none; }
+
+/* ---------- 通用布局 ---------- */
+.liu_wrap { width: min(1200px, calc(100% - 40px)); margin: 0 auto; }
+.liu_main { min-height: 60vh; padding-bottom: 60px; }
+.liu_section { margin-top: 42px; }
+.liu_section_head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 20px; }
+.liu_section_title { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: .5px; }
+.liu_section_sub { color: var(--liu-muted); font-size: 13px; }
+.liu_section_more { color: var(--liu-primary); font-size: 13px; }
+.liu_section_more:hover { text-decoration: underline; }
+.liu_card { background: var(--liu-card); border: 1px solid var(--liu-border); border-radius: var(--liu-radius); box-shadow: var(--liu-shadow); }
+.liu_row { display: flex; align-items: center; gap: 10px; }
+.liu_grow { flex: 1; }
+.liu_hidden { display: none !important; }
+.liu_text_orange { color: var(--liu-orange); }
+.liu_text_primary { color: var(--liu-primary); }
+.liu_text_muted { color: var(--liu-muted); }
+.liu_tag { display: inline-block; padding: 2px 9px; border-radius: 6px; background: var(--liu-primary-light); color: var(--liu-primary); font-size: 12px; }
+.liu_tag_orange { background: #fff1e6; color: var(--liu-orange); }
+.liu_empty { padding: 50px 20px; text-align: center; color: var(--liu-muted); }
+
+/* ---------- 顶部导航 ---------- */
+.liu_header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255, 255, 255, .96);
+  border-bottom: 1px solid var(--liu-border);
+  backdrop-filter: blur(10px);
+  transition: box-shadow .25s ease;
+}
+.liu_header.liu_scrolled { box-shadow: 0 6px 24px rgba(32, 89, 168, .12); }
+.liu_header_inner { height: 72px; display: flex; align-items: center; gap: 32px; }
+.liu_logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.liu_logo img { width: 42px; height: 42px; }
+.liu_logo_text { font-size: 21px; font-weight: 800; letter-spacing: -.5px; color: var(--liu-primary); }
+.liu_logo_text small { display: block; font-size: 10px; font-weight: 500; color: var(--liu-muted); letter-spacing: 1px; }
+.liu_nav { display: flex; gap: 6px; flex: 1; }
+.liu_nav_link { padding: 8px 16px; border-radius: 10px; color: var(--liu-text); font-weight: 500; transition: .2s; }
+.liu_nav_link:hover { background: var(--liu-primary-light); color: var(--liu-primary); }
+.liu_nav_link.liu_active { background: var(--liu-primary); color: #fff; }
+.liu_header_actions { display: flex; align-items: center; gap: 12px; }
+.liu_user_badge { display: flex; align-items: center; gap: 8px; color: var(--liu-muted); }
+.liu_user_badge img { width: 32px; height: 32px; border-radius: 50%; }
+.liu_btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 10px 20px; border: 1px solid transparent; border-radius: 10px;
+  background: var(--liu-primary); color: #fff; font-weight: 600;
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.liu_btn:hover { background: var(--liu-primary-dark); transform: translateY(-1px); box-shadow: 0 8px 18px rgba(31, 140, 245, .25); }
+.liu_btn:active { transform: translateY(0); }
+.liu_btn_orange { background: var(--liu-orange); }
+.liu_btn_orange:hover { background: #ea6412; box-shadow: 0 8px 18px rgba(255, 122, 36, .25); }
+.liu_btn_ghost { background: #fff; color: var(--liu-primary); border-color: var(--liu-primary); }
+.liu_btn_ghost:hover { background: var(--liu-primary-light); color: var(--liu-primary); }
+.liu_btn_light { background: var(--liu-primary-light); color: var(--liu-primary); }
+.liu_btn_light:hover { background: #d9eaff; }
+.liu_btn_small { padding: 6px 12px; border-radius: 8px; font-size: 13px; }
+.liu_btn_block { width: 100%; }
+.liu_notice_dot { width: 7px; height: 7px; border-radius: 50%; background: var(--liu-orange); }
+
+/* ---------- 页脚 ---------- */
+.liu_footer { border-top: 1px solid var(--liu-border); background: #fff; padding: 36px 0 22px; color: var(--liu-muted); }
+.liu_footer_grid { display: grid; grid-template-columns: 1.5fr repeat(3, 1fr); gap: 30px; }
+.liu_footer h4 { margin: 0 0 12px; color: var(--liu-text); font-size: 15px; }
+.liu_footer p { margin: 6px 0; font-size: 13px; }
+.liu_footer a:hover { color: var(--liu-primary); }
+.liu_footer_bottom { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--liu-border); text-align: center; font-size: 12px; }
+
+/* ---------- 首页搜索面板 ---------- */
+.liu_hero { margin-top: 24px; border-radius: 22px; overflow: hidden; box-shadow: 0 16px 40px rgba(23, 81, 168, .16); background: #dceeff; }
+.liu_banner { position: relative; height: 380px; overflow: hidden; }
+.liu_banner_slide { position: absolute; inset: 0; opacity: 0; transform: scale(1.04); transition: opacity .7s ease, transform 1.2s ease; }
+.liu_banner_slide.liu_active { opacity: 1; transform: scale(1); }
+.liu_banner_slide img { width: 100%; height: 100%; object-fit: cover; }
+.liu_banner_mask { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5, 32, 72, .60), rgba(5, 32, 72, .12) 65%, rgba(5, 32, 72, 0)); }
+.liu_banner_text { position: absolute; left: 6%; top: 42%; transform: translateY(-50%); color: #fff; max-width: 480px; }
+.liu_banner_text h2 { margin: 0 0 12px; font-size: 42px; letter-spacing: 2px; text-shadow: 0 4px 18px rgba(0,0,0,.18); }
+.liu_banner_text p { margin: 0 0 24px; font-size: 16px; opacity: .92; }
+.liu_banner_dots { position: absolute; bottom: 22px; left: 6%; display: flex; gap: 9px; }
+.liu_banner_dot { width: 22px; height: 5px; border-radius: 5px; background: rgba(255,255,255,.55); border: 0; padding: 0; transition: width .3s; }
+.liu_banner_dot.liu_active { width: 42px; background: #fff; }
+.liu_banner_arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border: 0; border-radius: 50%; background: rgba(255,255,255,.75); color: #174b86; font-size: 22px; line-height: 38px; text-align: center; opacity: 0; transition: opacity .2s; }
+.liu_banner:hover .liu_banner_arrow { opacity: 1; }
+.liu_banner_arrow.liu_prev { left: 16px; }
+.liu_banner_arrow.liu_next { right: 16px; }
+.liu_search_panel { position: relative; z-index: 2; margin: -56px 24px 0; padding: 18px 22px 22px; border-radius: 18px; background: #fff; box-shadow: 0 14px 32px rgba(20, 70, 150, .16); }
+.liu_search_tabs { display: flex; gap: 26px; border-bottom: 1px solid var(--liu-border); margin-bottom: 18px; }
+.liu_search_tab { position: relative; padding: 0 4px 12px; border: 0; background: transparent; color: var(--liu-muted); font-size: 16px; font-weight: 600; }
+.liu_search_tab.liu_active { color: var(--liu-primary); }
+.liu_search_tab.liu_active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; border-radius: 3px; background: var(--liu-primary); }
+.liu_search_form { display: grid; grid-template-columns: 1fr 40px 1fr 1fr 1fr auto; gap: 12px; align-items: end; }
+.liu_field { position: relative; }
+.liu_field label { display: block; margin-bottom: 6px; font-size: 12px; color: var(--liu-muted); }
+.liu_field input, .liu_field select {
+  width: 100%; height: 44px; padding: 0 12px; border: 1px solid var(--liu-border); border-radius: 10px;
+  background: #fbfcff; color: var(--liu-text); outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.liu_field input:focus, .liu_field select:focus { border-color: var(--liu-primary); box-shadow: 0 0 0 3px rgba(31,140,245,.1); }
+.liu_swap { height: 44px; display: flex; align-items: center; justify-content: center; color: var(--liu-primary); font-size: 18px; cursor: pointer; user-select: none; }
+.liu_suggest { position: absolute; top: 72px; left: 0; right: 0; z-index: 20; background: #fff; border: 1px solid var(--liu-border); border-radius: 12px; box-shadow: var(--liu-shadow); max-height: 230px; overflow: auto; }
+.liu_suggest_item { padding: 9px 14px; cursor: pointer; }
+.liu_suggest_item:hover { background: var(--liu-primary-light); color: var(--liu-primary); }
+.liu_search_hint { margin-top: 12px; color: var(--liu-muted); font-size: 12px; }
+
+/* ---------- 快捷入口 ---------- */
+.liu_quick { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-top: 32px; }
+.liu_quick_item { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 18px 6px; border-radius: 14px; background: #fff; border: 1px solid var(--liu-border); transition: transform .2s, box-shadow .2s; }
+.liu_quick_item:hover { transform: translateY(-4px); box-shadow: var(--liu-shadow); }
+.liu_quick_icon { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-size: 23px; color: #fff; }
+.liu_quick_item span { font-weight: 600; }
+
+/* ---------- 卡片网格 ---------- */
+.liu_grid { display: grid; gap: 18px; }
+.liu_grid_dest { grid-template-columns: repeat(3, 1fr); }
+.liu_grid_hotel { grid-template-columns: repeat(4, 1fr); }
+.liu_grid_guide { grid-template-columns: repeat(2, 1fr); }
+.liu_dest_card, .liu_hotel_card, .liu_guide_card, .liu_ticket_card { overflow: hidden; transition: transform .22s ease, box-shadow .22s ease; }
+.liu_dest_card:hover, .liu_hotel_card:hover, .liu_guide_card:hover, .liu_ticket_card:hover { transform: translateY(-5px); box-shadow: 0 16px 36px rgba(32, 89, 168, .16); }
+.liu_card_image { width: 100%; height: 170px; object-fit: cover; background: #e9f1fb; }
+.liu_card_body { padding: 14px 16px 16px; }
+.liu_card_title { margin: 0 0 4px; font-size: 17px; font-weight: 700; }
+.liu_card_desc { margin: 0; color: var(--liu-muted); font-size: 13px; }
+.liu_card_foot { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+.liu_price { color: var(--liu-orange); font-size: 20px; font-weight: 800; }
+.liu_price small { font-size: 12px; font-weight: 500; }
+.liu_stars { color: #ffb400; font-size: 13px; letter-spacing: 1px; }
+.liu_score { color: var(--liu-orange); font-weight: 700; }
+.liu_guide_card { display: flex; }
+.liu_guide_card .liu_card_image { width: 190px; height: 145px; }
+.liu_guide_card .liu_card_body { flex: 1; }
+.liu_notice_bar { display: flex; align-items: center; gap: 12px; margin-top: 22px; padding: 12px 18px; border-radius: 12px; background: #fff8ec; border: 1px solid #ffe4bd; color: #8a6227; font-size: 13px; }
+.liu_notice_bar strong { color: var(--liu-orange); white-space: nowrap; }
+
+/* ---------- 栏目页 ---------- */
+.liu_page_banner { position: relative; margin-top: 24px; height: 190px; border-radius: 20px; overflow: hidden; }
+.liu_page_banner img { width: 100%; height: 100%; object-fit: cover; }
+.liu_page_banner .liu_banner_mask { background: linear-gradient(90deg, rgba(12,45,95,.72), rgba(12,45,95,.12)); }
+.liu_page_banner_text { position: absolute; left: 5%; top: 50%; transform: translateY(-50%); color: #fff; }
+.liu_page_banner_text h1 { margin: 0 0 6px; font-size: 30px; }
+.liu_page_banner_text p { margin: 0; opacity: .9; }
+.liu_panel { padding: 20px; margin-top: -34px; position: relative; z-index: 2; }
+.liu_list_layout { display: grid; grid-template-columns: 250px 1fr; gap: 20px; margin-top: 22px; align-items: start; }
+.liu_filter { padding: 18px; }
+.liu_filter h3 { margin: 0 0 14px; font-size: 16px; }
+.liu_filter_group { margin-bottom: 18px; }
+.liu_filter_group h4 { margin: 0 0 10px; font-size: 13px; color: var(--liu-muted); }
+.liu_check { display: flex; align-items: center; gap: 8px; margin: 7px 0; cursor: pointer; }
+.liu_check input { accent-color: var(--liu-primary); }
+.liu_range { width: 100%; accent-color: var(--liu-primary); }
+.liu_results { padding: 20px; }
+.liu_results_head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--liu-border); }
+.liu_sort { display: flex; gap: 8px; }
+.liu_sort_btn { padding: 6px 14px; border: 1px solid var(--liu-border); border-radius: 8px; background: #fff; color: var(--liu-muted); }
+.liu_sort_btn.liu_active { border-color: var(--liu-primary); color: var(--liu-primary); background: var(--liu-primary-light); }
+.liu_list_item { display: grid; grid-template-columns: 1.3fr 1.2fr 1fr auto; gap: 16px; align-items: center; padding: 16px 12px; border-bottom: 1px dashed var(--liu-border); transition: background .2s; }
+.liu_list_item:last-child { border-bottom: 0; }
+.liu_list_item:hover { background: #f8fbff; }
+.liu_time { font-size: 22px; font-weight: 700; }
+.liu_route { display: flex; align-items: center; gap: 8px; color: var(--liu-muted); font-size: 12px; }
+.liu_route_line { height: 1px; width: 36px; background: #b9c8dd; position: relative; }
+.liu_route_line::after { content: ""; position: absolute; right: -1px; top: -3px; border-left: 6px solid #b9c8dd; border-top: 3px solid transparent; border-bottom: 3px solid transparent; }
+.liu_airline { font-weight: 600; }
+.liu_heart { border: 1px solid var(--liu-border); background: #fff; border-radius: 10px; padding: 8px 12px; color: var(--liu-muted); transition: .2s; }
+.liu_heart:hover, .liu_heart.liu_on { color: var(--liu-red); border-color: #ffc7c4; background: #fff5f4; }
+.liu_hotel_item { display: grid; grid-template-columns: 180px 1fr auto; gap: 18px; padding: 16px 0; border-bottom: 1px dashed var(--liu-border); }
+.liu_hotel_item:last-child { border-bottom: 0; }
+.liu_hotel_item img { width: 180px; height: 125px; border-radius: 12px; object-fit: cover; }
+.liu_hotel_item h3 { margin: 4px 0 8px; font-size: 18px; }
+.liu_ticket_item { display: grid; grid-template-columns: 160px 1fr auto; gap: 18px; padding: 14px; border: 1px solid var(--liu-border); border-radius: 14px; margin-bottom: 14px; transition: box-shadow .2s, transform .2s; }
+.liu_ticket_item:hover { box-shadow: var(--liu-shadow); transform: translateY(-2px); }
+.liu_ticket_item img { width: 160px; height: 110px; border-radius: 10px; object-fit: cover; }
+.liu_hot_lines { padding: 18px; margin-top: 20px; }
+.liu_hot_lines li { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px dashed var(--liu-border); cursor: pointer; }
+.liu_hot_lines li:hover { color: var(--liu-primary); }
+.liu_hot_lines li:last-child { border-bottom: 0; }
+
+/* ---------- 详情页 ---------- */
+.liu_crumb { margin: 22px 0 14px; color: var(--liu-muted); font-size: 13px; }
+.liu_crumb a:hover { color: var(--liu-primary); }
+.liu_detail_top { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; padding: 22px; }
+.liu_gallery_main { width: 100%; height: 360px; border-radius: 14px; object-fit: cover; background: #eaf2fb; }
+.liu_gallery_thumbs { display: flex; gap: 10px; margin-top: 12px; }
+.liu_gallery_thumbs img { width: 84px; height: 60px; border-radius: 9px; object-fit: cover; cursor: pointer; border: 2px solid transparent; transition: border-color .2s; }
+.liu_gallery_thumbs img.liu_active { border-color: var(--liu-primary); }
+.liu_detail_title { margin: 0 0 8px; font-size: 26px; }
+.liu_detail_sub { color: var(--liu-muted); margin: 0 0 16px; }
+.liu_highlights { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.liu_detail_tabs { display: flex; gap: 24px; border-bottom: 1px solid var(--liu-border); margin-top: 28px; }
+.liu_detail_tab { padding: 12px 4px; border: 0; background: transparent; color: var(--liu-muted); font-size: 16px; font-weight: 600; border-bottom: 3px solid transparent; }
+.liu_detail_tab.liu_active { color: var(--liu-primary); border-bottom-color: var(--liu-primary); }
+.liu_detail_content { padding: 22px; line-height: 1.9; }
+.liu_feature_list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.liu_feature { padding: 14px; border-radius: 12px; background: #f5f9ff; color: #40557a; }
+.liu_review { padding: 14px 0; border-bottom: 1px dashed var(--liu-border); }
+.liu_review:last-child { border-bottom: 0; }
+.liu_review_user { font-weight: 700; }
+.liu_review_score { color: #ffb400; float: right; }
+.liu_book_box { padding: 20px; position: sticky; top: 96px; }
+.liu_book_price { font-size: 32px; font-weight: 800; color: var(--liu-orange); }
+.liu_book_box .liu_field { margin-bottom: 12px; }
+.liu_related { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+/* ---------- 表单页 ---------- */
+.liu_form_page { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; margin-top: 26px; align-items: start; }
+.liu_form_card { padding: 28px; }
+.liu_form_card h2 { margin: 0 0 20px; font-size: 21px; }
+.liu_form_grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.liu_form_grid .liu_full { grid-column: 1 / -1; }
+.liu_form_error { min-height: 20px; margin-top: 4px; color: var(--liu-red); font-size: 12px; }
+.liu_order_summary { padding: 22px; }
+.liu_order_summary h3 { margin: 0 0 16px; }
+.liu_summary_row { display: flex; justify-content: space-between; padding: 8px 0; color: var(--liu-muted); }
+.liu_summary_total { margin-top: 12px; padding-top: 14px; border-top: 1px solid var(--liu-border); font-size: 18px; font-weight: 700; }
+.liu_summary_total span:last-child { color: var(--liu-orange); font-size: 26px; }
+
+/* ---------- 个人中心 ---------- */
+.liu_profile_head { display: flex; align-items: center; gap: 20px; padding: 24px; margin-top: 26px; background: linear-gradient(110deg, #2b93f6, #52b9ff); color: #fff; border-radius: 20px; box-shadow: 0 14px 34px rgba(31,140,245,.24); }
+.liu_profile_head img { width: 76px; height: 76px; border-radius: 50%; border: 3px solid rgba(255,255,255,.75); }
+.liu_profile_head h2 { margin: 0; font-size: 23px; }
+.liu_profile_head p { margin: 4px 0 0; opacity: .88; }
+.liu_level { padding: 5px 12px; border-radius: 20px; background: rgba(255,255,255,.2); font-size: 12px; }
+.liu_user_layout { display: grid; grid-template-columns: 220px 1fr; gap: 20px; margin-top: 20px; align-items: start; }
+.liu_user_menu { padding: 12px; }
+.liu_user_menu button { display: block; width: 100%; padding: 12px 14px; border: 0; border-radius: 10px; background: transparent; color: var(--liu-muted); text-align: left; margin-bottom: 4px; }
+.liu_user_menu button.liu_active, .liu_user_menu button:hover { background: var(--liu-primary-light); color: var(--liu-primary); font-weight: 600; }
+.liu_user_content { padding: 22px; min-height: 420px; }
+.liu_order_row { display: grid; grid-template-columns: 1.4fr .8fr .6fr .6fr auto; gap: 12px; align-items: center; padding: 14px 0; border-bottom: 1px dashed var(--liu-border); }
+.liu_order_row:last-child { border-bottom: 0; }
+.liu_status { padding: 3px 10px; border-radius: 16px; background: #eaf8f2; color: var(--liu-green); font-size: 12px; }
+.liu_status_wait { background: #fff4e6; color: var(--liu-orange); }
+.liu_switch { position: relative; width: 44px; height: 24px; border-radius: 20px; background: #cbd6e6; transition: background .2s; display: inline-block; }
+.liu_switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.liu_switch.liu_on { background: var(--liu-primary); }
+.liu_switch.liu_on::after { transform: translateX(20px); }
+
+/* ---------- 后台管理 ---------- */
+.liu_admin_layout { display: grid; grid-template-columns: 220px 1fr; gap: 20px; margin-top: 26px; align-items: start; }
+.liu_admin_side { padding: 16px; }
+.liu_admin_side h3 { margin: 4px 0 14px; font-size: 17px; }
+.liu_stat_grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.liu_stat { padding: 20px; }
+.liu_stat_label { color: var(--liu-muted); font-size: 13px; }
+.liu_stat_value { margin-top: 8px; font-size: 30px; font-weight: 800; color: var(--liu-primary); }
+.liu_stat.liu_orange .liu_stat_value { color: var(--liu-orange); }
+.liu_stat.liu_green .liu_stat_value { color: var(--liu-green); }
+.liu_admin_panel { padding: 22px; margin-top: 20px; }
+.liu_admin_panel h3 { margin: 0 0 6px; font-size: 18px; }
+.liu_chart { display: flex; align-items: flex-end; gap: 18px; height: 180px; padding: 20px 10px 0; }
+.liu_chart_col { flex: 1; text-align: center; }
+.liu_chart_bar { width: 60%; margin: 0 auto; min-height: 4px; border-radius: 8px 8px 0 0; background: linear-gradient(180deg, #52b8ff, #1f8cf5); transition: height 1s cubic-bezier(.2,.8,.2,1); }
+.liu_chart_col span { display: block; margin-top: 8px; color: var(--liu-muted); font-size: 12px; }
+.liu_admin_table { margin-top: 12px; }
+.liu_table_head, .liu_table_row { display: grid; grid-template-columns: 1.3fr .8fr 1.8fr .7fr .8fr .8fr 1fr; gap: 10px; align-items: center; padding: 12px 8px; }
+.liu_table_head { color: var(--liu-muted); font-size: 12px; background: #f6f9fd; border-radius: 8px; }
+.liu_table_row { border-bottom: 1px solid var(--liu-border); font-size: 13px; }
+.liu_table_row:hover { background: #f8fbff; }
+.liu_admin_actions { display: flex; gap: 6px; }
+
+/* ---------- 弹窗与提示 ---------- */
+.liu_mask { position: fixed; inset: 0; z-index: 90; background: rgba(16, 36, 68, .45); display: grid; place-items: center; padding: 20px; }
+.liu_modal { width: min(440px, 100%); background: #fff; border-radius: 18px; padding: 26px; box-shadow: 0 24px 60px rgba(10, 40, 90, .28); animation: liu_pop .25s ease; }
+.liu_modal h3 { margin: 0 0 16px; font-size: 20px; }
+@keyframes liu_pop { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+.liu_toast { position: fixed; left: 50%; top: 90px; transform: translateX(-50%) translateY(-16px); z-index: 100; padding: 12px 22px; border-radius: 10px; background: #22304a; color: #fff; box-shadow: 0 12px 30px rgba(0,0,0,.2); opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; }
+.liu_toast.liu_show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.liu_back_top { position: fixed; right: 26px; bottom: 30px; z-index: 40; width: 44px; height: 44px; border: 0; border-radius: 12px; background: #fff; color: var(--liu-primary); box-shadow: var(--liu-shadow); font-size: 19px; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; }
+.liu_back_top.liu_show { opacity: 1; pointer-events: auto; }
+.liu_back_top:hover { transform: translateY(-3px); }
+.liu_reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
+.liu_reveal.liu_visible { opacity: 1; transform: none; }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 980px) {
+  .liu_nav { display: none; }
+  .liu_quick { grid-template-columns: repeat(3, 1fr); }
+  .liu_grid_dest, .liu_grid_hotel, .liu_related { grid-template-columns: repeat(2, 1fr); }
+  .liu_list_layout, .liu_form_page, .liu_user_layout, .liu_admin_layout, .liu_detail_top { grid-template-columns: 1fr; }
+  .liu_book_box { position: static; }
+  .liu_search_form { grid-template-columns: 1fr 1fr; }
+  .liu_swap { display: none; }
+  .liu_stat_grid { grid-template-columns: repeat(2, 1fr); }
+  .liu_footer_grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .liu_wrap { width: calc(100% - 24px); }
+  .liu_header_inner { height: 62px; gap: 10px; }
+  .liu_logo_text { font-size: 17px; }
+  .liu_banner { height: 260px; }
+  .liu_banner_text h2 { font-size: 27px; }
+  .liu_search_form, .liu_form_grid, .liu_grid_dest, .liu_grid_hotel, .liu_grid_guide, .liu_feature_list { grid-template-columns: 1fr; }
+  .liu_guide_card { flex-direction: column; }
+  .liu_guide_card .liu_card_image { width: 100%; }
+  .liu_list_item { grid-template-columns: 1fr 1fr; }
+  .liu_hotel_item, .liu_ticket_item { grid-template-columns: 1fr; }
+  .liu_hotel_item img, .liu_ticket_item img { width: 100%; }
+  .liu_order_row, .liu_table_head, .liu_table_row { grid-template-columns: 1fr 1fr; }
+  .liu_footer_grid { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="去哪儿旅行网页仿制作品 - 24002120516 刘丁荣">
+  <title>机票频道 - 24002120516 刘丁荣</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- 学号：24002120516  姓名：刘丁荣 -->
+<header class="liu_header">
+  <div class="liu_wrap liu_header_inner">
+    <a class="liu_logo" href="index.html">
+      <img src="images/logo.svg" alt="去哪儿旅行站点标记">
+      <span class="liu_logo_text">去哪儿旅行<small>QUNAR TRAVEL</small></span>
+    </a>
+    <nav class="liu_nav">
+      <a class="liu_nav_link" href="index.html">首页</a>
+      <a class="liu_nav_link" href="flight.html">机票</a>
+      <a class="liu_nav_link" href="hotel.html">酒店</a>
+      <a class="liu_nav_link" href="train.html">火车票</a>
+      <a class="liu_nav_link" href="ticket.html">门票玩乐</a>
+      <a class="liu_nav_link" href="user.html">我的</a>
+      <a class="liu_nav_link" href="admin.html">后台管理</a>
+    </nav>
+    <div class="liu_header_actions">
+      <span class="liu_user_badge"><img src="images/avatar.svg" alt="用户头像"><span id="liu_header_user">你好，游客</span></span>
+      <a class="liu_btn liu_btn_small" href="login.html" id="liu_login_link">登录 / 注册</a>
+    </div>
+  </div>
+</header>
+<main class="liu_main">
+<div class="liu_page_banner liu_wrap">
+  <img src="images/banner-beach.svg" alt="频道横幅">
+  <div class="liu_banner_mask"></div>
+  <div class="liu_page_banner_text"><h1>机票频道</h1><p>比价、筛选、收藏，找到最适合你的航班</p></div>
+</div>
+<div class="liu_wrap">
+  <div class="liu_card liu_panel">
+    <form class="liu_search_form" id="liu_flight_form">
+      <div class="liu_field"><label>出发城市</label><input name="from" data-cities="北京,上海,广州,深圳,三亚,成都,厦门,杭州,青岛,南京,重庆,西安" value="北京"></div>
+      <div class="liu_swap" id="liu_swap_flight" title="交换出发与到达">⇄</div>
+      <div class="liu_field"><label>到达城市</label><input name="to" data-cities="北京,上海,广州,深圳,三亚,成都,厦门,杭州,青岛,南京,重庆,西安" value="三亚"></div>
+      <div class="liu_field"><label>出发日期</label><input type="date" name="date"></div>
+      <div class="liu_field"><label>航空公司</label><select name="airline"><option>全部航司</option><option>中国南方航空</option><option>海南航空</option><option>中国东方航空</option><option>春秋航空</option><option>四川航空</option><option>吉祥航空</option><option>中国国航</option><option>厦门航空</option></select></div>
+      <button class="liu_btn liu_btn_orange" type="submit">搜索</button>
+    </form>
+  </div>
+  <div class="liu_list_layout">
+    <aside class="liu_card liu_filter">
+      <h3>筛选条件</h3>
+      <div class="liu_filter_group"><h4>航空公司</h4><div id="liu_airline_filters"></div></div>
+      <div class="liu_filter_group"><h4>价格上限：<span class="liu_text_orange" id="liu_price_label">1500</span> 元</h4><input class="liu_range" type="range" id="liu_price_range" min="300" max="1500" step="50" value="1500"></div>
+      <button class="liu_btn liu_btn_light liu_btn_block" id="liu_reset_filter">重置筛选</button>
+      <div class="liu_card liu_hot_lines"><h3>热门航线</h3><ul id="liu_hot_lines"></ul></div>
+    </aside>
+    <section class="liu_card liu_results">
+      <div class="liu_results_head"><span class="liu_text_muted" id="liu_result_count">共 0 个航班</span>
+        <div class="liu_sort"><button class="liu_sort_btn liu_active" data-sort="price">价格优先</button><button class="liu_sort_btn" data-sort="time">起飞时间</button><button class="liu_sort_btn" data-sort="duration">飞行时长</button></div>
+      </div>
+      <div id="liu_results"></div>
+    </section>
+  </div>
+</div>
+</main>
+<footer class="liu_footer">
+  <div class="liu_wrap liu_footer_grid">
+    <div>
+      <h4>关于去哪儿旅行</h4>
+      <p>专注机票、酒店、火车票与景点门票的一站式旅行服务。</p>
+      <p>让每一次出发都更轻松、更划算。</p>
+    </div>
+    <div>
+      <h4>快速导航</h4>
+      <p><a href="flight.html">机票预订</a></p>
+      <p><a href="hotel.html">酒店预订</a></p>
+      <p><a href="train.html">火车票查询</a></p>
+    </div>
+    <div>
+      <h4>服务支持</h4>
+      <p><a href="user.html">我的订单</a></p>
+      <p><a href="user.html">个人设置</a></p>
+      <p><a href="admin.html">后台管理</a></p>
+    </div>
+    <div>
+      <h4>原创声明</h4>
+      <p>本项目为网页设计课程作业，使用原生 HTML、CSS、JavaScript 编写。</p>
+      <p>作者：刘丁荣　学号：24002120516</p>
+    </div>
+  </div>
+  <div class="liu_footer_bottom">© 2026 去哪儿旅行网页仿制作品　|　24002120516 刘丁荣　|　仅用于课程学习展示</div>
+</footer>
+<button class="liu_back_top" title="返回顶部">↑</button>
+<script src="js/fallback-data.js"></script>
+<script src="js/api.js"></script>
+<script src="js/common.js"></script>
+
+<script src="js/flight.js"></script>
+</body>
+</html>

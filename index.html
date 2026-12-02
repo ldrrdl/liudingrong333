@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="去哪儿旅行网页仿制作品 - 24002120516 刘丁荣">
+  <title>首页 - 24002120516 刘丁荣</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- 学号：24002120516  姓名：刘丁荣 -->
+<header class="liu_header">
+  <div class="liu_wrap liu_header_inner">
+    <a class="liu_logo" href="index.html">
+      <img src="images/logo.svg" alt="去哪儿旅行站点标记">
+      <span class="liu_logo_text">去哪儿旅行<small>QUNAR TRAVEL</small></span>
+    </a>
+    <nav class="liu_nav">
+      <a class="liu_nav_link" href="index.html">首页</a>
+      <a class="liu_nav_link" href="flight.html">机票</a>
+      <a class="liu_nav_link" href="hotel.html">酒店</a>
+      <a class="liu_nav_link" href="train.html">火车票</a>
+      <a class="liu_nav_link" href="ticket.html">门票玩乐</a>
+      <a class="liu_nav_link" href="user.html">我的</a>
+      <a class="liu_nav_link" href="admin.html">后台管理</a>
+    </nav>
+    <div class="liu_header_actions">
+      <span class="liu_user_badge"><img src="images/avatar.svg" alt="用户头像"><span id="liu_header_user">你好，游客</span></span>
+      <a class="liu_btn liu_btn_small" href="login.html" id="liu_login_link">登录 / 注册</a>
+    </div>
+  </div>
+</header>
+<main class="liu_main">
+<div class="liu_hero liu_wrap">
+  <div class="liu_banner" id="liu_banner">
+    <button class="liu_banner_arrow liu_prev" data-dir="-1" aria-label="上一张">‹</button>
+    <button class="liu_banner_arrow liu_next" data-dir="1" aria-label="下一张">›</button>
+    <div class="liu_banner_dots" id="liu_banner_dots"></div>
+  </div>
+  <div class="liu_wrap">
+    <div class="liu_search_panel">
+      <div class="liu_search_tabs" id="liu_search_tabs">
+        <button class="liu_search_tab liu_active" data-type="flight">机票</button>
+        <button class="liu_search_tab" data-type="hotel">酒店</button>
+        <button class="liu_search_tab" data-type="train">火车票</button>
+        <button class="liu_search_tab" data-type="ticket">门票玩乐</button>
+      </div>
+      <form class="liu_search_form" id="liu_form_flight">
+        <div class="liu_field"><label>出发城市</label><input name="from" data-cities="北京,上海,广州,深圳,三亚,成都,厦门,杭州,青岛,南京,重庆,西安" value="北京" placeholder="出发城市"></div>
+        <div class="liu_swap" id="liu_swap_home" title="交换出发与到达">⇄</div>
+        <div class="liu_field"><label>到达城市</label><input name="to" data-cities="北京,上海,广州,深圳,三亚,成都,厦门,杭州,青岛,南京,重庆,西安" value="三亚" placeholder="到达城市"></div>
+        <div class="liu_field"><label>出发日期</label><input type="date" name="date"></div>
+        <div class="liu_field"><label>乘客类型</label><select name="cabins"><option>经济舱</option><option>公务舱</option><option>头等舱</option></select></div>
+        <button class="liu_btn liu_btn_orange" type="submit">搜索机票</button>
+      </form>
+      <form class="liu_search_form liu_hidden" id="liu_form_hotel">
+        <div class="liu_field"><label>目的地</label><input name="city" data-cities="北京,上海,广州,深圳,三亚,成都,厦门,杭州,青岛,南京,重庆,西安" value="三亚" placeholder="城市或酒店名"></div>
+        <div class="liu_field"><label>入住日期</label><input type="date" name="checkin"></div>
+        <div class="liu_field"><label>离店日期</label><input type="date" name="checkout"></div>
+        <div class="liu_field"><label>房间与人数</label><select name="guests"><option>1间1人</option><option>1间2人</option><option>2间2人</option><option>2间4人</option></select></div>
+        <button class="liu_btn liu_btn_orange" type="submit">搜索酒店</button>
+      </form>
+      <form class="liu_search_form liu_hidden" id="liu_form_train">
+        <div class="liu_field"><label>出发站</label><input name="from" data-cities="北京,上海,广州,深圳,三亚,成都,厦门,杭州,青岛,南京,重庆,西安" value="北京" placeholder="出发站"></div>
+        <div class="liu_field"><label>到达站</label><input name="to" data-cities="北京,上海,广州,深圳,三亚,成都,厦门,杭州,青岛,南京,重庆,西安" value="上海" placeholder="到达站"></div>
+        <div class="liu_field"><label>出发日期</label><input type="date" name="date"></div>
+        <div class="liu_field"><label>车票类型</label><select name="type"><option>全部</option><option>高铁</option><option>动车</option><option>普速</option></select></div>
+        <button class="liu_btn liu_btn_orange" type="submit">查询车票</button>
+      </form>
+      <form class="liu_search_form liu_hidden" id="liu_form_ticket">
+        <div class="liu_field"><label>目的地</label><input name="city" data-cities="北京,上海,广州,深圳,三亚,成都,厦门,杭州,青岛,南京,重庆,西安" value="三亚" placeholder="想去哪玩"></div>
+        <div class="liu_field"><label>游玩日期</label><input type="date" name="date"></div>
+        <div class="liu_field"><label>门票类型</label><select name="category"><option>全部</option><option>景点门票</option><option>船票</option><option>玩乐</option></select></div>
+        <button class="liu_btn liu_btn_orange" type="submit">搜索门票</button>
+      </form>
+      <div class="liu_search_hint">提示：输入城市名会出现联想候选，点击日期可选择出发时间。</div>
+    </div>
+  </div>
+</div>
+<div class="liu_wrap">
+  <div class="liu_quick">
+    <a class="liu_quick_item" href="flight.html"><span class="liu_quick_icon" style="background:#2f9cf6">✈</span><span>机票预订</span></a>
+    <a class="liu_quick_item" href="hotel.html"><span class="liu_quick_icon" style="background:#ff8a4c">▣</span><span>酒店住宿</span></a>
+    <a class="liu_quick_item" href="train.html"><span class="liu_quick_icon" style="background:#38b98a">▤</span><span>火车票</span></a>
+    <a class="liu_quick_item" href="ticket.html"><span class="liu_quick_icon" style="background:#9b72e8">◆</span><span>门票玩乐</span></a>
+    <a class="liu_quick_item" href="detail.html?type=guide&id=g1"><span class="liu_quick_icon" style="background:#f0728f">✎</span><span>旅行攻略</span></a>
+    <a class="liu_quick_item" href="user.html"><span class="liu_quick_icon" style="background:#5c9fe8">♡</span><span>我的订单</span></a>
+  </div>
+  <section class="liu_section liu_reveal">
+    <div class="liu_section_head"><div><h2 class="liu_section_title">热门目的地</h2><p class="liu_section_sub">发现下一个值得出发的城市</p></div><a class="liu_section_more" href="ticket.html">查看更多 ›</a></div>
+    <div class="liu_grid liu_grid_dest" id="liu_dest_grid"></div>
+  </section>
+  <section class="liu_section liu_reveal">
+    <div class="liu_section_head"><div><h2 class="liu_section_title">特惠机票</h2><p class="liu_section_sub">低价好时段，说走就走</p></div><a class="liu_section_more" href="flight.html">查看全部机票 ›</a></div>
+    <div class="liu_card" id="liu_deals"></div>
+  </section>
+  <section class="liu_section liu_reveal">
+    <div class="liu_section_head"><div><h2 class="liu_section_title">精选酒店</h2><p class="liu_section_sub">住得舒服，旅程才完整</p></div><a class="liu_section_more" href="hotel.html">查看更多酒店 ›</a></div>
+    <div class="liu_grid liu_grid_hotel" id="liu_hotel_grid"></div>
+  </section>
+  <section class="liu_section liu_reveal">
+    <div class="liu_section_head"><div><h2 class="liu_section_title">旅行攻略</h2><p class="liu_section_sub">真实旅行者的经验分享</p></div></div>
+    <div class="liu_grid liu_grid_guide" id="liu_guide_grid"></div>
+    <div class="liu_notice_bar"><strong>最新公告</strong><span id="liu_notice_text">欢迎来到去哪儿旅行网页仿制作品</span></div>
+  </section>
+</div>
+</main>
+<footer class="liu_footer">
+  <div class="liu_wrap liu_footer_grid">
+    <div>
+      <h4>关于去哪儿旅行</h4>
+      <p>专注机票、酒店、火车票与景点门票的一站式旅行服务。</p>
+      <p>让每一次出发都更轻松、更划算。</p>
+    </div>
+    <div>
+      <h4>快速导航</h4>
+      <p><a href="flight.html">机票预订</a></p>
+      <p><a href="hotel.html">酒店预订</a></p>
+      <p><a href="train.html">火车票查询</a></p>
+    </div>
+    <div>
+      <h4>服务支持</h4>
+      <p><a href="user.html">我的订单</a></p>
+      <p><a href="user.html">个人设置</a></p>
+      <p><a href="admin.html">后台管理</a></p>
+    </div>
+    <div>
+      <h4>原创声明</h4>
+      <p>本项目为网页设计课程作业，使用原生 HTML、CSS、JavaScript 编写。</p>
+      <p>作者：刘丁荣　学号：24002120516</p>
+    </div>
+  </div>
+  <div class="liu_footer_bottom">© 2026 去哪儿旅行网页仿制作品　|　24002120516 刘丁荣　|　仅用于课程学习展示</div>
+</footer>
+<button class="liu_back_top" title="返回顶部">↑</button>
+<script src="js/fallback-data.js"></script>
+<script src="js/api.js"></script>
+<script src="js/common.js"></script>
+
+<script src="js/home.js"></script>
+</body>
+</html>
