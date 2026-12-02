@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 328" width="540" height="328" role="img" aria-label="旅行插画"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8b46c"/><stop offset="0.45" stop-color="#d77e73"/><stop offset="1" stop-color="#5b4b7a"/></linearGradient><linearGradient id="rock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6c4d50"/><stop offset="1" stop-color="#241f35"/></linearGradient></defs>
-    <rect width="540" height="328" fill="url(#sky)"/>
-    <circle cx="356" cy="104" r="42" fill="#ffe6a8" opacity=".85"/>
-    <path d="M0 190 L97 91 L205 196 L313 118 L540 203 L540 328 L0 328Z" fill="#7a5a68" opacity=".7"/>
-    <path d="M0 236 L118 147 L243 249 L378 164 L540 242 L540 328 L0 328Z" fill="url(#rock)"/>
-    <path d="M10 328 L97 203 L183 328Z" fill="#1e1b2d"/>
-    <g fill="#191827"><circle cx="421" cy="150" r="8"/><path d="M421 170 l-9 34 l5 3 l8 -20 l8 20 l5 -3z"/><path d="M410 190 l-16 20 l4 4 l18 -14z"/></g>
-    <path d="M356 104 L513 216" stroke="#ffe5a8" stroke-width="14" opacity=".14"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 375 250" width="375" height="250" role="img" aria-label="旅行插画"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8b46c"/><stop offset="0.45" stop-color="#d77e73"/><stop offset="1" stop-color="#5b4b7a"/></linearGradient><linearGradient id="rock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6c4d50"/><stop offset="1" stop-color="#241f35"/></linearGradient></defs>
+    <rect width="375" height="250" fill="url(#sky)"/>
+    <circle cx="247" cy="80" r="32" fill="#ffe6a8" opacity=".85"/>
+    <path d="M0 145 L67 70 L142 150 L217 90 L375 155 L375 250 L0 250Z" fill="#7a5a68" opacity=".7"/>
+    <path d="M0 180 L82 112 L168 190 L262 125 L375 185 L375 250 L0 250Z" fill="url(#rock)"/>
+    <path d="M7 250 L67 155 L127 250Z" fill="#1e1b2d"/>
+    <g fill="#191827"><circle cx="292" cy="115" r="8"/><path d="M292 130 l-9 34 l5 3 l8 -20 l8 20 l5 -3z"/><path d="M285 145 l-16 20 l4 4 l18 -14z"/></g>
+    <path d="M247 80 L356 165" stroke="#ffe5a8" stroke-width="14" opacity=".14"/>
     </svg>

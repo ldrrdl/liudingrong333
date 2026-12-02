@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 178" width="260" height="178" role="img" aria-label="旅行插画"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8cd8f5"/><stop offset="1" stop-color="#dff3f4"/></linearGradient><linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f9fb8"/><stop offset="1" stop-color="#9dd9d0"/></linearGradient></defs>
-    <rect width="260" height="178" fill="url(#sky)"/>
-    <path d="M0 80 L72 21 L143 81 L202 35 L260 85 L260 121 L0 121Z" fill="#5b9c86"/>
-    <path d="M0 121 L260 121 L260 178 L0 178Z" fill="url(#lake)"/>
-    <path d="M26 138 h78 M143 153 h83" stroke="#fff" stroke-width="3" opacity=".5"/>
-    <g fill="#35504a"><rect x="31" y="103" width="30" height="5" rx="2"/><rect x="26" y="112" width="6" height="22"/><rect x="98" y="103" width="30" height="5" rx="2"/><rect x="114" y="112" width="6" height="22"/></g>
-    <g fill="#3a5c52"><circle cx="135" cy="106" r="8"/><rect x="130" y="112" width="10" height="16"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 140" width="170" height="140" role="img" aria-label="旅行插画"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8cd8f5"/><stop offset="1" stop-color="#dff3f4"/></linearGradient><linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f9fb8"/><stop offset="1" stop-color="#9dd9d0"/></linearGradient></defs>
+    <rect width="170" height="140" fill="url(#sky)"/>
+    <path d="M0 63 L47 16 L93 64 L132 28 L170 67 L170 95 L0 95Z" fill="#5b9c86"/>
+    <path d="M0 95 L170 95 L170 140 L0 140Z" fill="url(#lake)"/>
+    <path d="M17 109 h51 M93 120 h54" stroke="#fff" stroke-width="3" opacity=".5"/>
+    <g fill="#35504a"><rect x="20" y="81" width="30" height="5" rx="2"/><rect x="17" y="88" width="6" height="22"/><rect x="64" y="81" width="30" height="5" rx="2"/><rect x="74" y="88" width="6" height="22"/></g>
+    <g fill="#3a5c52"><circle cx="88" cy="84" r="8"/><rect x="85" y="88" width="10" height="16"/></g>
     </svg>

@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 202" width="540" height="202" role="img" aria-label="旅行插画"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9f0ff"/><stop offset="1" stop-color="#f2faff"/></linearGradient></defs>
-    <rect width="540" height="202" fill="url(#bg)"/>
-    <circle cx="108" cy="80" r="70" fill="#ffffff" opacity=".35"/>
-    <circle cx="464" cy="36" r="52" fill="#ffffff" opacity=".3"/>
-    <g transform="translate(388, 40)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 375 170" width="375" height="170" role="img" aria-label="旅行插画"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9f0ff"/><stop offset="1" stop-color="#f2faff"/></linearGradient></defs>
+    <rect width="375" height="170" fill="url(#bg)"/>
+    <circle cx="75" cy="68" r="70" fill="#ffffff" opacity=".35"/>
+    <circle cx="322" cy="30" r="52" fill="#ffffff" opacity=".3"/>
+    <g transform="translate(270, 40)">
       <circle cx="46" cy="52" r="28" fill="#f6c9a8"/>
       <path d="M10 130 q6 -52 36 -52 t36 52z" fill="#ffffff"/>
       <path d="M16 51 q0 -44 30 -44 t30 44" fill="none" stroke="#2b8fd8" stroke-width="8"/>
