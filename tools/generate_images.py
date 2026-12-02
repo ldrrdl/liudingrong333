@@ -223,4 +223,223 @@ logo = '''
 </svg>'''
 (OUT / "logo.svg").write_text(logo, encoding="utf-8")
 
+# ---------- 与 App 参考截图对应的本地插画 ----------
+def home_banner(w, h):
+    defs = linear("sky", [(0, "#f8b46c"), (.45, "#d77e73"), (1, "#5b4b7a")]) + linear("rock", [(0, "#6c4d50"), (1, "#241f35")])
+    body = f'''
+    <rect width="{w}" height="{h}" fill="url(#sky)"/>
+    <circle cx="{int(w*.66)}" cy="{int(h*.32)}" r="{int(h*.13)}" fill="#ffe6a8" opacity=".85"/>
+    <path d="M0 {int(h*.58)} L{int(w*.18)} {int(h*.28)} L{int(w*.38)} {int(h*.6)} L{int(w*.58)} {int(h*.36)} L{w} {int(h*.62)} L{w} {h} L0 {h}Z" fill="#7a5a68" opacity=".7"/>
+    <path d="M0 {int(h*.72)} L{int(w*.22)} {int(h*.45)} L{int(w*.45)} {int(h*.76)} L{int(w*.7)} {int(h*.5)} L{w} {int(h*.74)} L{w} {h} L0 {h}Z" fill="url(#rock)"/>
+    <path d="M{int(w*.02)} {h} L{int(w*.18)} {int(h*.62)} L{int(w*.34)} {h}Z" fill="#1e1b2d"/>
+    <g fill="#191827"><circle cx="{int(w*.78)}" cy="{int(h*.46)}" r="8"/><path d="M{int(w*.78)} {int(h*.52)} l-9 34 l5 3 l8 -20 l8 20 l5 -3z"/><path d="M{int(w*.76)} {int(h*.58)} l-16 20 l4 4 l18 -14z"/></g>
+    <path d="M{int(w*.66)} {int(h*.32)} L{int(w*.95)} {int(h*.66)}" stroke="#ffe5a8" stroke-width="14" opacity=".14"/>
+    '''
+    return defs, body
+
+
+def trip_banner(w, h):
+    defs = linear("sky", [(0, "#62c4f2"), (1, "#ffe3ad")]) + linear("field", [(0, "#e8c46c"), (1, "#b98b3c")])
+    body = f'''
+    <rect width="{w}" height="{h}" fill="url(#sky)"/>
+    <circle cx="{int(w*.7)}" cy="{int(h*.16)}" r="26" fill="#fff3c1"/>
+    <path d="M0 {int(h*.48)} Q{int(w*.28)} {int(h*.34)} {int(w*.55)} {int(h*.5)} T{w} {int(h*.46)} L{w} {h} L0 {h}Z" fill="#8bbd72"/>
+    <path d="M0 {int(h*.62)} Q{int(w*.3)} {int(h*.52)} {w} {int(h*.66)} L{w} {h} L0 {h}Z" fill="url(#field)"/>
+    <path d="M{int(w*.36)} {h} Q{int(w*.44)} {int(h*.74)} {int(w*.6)} {int(h*.65)}" fill="none" stroke="#f6e6c0" stroke-width="16"/>
+    <g fill="#e8892b"><circle cx="{int(w*.12)}" cy="{int(h*.32)}" r="52"/><circle cx="{int(w*.24)}" cy="{int(h*.25)}" r="46"/><circle cx="{int(w*.9)}" cy="{int(h*.3)}" r="58"/><circle cx="{int(w*.78)}" cy="{int(h*.24)}" r="44"/></g>
+    <g fill="#a8561e"><rect x="{int(w*.1)}" y="{int(h*.34)}" width="9" height="{int(h*.32)}"/><rect x="{int(w*.88)}" y="{int(h*.32)}" width="10" height="{int(h*.35)}"/></g>
+    <path d="M{int(w*.62)} {h} L{int(w*.78)} {int(h*.72)} L{int(w*.94)} {h}Z" fill="#f2a45c"/>
+    <path d="M{int(w*.78)} {int(h*.72)} L{int(w*.78)} {h}" stroke="#8a5326" stroke-width="3"/>
+    '''
+    return defs, body
+
+
+def trip_lake(w, h):
+    defs = linear("sky", [(0, "#8cd8f5"), (1, "#dff3f4")]) + linear("lake", [(0, "#3f9fb8"), (1, "#9dd9d0")])
+    body = f'''
+    <rect width="{w}" height="{h}" fill="url(#sky)"/>
+    <path d="M0 {int(h*.45)} L{int(w*.28)} {int(h*.12)} L{int(w*.55)} {int(h*.46)} L{int(w*.78)} {int(h*.2)} L{w} {int(h*.48)} L{w} {int(h*.68)} L0 {int(h*.68)}Z" fill="#5b9c86"/>
+    <path d="M0 {int(h*.68)} L{w} {int(h*.68)} L{w} {h} L0 {h}Z" fill="url(#lake)"/>
+    <path d="M{int(w*.1)} {int(h*.78)} h{int(w*.3)} M{int(w*.55)} {int(h*.86)} h{int(w*.32)}" stroke="#fff" stroke-width="3" opacity=".5"/>
+    <g fill="#35504a"><rect x="{int(w*.12)}" y="{int(h*.58)}" width="30" height="5" rx="2"/><rect x="{int(w*.1)}" y="{int(h*.63)}" width="6" height="22"/><rect x="{int(w*.38)}" y="{int(h*.58)}" width="30" height="5" rx="2"/><rect x="{int(w*.44)}" y="{int(h*.63)}" width="6" height="22"/></g>
+    <g fill="#3a5c52"><circle cx="{int(w*.52)}" cy="{int(h*.6)}" r="8"/><rect x="{int(w*.5)}" y="{int(h*.63)}" width="10" height="16"/></g>
+    '''
+    return defs, body
+
+
+def trip_beijing(w, h):
+    defs = linear("wall", [(0, "#e9e4dc"), (1, "#cfc9c2")])
+    body = f'''
+    <rect width="{w}" height="{h}" fill="url(#wall)"/>
+    <rect x="{int(w*.08)}" y="{int(h*.1)}" width="{int(w*.84)}" height="{int(h*.42)}" fill="#cabfb3"/>
+    <rect x="{int(w*.12)}" y="{int(h*.14)}" width="{int(w*.38)}" height="{int(h*.34)}" fill="#8fa7b5"/>
+    <circle cx="{int(w*.3)}" cy="{int(h*.31)}" r="16" fill="#fff0cf" opacity=".8"/>
+    <rect x="{int(w*.58)}" y="{int(h*.16)}" width="{int(w*.28)}" height="{int(h*.3)}" fill="#b9a99a"/>
+    <g fill="#d8d2c9"><ellipse cx="{int(w*.36)}" cy="{int(h*.64)}" rx="34" ry="10"/><ellipse cx="{int(w*.7)}" cy="{int(h*.7)}" rx="30" ry="9"/></g>
+    <g fill="#9a7b63"><rect x="{int(w*.34)}" y="{int(h*.65)}" width="5" height="{int(h*.2)}"/><rect x="{int(w*.68)}" y="{int(h*.71)}" width="5" height="{int(h*.16)}"/></g>
+    <g fill="#4a4a52"><circle cx="{int(w*.72)}" cy="{int(h*.5)}" r="11"/><path d="M{int(w*.72)} {int(h*.55)} q-18 6 -14 35 l28 0 q4 -29 -14 -35z"/></g>
+    <path d="M{int(w*.16)} {int(h*.56)} l14 -26 l14 26z" fill="#f7e6c8"/>
+    '''
+    return defs, body
+
+
+def service_head(w, h):
+    defs = linear("bg", [(0, "#d9f0ff"), (1, "#f2faff")])
+    body = f'''
+    <rect width="{w}" height="{h}" fill="url(#bg)"/>
+    <circle cx="{int(w*.2)}" cy="{int(h*.4)}" r="70" fill="#ffffff" opacity=".35"/>
+    <circle cx="{int(w*.86)}" cy="{int(h*.18)}" r="52" fill="#ffffff" opacity=".3"/>
+    <g transform="translate({int(w*.72)}, 40)">
+      <circle cx="46" cy="52" r="28" fill="#f6c9a8"/>
+      <path d="M10 130 q6 -52 36 -52 t36 52z" fill="#ffffff"/>
+      <path d="M16 51 q0 -44 30 -44 t30 44" fill="none" stroke="#2b8fd8" stroke-width="8"/>
+      <rect x="10" y="48" width="12" height="24" rx="6" fill="#2b8fd8"/>
+      <path d="M72 62 q18 12 6 26" fill="none" stroke="#2b8fd8" stroke-width="4"/>
+      <circle cx="78" cy="90" r="5" fill="#2b8fd8"/>
+    </g>
+    '''
+    return defs, body
+
+
+def world_head(w, h):
+    defs = linear("sky", [(0, "#f2a03c"), (.5, "#f6c98d"), (1, "#cfe2ec")])
+    body = f'''
+    <rect width="{w}" height="{h}" fill="url(#sky)"/>
+    <circle cx="{int(w*.5)}" cy="{int(h*.42)}" r="34" fill="#fff1c4" opacity=".8"/>
+    <path d="M0 {int(h*.62)} L{int(w*.2)} {int(h*.3)} L{int(w*.4)} {int(h*.6)} L{int(w*.62)} {int(h*.24)} L{int(w*.82)} {int(h*.58)} L{w} {int(h*.36)} L{w} {h} L0 {h}Z" fill="#6e7d8c" opacity=".7"/>
+    <path d="M0 {int(h*.76)} L{int(w*.22)} {int(h*.46)} L{int(w*.45)} {int(h*.72)} L{int(w*.66)} {int(h*.5)} L{w} {int(h*.78)} L{w} {h} L0 {h}Z" fill="#404d5c"/>
+    <path d="M0 {int(h*.88)} Q{int(w*.3)} {int(h*.78)} {w} {int(h*.88)} L{w} {h} L0 {h}Z" fill="#2d3a46"/>
+    '''
+    return defs, body
+
+
+def fireworks_card(w, h):
+    defs = linear("night", [(0, "#142c55"), (1, "#4a2a5e")])
+    body = f'<rect width="{w}" height="{h}" fill="url(#night)"/>'
+    import math
+    for cx, cy, color, radius in [(60, 80, "#ff9f43", 45), (160, 60, "#ff5f8f", 38), (120, 150, "#7be0ff", 42), (200, 120, "#ffe36e", 30)]:
+        for i in range(14):
+            a = i * 2 * math.pi / 14
+            x1 = cx + math.cos(a) * 8
+            y1 = cy + math.sin(a) * 8
+            x2 = cx + math.cos(a) * radius
+            y2 = cy + math.sin(a) * radius
+            body += f'<line x1="{x1:.0f}" y1="{y1:.0f}" x2="{x2:.0f}" y2="{y2:.0f}" stroke="{color}" stroke-width="3" stroke-linecap="round" opacity=".85"/>'
+            body += f'<circle cx="{x2:.0f}" cy="{y2:.0f}" r="3" fill="{color}"/>'
+    body += f'<rect y="{int(h*.86)}" width="{w}" height="{int(h*.14)}" fill="#101827"/>'
+    for i in range(6):
+        x = i * 42 + 8
+        body += f'<circle cx="{x}" cy="{int(h*.88)}" r="7" fill="#101827"/><rect x="{x-8}" y="{int(h*.9)}" width="16" height="{int(h*.1)}" fill="#101827"/>'
+    return defs, body
+
+
+def snow_card(w, h, kind):
+    defs = linear("sky", [(0, "#bcd9ee"), (1, "#eef7ff")])
+    body = f'<rect width="{w}" height="{h}" fill="url(#sky)"/>'
+    if kind == "forest":
+        body += f'<path d="M0 {int(h*.7)} L{int(w*.5)} {int(h*.35)} L{w} {int(h*.7)}Z" fill="#7d9ab0"/>'
+        for i in range(6):
+            x = 14 + i * 32
+            body += f'<path d="M{x} {int(h*.78)} l12 -{int(h*.3)} l12 {int(h*.3)}z" fill="#2f6b62"/><path d="M{x+6} {int(h*.62)} l6 -{int(h*.18)} l6 {int(h*.18)}z" fill="#ffffff" opacity=".8"/>'
+    elif kind == "mountain":
+        body += f'<path d="M0 {int(h*.8)} L{int(w*.4)} {int(h*.26)} L{int(w*.7)} {int(h*.62)} L{int(w*.86)} {int(h*.4)} L{w} {int(h*.8)}Z" fill="#52748c"/><path d="M{int(w*.4)} {int(h*.26)} l{int(w*.1)} {int(h*.16)} l{int(w*.1)} -{int(h*.08)}z" fill="#ffffff"/>'
+    elif kind == "ski":
+        body += f'<path d="M0 {h} L{w} {int(h*.3)} L{w} {h}Z" fill="#ffffff"/><path d="M{int(w*.3)} {h} L{w} {int(h*.42)}" stroke="#b7d8e8" stroke-width="3"/>'
+        body += f'<g fill="#e8534a"><circle cx="{int(w*.55)}" cy="{int(h*.53)}" r="7"/><path d="M{int(w*.55)} {int(h*.57)} l-8 20 l16 0z"/></g><path d="M{int(w*.42)} {int(h*.82)} l{int(w*.32)} -{int(h*.16)}" stroke="#333" stroke-width="4"/>'
+    else:
+        for i in range(12):
+            x = (i * 37) % w
+            y = (i * 53) % h
+            body += f'<circle cx="{x}" cy="{y}" r="3" fill="#ffffff"/>'
+        body += f'<rect y="{int(h*.8)}" width="{w}" height="{int(h*.2)}" fill="#e7f3fb"/>'
+    return defs, body
+
+
+def world_promo(w, h):
+    defs = linear("sky", [(0, "#bfe6ff"), (1, "#ffffff")])
+    body = f'''
+    <rect width="{w}" height="{h}" fill="url(#sky)"/>
+    <path d="M0 {h} L{w} {int(h*.25)} L{w} {h}Z" fill="#ffffff"/>
+    <path d="M0 {h} Q{int(w*.4)} {int(h*.6)} {w} {int(h*.9)}" fill="none" stroke="#b4d8e9" stroke-width="3"/>
+    <g fill="#2f6b62"><path d="M{int(w*.14)} {int(h*.8)} l18 -58 l18 58z"/><path d="M{int(w*.82)} {int(h*.62)} l14 -46 l14 46z"/></g>
+    <g fill="#e45c50"><circle cx="{int(w*.58)}" cy="{int(h*.45)}" r="9"/><path d="M{int(w*.58)} {int(h*.5)} l-10 26 l20 0z"/></g>
+    <path d="M{int(w*.48)} {int(h*.78)} l{int(w*.22)} -{int(h*.16)}" stroke="#333" stroke-width="5"/>
+    '''
+    return defs, body
+
+
+def home_promo(w, h):
+    defs = linear("red", [(0, "#ff8a4c"), (.55, "#f64a30"), (1, "#d72f2b")])
+    body = f'''
+    <rect width="{w}" height="{h}" fill="url(#red)"/>
+    <circle cx="{int(w*.5)}" cy="{int(h*.5)}" r="{int(h*.48)}" fill="#ffd76a" opacity=".22"/>
+    <g fill="#ffd76a" opacity=".9"><rect x="{int(w*.1)}" y="{int(h*.3)}" width="46" height="46" rx="6"/><rect x="{int(w*.78)}" y="{int(h*.22)}" width="56" height="56" rx="6"/></g>
+    <path d="M{int(w*.1)} {int(h*.3)} h46 M{int(w*.33)} {int(h*.3)} v46 M{int(w*.78)} {int(h*.22)} h56 M{int(w*.97)} {int(h*.22)} v56" stroke="#f04b34" stroke-width="7"/>
+    <g fill="#ffe9a8" opacity=".75"><circle cx="{int(w*.24)}" cy="{int(h*.8)}" r="12"/><circle cx="{int(w*.76)}" cy="{int(h*.78)}" r="12"/></g>
+    '''
+    return defs, body
+
+
+def island(w, h):
+    defs = linear("sky", [(0, "#65c5f5"), (1, "#e4f6ff")]) + linear("sea", [(0, "#1a98cf"), (1, "#7ed7e0")])
+    body = f'''
+    <rect width="{w}" height="{h}" fill="url(#sky)"/>
+    <circle cx="{int(w*.76)}" cy="{int(h*.14)}" r="18" fill="#fff6c4"/>
+    <path d="M0 {int(h*.48)} Q{int(w*.25)} {int(h*.4)} {w} {int(h*.5)} L{w} {h} L0 {h}Z" fill="url(#sea)"/>
+    <path d="M0 {int(h*.64)} Q{int(w*.3)} {int(h*.52)} {int(w*.6)} {int(h*.6)} T{w} {int(h*.58)} L{w} {h} L0 {h}Z" fill="#2aa7c9"/>
+    <path d="M0 {int(h*.52)} Q{int(w*.26)} {int(h*.34)} {int(w*.54)} {int(h*.5)} Q{int(w*.34)} {int(h*.58)} 0 {int(h*.58)}Z" fill="#4a9a6c"/>
+    <path d="M{int(w*.54)} {int(h*.5)} Q{int(w*.72)} {int(h*.38)} {w} {int(h*.52)} L{w} {int(h*.58)} Q{int(w*.7)} {int(h*.56)} {int(w*.54)} {int(h*.5)}Z" fill="#5daa7a"/>
+    <g fill="#fff" opacity=".8"><circle cx="{int(w*.2)}" cy="{int(h*.7)}" r="3"/><circle cx="{int(w*.42)}" cy="{int(h*.76)}" r="3"/><circle cx="{int(w*.68)}" cy="{int(h*.72)}" r="3"/></g>
+    '''
+    return defs, body
+
+
+def fishing_village(w, h):
+    defs = linear("sea", [(0, "#39c6cf"), (1, "#0b8ba8")])
+    body = f'''
+    <rect width="{w}" height="{h}" fill="url(#sea)"/>
+    <path d="M0 {int(h*.3)} L{w} {int(h*.2)} L{w} {int(h*.42)} L0 {int(h*.5)}Z" fill="#5d4b3a"/>
+    <g fill="#3a2e24"><rect x="{int(w*.08)}" y="{int(h*.08)}" width="18" height="{int(h*.3)}"/><rect x="{int(w*.35)}" y="{int(h*.05)}" width="18" height="{int(h*.28)}"/><rect x="{int(w*.66)}" y="{int(h*.02)}" width="18" height="{int(h*.3)}"/></g>
+    <g fill="#1c2730"><path d="M{int(w*.18)} {int(h*.68)} q30 -14 60 0 l-10 16 h-40z"/><path d="M{int(w*.62)} {int(h*.8)} q26 -12 52 0 l-8 14 h-36z"/></g>
+    <g fill="#e8564a"><path d="M{int(w*.52)} {int(h*.62)} q22 -10 42 0 l-8 12 h-26z"/></g>
+    <path d="M0 {int(h*.9)} q{int(w*.15)} -8 {int(w*.3)} 0 t{int(w*.3)} 0 t{int(w*.4)} 0" fill="none" stroke="#fff" stroke-width="3" opacity=".4"/>
+    '''
+    return defs, body
+
+
+def mine_card(w, h, kind):
+    if kind == "wish":
+        defs = linear("sky", [(0, "#b9d9ff"), (1, "#ffd4e2")])
+        body = f'<rect width="{w}" height="{h}" fill="url(#sky)"/><path d="M0 {int(h*.75)} L{int(w*.3)} {int(h*.42)} L{int(w*.6)} {int(h*.72)} L{int(w*.85)} {int(h*.5)} L{w} {int(h*.7)} L{w} {h} L0 {h}Z" fill="#6a86a8"/><g fill="#ffffff" opacity=".8"><circle cx="{int(w*.2)}" cy="{int(h*.22)}" r="10"/><circle cx="{int(w*.7)}" cy="{int(h*.16)}" r="14"/></g>'
+    else:
+        defs = linear("wall", [(0, "#f2a7c0"), (1, "#e0779c")])
+        body = f'<rect width="{w}" height="{h}" fill="url(#wall)"/><rect x="{int(w*.08)}" y="{int(h*.18)}" width="{int(w*.34)}" height="{int(h*.36)}" fill="#5d7890"/><rect x="{int(w*.56)}" y="{int(h*.12)}" width="{int(w*.34)}" height="{int(h*.42)}" fill="#4b6b83"/><path d="M0 {int(h*.8)} h{w} v{int(h*.2)} H0z" fill="#c96087"/>'
+        for i in range(3):
+            x = int(w * (.14 + i * .28))
+            body += f'<rect x="{x}" y="{int(h*.84)}" width="{int(w*.16)}" height="{int(h*.1)}" fill="#ffe6a8"/>'
+    return defs, body
+
+
+for name, fn, args in [
+    ("banner-home.svg", home_banner, (540, 328)),
+    ("banner-trip.svg", trip_banner, (540, 476)),
+    ("trip-lake.svg", trip_lake, (260, 178)),
+    ("trip-beijing.svg", trip_beijing, (260, 178)),
+    ("service-head.svg", service_head, (540, 202)),
+    ("banner-world.svg", world_head, (540, 238)),
+    ("world-fireworks.svg", fireworks_card, (240, 292)),
+    ("world-snow1.svg", snow_card, (200, 146, "forest")),
+    ("world-snow2.svg", snow_card, (200, 146, "mountain")),
+    ("world-snow3.svg", snow_card, (200, 146, "ski")),
+    ("world-dec.svg", snow_card, (200, 146, "dec")),
+    ("world-promo.svg", world_promo, (540, 154)),
+    ("home-promo.svg", home_promo, (540, 156)),
+    ("home-island.svg", island, (260, 224)),
+    ("home-fishing.svg", fishing_village, (260, 224)),
+    ("mine-card1.svg", mine_card, (260, 150, "wish")),
+    ("mine-card2.svg", mine_card, (260, 150, "pink")),
+]:
+    d, b = fn(*args)
+    save(name, args[0], args[1], b, d)
+
 print("共生成 svg 图片", len(list(OUT.glob('*.svg'))), "张")

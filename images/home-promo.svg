@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 156" width="540" height="156" role="img" aria-label="旅行插画"><defs><linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a4c"/><stop offset="0.55" stop-color="#f64a30"/><stop offset="1" stop-color="#d72f2b"/></linearGradient></defs>
+    <rect width="540" height="156" fill="url(#red)"/>
+    <circle cx="270" cy="78" r="74" fill="#ffd76a" opacity=".22"/>
+    <g fill="#ffd76a" opacity=".9"><rect x="54" y="46" width="46" height="46" rx="6"/><rect x="421" y="34" width="56" height="56" rx="6"/></g>
+    <path d="M54 46 h46 M178 46 v46 M421 34 h56 M523 34 v56" stroke="#f04b34" stroke-width="7"/>
+    <g fill="#ffe9a8" opacity=".75"><circle cx="129" cy="124" r="12"/><circle cx="410" cy="121" r="12"/></g>
+    </svg>

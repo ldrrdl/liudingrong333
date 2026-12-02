@@ -3,85 +3,56 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="去哪儿旅行网页仿制作品 - 24002120516 刘丁荣">
-  <title>个人中心 - 24002120516 刘丁荣</title>
+  <meta name="description" content="去哪儿旅行移动端仿制作品 - 24002120516 刘丁荣">
+  <title>我的 - 24002120516 刘丁荣</title>
   <link rel="icon" href="images/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
 <!-- 学号：24002120516  姓名：刘丁荣 -->
-<header class="liu_header">
-  <div class="liu_wrap liu_header_inner">
-    <a class="liu_logo" href="index.html">
-      <img src="images/logo.svg" alt="去哪儿旅行站点标记">
-      <span class="liu_logo_text">去哪儿旅行<small>QUNAR TRAVEL</small></span>
-    </a>
-    <nav class="liu_nav">
-      <a class="liu_nav_link" href="index.html">首页</a>
-      <a class="liu_nav_link" href="flight.html">机票</a>
-      <a class="liu_nav_link" href="hotel.html">酒店</a>
-      <a class="liu_nav_link" href="train.html">火车票</a>
-      <a class="liu_nav_link" href="ticket.html">门票玩乐</a>
-      <a class="liu_nav_link" href="user.html">我的</a>
-      <a class="liu_nav_link" href="admin.html">后台管理</a>
-    </nav>
-    <div class="liu_header_actions">
-      <span class="liu_user_badge"><img src="images/avatar.svg" alt="用户头像"><span id="liu_header_user">你好，游客</span></span>
-      <a class="liu_btn liu_btn_small" href="login.html" id="liu_login_link">登录 / 注册</a>
-    </div>
-  </div>
-</header>
-<main class="liu_main">
-<div class="liu_wrap">
-  <div class="liu_card liu_profile_head">
-    <img src="images/avatar.svg" alt="用户头像">
-    <div class="liu_grow"><h2 id="liu_profile_name">刘丁荣</h2><p id="liu_profile_meta">学号 24002120516 · 去哪儿旅行会员</p></div>
-    <span class="liu_level" id="liu_profile_level">黄金会员 · 2360 积分</span>
-  </div>
-  <div class="liu_user_layout">
-    <aside class="liu_card liu_user_menu">
-      <button class="liu_active" data-view="orders">我的订单</button>
-      <button data-view="profile">个人资料</button>
-      <button data-view="favorites">我的收藏</button>
-      <button data-view="settings">账号设置</button>
-      <button id="liu_logout">退出登录</button>
-    </aside>
-    <section class="liu_card liu_user_content" id="liu_user_content"><div class="liu_empty">正在加载个人信息…</div></section>
-  </div>
+<div class="liu_app">
+
+  <main class="liu_main">
+<section class="liu_mine_head">
+  <div class="liu_mine_user"><img src="images/avatar.svg" alt="用户头像"><div><b>去哪儿用户</b><small>实名认证解锁好礼 ›</small></div><div class="liu_student_card"><b>学生卡</b>立减¥15</div></div>
+</section>
+<div class="liu_vip">
+  <strong>V1 大众会员</strong>
+  <div class="liu_vip_perks"><span>💎 积分当钱花</span><span>🏨 酒店免费取消</span><span>⏰ 延迟退房</span></div>
+  <div class="liu_vip_foot"><span>更多会员惊喜，敬请期待</span><a href="settings.html">立即查看 ›</a></div>
 </div>
-</main>
-<footer class="liu_footer">
-  <div class="liu_wrap liu_footer_grid">
-    <div>
-      <h4>关于去哪儿旅行</h4>
-      <p>专注机票、酒店、火车票与景点门票的一站式旅行服务。</p>
-      <p>让每一次出发都更轻松、更划算。</p>
-    </div>
-    <div>
-      <h4>快速导航</h4>
-      <p><a href="flight.html">机票预订</a></p>
-      <p><a href="hotel.html">酒店预订</a></p>
-      <p><a href="train.html">火车票查询</a></p>
-    </div>
-    <div>
-      <h4>服务支持</h4>
-      <p><a href="user.html">我的订单</a></p>
-      <p><a href="user.html">个人设置</a></p>
-      <p><a href="admin.html">后台管理</a></p>
-    </div>
-    <div>
-      <h4>原创声明</h4>
-      <p>本项目为网页设计课程作业，使用原生 HTML、CSS、JavaScript 编写。</p>
-      <p>作者：刘丁荣　学号：24002120516</p>
-    </div>
-  </div>
-  <div class="liu_footer_bottom">© 2026 去哪儿旅行网页仿制作品　|　24002120516 刘丁荣　|　仅用于课程学习展示</div>
-</footer>
-<button class="liu_back_top" title="返回顶部">↑</button>
+<div class="liu_mine_card liu_mine_grid">
+  <div><b class="liu_orange">7</b><small>优惠券</small></div><div><b>0</b><small>收藏浏览</small></div><div><b>0</b><small>积分</small></div>
+</div>
+<div class="liu_mine_card liu_mine_five">
+  <a href="orders.html"><b>💳</b><small>待付款</small></a><a href="orders.html"><b>🧳</b><small>待出行</small></a><a href="orders.html"><b>⭐</b><small>待点评</small></a><a href="orders.html"><b>↩️</b><small>退款/售后</small></a><a href="orders.html"><b>📋</b><small>我的订单</small></a>
+</div>
+<div class="liu_mine_notice"><span>🚄</span><span>登录12306账号可享极速出票、优先退改</span><a href="train.html">去查查 ›</a></div>
+<div class="liu_mine_card liu_mine_five">
+  <div><b>20万</b><small>信用贷 最高可借</small></div><div><b>10万</b><small>拿去花 最高额度</small></div><div><b>50万</b><small>生意人贷 最高可借</small></div><div><b>20万</b><small>银行专区 最高可借</small></div><a href="settings.html"><b>👛</b><small>我的钱包</small></a>
+</div>
+<div class="liu_mine_card liu_mine_five" style="margin-top:-4px">
+  <a href="settings.html"><b>📄</b><small>常用信息</small></a><a href="settings.html"><b>🧾</b><small>我的发票</small></a><a href="settings.html"><b>🎫</b><small>权益卡</small></a><a href="settings.html"><b>✍️</b><small>我的点评</small></a><a href="settings.html"><b>📝</b><small>我的笔记</small></a>
+</div>
+<div class="liu_photo_pair liu_mine_photo" style="margin-top:12px">
+  <a class="liu_photo_card" href="detail.html?type=guide&id=g1"><img src="images/mine-card1.svg" alt="旅行祝福"><span class="liu_photo_tag">Wishing you more happiness</span></a>
+  <a class="liu_photo_card" href="detail.html?type=hotel&id=h3"><img src="images/mine-card2.svg" alt="粉色民宿"><span class="liu_photo_tag">京郊宝藏民宿</span></a>
+</div>
+  </main>
+<nav class="liu_tabbar">
+    <a class="liu_tab_item " href="index.html"><i class="liu_tab_icon">🐬</i><span>首页</span></a>
+    <a class="liu_tab_item " href="trip.html"><i class="liu_tab_icon">📋</i><span>行程</span></a>
+    <a class="liu_tab_item " href="service.html"><i class="liu_tab_icon">💬</i><span>客服</span></a>
+    <a class="liu_tab_item " href="world.html"><i class="liu_tab_icon">📍</i><span>看世界</span></a>
+    <a class="liu_tab_item liu_active" href="user.html"><i class="liu_tab_icon">😊</i><span>我的</span></a>
+  </nav>
+</div>
 <script src="js/fallback-data.js"></script>
 <script src="js/api.js"></script>
 <script src="js/common.js"></script>
+<script src="js/app.js"></script>
 
-<script src="js/user.js"></script>
+
 </body>
 </html>

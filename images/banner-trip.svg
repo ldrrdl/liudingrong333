@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 476" width="540" height="476" role="img" aria-label="旅行插画"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#62c4f2"/><stop offset="1" stop-color="#ffe3ad"/></linearGradient><linearGradient id="field" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8c46c"/><stop offset="1" stop-color="#b98b3c"/></linearGradient></defs>
+    <rect width="540" height="476" fill="url(#sky)"/>
+    <circle cx="378" cy="76" r="26" fill="#fff3c1"/>
+    <path d="M0 228 Q151 161 297 238 T540 218 L540 476 L0 476Z" fill="#8bbd72"/>
+    <path d="M0 295 Q162 247 540 314 L540 476 L0 476Z" fill="url(#field)"/>
+    <path d="M194 476 Q237 352 324 309" fill="none" stroke="#f6e6c0" stroke-width="16"/>
+    <g fill="#e8892b"><circle cx="64" cy="152" r="52"/><circle cx="129" cy="119" r="46"/><circle cx="486" cy="142" r="58"/><circle cx="421" cy="114" r="44"/></g>
+    <g fill="#a8561e"><rect x="54" y="161" width="9" height="152"/><rect x="475" y="152" width="10" height="166"/></g>
+    <path d="M334 476 L421 342 L507 476Z" fill="#f2a45c"/>
+    <path d="M421 342 L421 476" stroke="#8a5326" stroke-width="3"/>
+    </svg>

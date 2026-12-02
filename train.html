@@ -3,90 +3,46 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="去哪儿旅行网页仿制作品 - 24002120516 刘丁荣">
+  <meta name="description" content="去哪儿旅行移动端仿制作品 - 24002120516 刘丁荣">
   <title>火车票频道 - 24002120516 刘丁荣</title>
   <link rel="icon" href="images/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
 <!-- 学号：24002120516  姓名：刘丁荣 -->
-<header class="liu_header">
-  <div class="liu_wrap liu_header_inner">
-    <a class="liu_logo" href="index.html">
-      <img src="images/logo.svg" alt="去哪儿旅行站点标记">
-      <span class="liu_logo_text">去哪儿旅行<small>QUNAR TRAVEL</small></span>
-    </a>
-    <nav class="liu_nav">
-      <a class="liu_nav_link" href="index.html">首页</a>
-      <a class="liu_nav_link" href="flight.html">机票</a>
-      <a class="liu_nav_link" href="hotel.html">酒店</a>
-      <a class="liu_nav_link" href="train.html">火车票</a>
-      <a class="liu_nav_link" href="ticket.html">门票玩乐</a>
-      <a class="liu_nav_link" href="user.html">我的</a>
-      <a class="liu_nav_link" href="admin.html">后台管理</a>
-    </nav>
-    <div class="liu_header_actions">
-      <span class="liu_user_badge"><img src="images/avatar.svg" alt="用户头像"><span id="liu_header_user">你好，游客</span></span>
-      <a class="liu_btn liu_btn_small" href="login.html" id="liu_login_link">登录 / 注册</a>
-    </div>
-  </div>
-</header>
-<main class="liu_main">
-<div class="liu_page_banner liu_wrap">
-  <img src="images/banner-mountain.svg" alt="频道横幅">
-  <div class="liu_banner_mask"></div>
-  <div class="liu_page_banner_text"><h1>火车票频道</h1><p>高铁动车普速全覆盖，行程安排更从容</p></div>
+<div class="liu_app">
+<div class="liu_sub_header"><a href="index.html" title="返回首页">‹</a><strong>火车票</strong></div>
+  <main class="liu_main">
+<div class="liu_sub_body"><div class="liu_page_banner liu_wrap"><img src="images/banner-mountain.svg" alt="频道横幅"><div class="liu_banner_mask"></div><div class="liu_page_banner_text"><h1>火车票频道</h1><p>高铁动车普速全覆盖，行程安排更从容</p></div></div>
+<div class="liu_card liu_panel">
+  <form class="liu_search_form" id="liu_train_form">
+    <div class="liu_field"><label>出发站</label><input name="from" data-cities="北京,上海,成都,厦门,杭州,青岛,福州" value="北京"></div>
+    <div class="liu_swap" id="liu_swap_train" title="交换出发与到达">⇄</div>
+    <div class="liu_field"><label>到达站</label><input name="to" data-cities="北京,上海,成都,厦门,杭州,青岛,福州" value="上海"></div>
+    <div class="liu_field"><label>出发日期</label><input type="date" name="date"></div>
+    <button class="liu_btn liu_btn_orange" type="submit">查询车票</button>
+  </form>
 </div>
-<div class="liu_wrap">
-  <div class="liu_card liu_panel">
-    <form class="liu_search_form" id="liu_train_form">
-      <div class="liu_field"><label>出发站</label><input name="from" data-cities="北京,上海,成都,厦门,杭州,青岛,福州" value="北京"></div>
-      <div class="liu_swap" id="liu_swap_train" title="交换出发与到达">⇄</div>
-      <div class="liu_field"><label>到达站</label><input name="to" data-cities="北京,上海,成都,厦门,杭州,青岛,福州" value="上海"></div>
-      <div class="liu_field"><label>出发日期</label><input type="date" name="date"></div>
-      <button class="liu_btn liu_btn_orange" type="submit">查询车票</button>
-    </form>
-  </div>
-  <div class="liu_card liu_results" style="margin-top:22px">
-    <div class="liu_results_head"><div class="liu_search_tabs" id="liu_train_tabs"><button class="liu_search_tab liu_active" data-type="全部">全部车次</button><button class="liu_search_tab" data-type="高铁">高铁</button><button class="liu_search_tab" data-type="动车">动车</button><button class="liu_search_tab" data-type="普速">普速</button></div>
-      <div class="liu_sort"><button class="liu_sort_btn liu_active" data-sort="depart">按发车时间</button><button class="liu_sort_btn" data-sort="price">按价格</button></div>
-    </div>
-    <div class="liu_text_muted" id="liu_result_count" style="margin-bottom:8px">共 0 趟车次</div>
-    <div id="liu_results"></div>
-  </div>
+<div class="liu_card liu_results" style="margin-top:14px">
+  <div class="liu_results_head"><div class="liu_search_tabs" id="liu_train_tabs"><button class="liu_search_tab liu_active" data-type="全部">全部车次</button><button class="liu_search_tab" data-type="高铁">高铁</button><button class="liu_search_tab" data-type="动车">动车</button><button class="liu_search_tab" data-type="普速">普速</button></div>
+    <div class="liu_sort"><button class="liu_sort_btn liu_active" data-sort="depart">按发车时间</button><button class="liu_sort_btn" data-sort="price">按价格</button></div></div>
+  <div class="liu_text_muted" id="liu_result_count" style="margin-bottom:8px">共 0 趟车次</div>
+  <div id="liu_results"></div>
+</div></div>
+  </main>
+<nav class="liu_tabbar">
+    <a class="liu_tab_item liu_active" href="index.html"><i class="liu_tab_icon">🐬</i><span>首页</span></a>
+    <a class="liu_tab_item " href="trip.html"><i class="liu_tab_icon">📋</i><span>行程</span></a>
+    <a class="liu_tab_item " href="service.html"><i class="liu_tab_icon">💬</i><span>客服</span></a>
+    <a class="liu_tab_item " href="world.html"><i class="liu_tab_icon">📍</i><span>看世界</span></a>
+    <a class="liu_tab_item " href="user.html"><i class="liu_tab_icon">😊</i><span>我的</span></a>
+  </nav>
 </div>
-</main>
-<footer class="liu_footer">
-  <div class="liu_wrap liu_footer_grid">
-    <div>
-      <h4>关于去哪儿旅行</h4>
-      <p>专注机票、酒店、火车票与景点门票的一站式旅行服务。</p>
-      <p>让每一次出发都更轻松、更划算。</p>
-    </div>
-    <div>
-      <h4>快速导航</h4>
-      <p><a href="flight.html">机票预订</a></p>
-      <p><a href="hotel.html">酒店预订</a></p>
-      <p><a href="train.html">火车票查询</a></p>
-    </div>
-    <div>
-      <h4>服务支持</h4>
-      <p><a href="user.html">我的订单</a></p>
-      <p><a href="user.html">个人设置</a></p>
-      <p><a href="admin.html">后台管理</a></p>
-    </div>
-    <div>
-      <h4>原创声明</h4>
-      <p>本项目为网页设计课程作业，使用原生 HTML、CSS、JavaScript 编写。</p>
-      <p>作者：刘丁荣　学号：24002120516</p>
-    </div>
-  </div>
-  <div class="liu_footer_bottom">© 2026 去哪儿旅行网页仿制作品　|　24002120516 刘丁荣　|　仅用于课程学习展示</div>
-</footer>
-<button class="liu_back_top" title="返回顶部">↑</button>
 <script src="js/fallback-data.js"></script>
 <script src="js/api.js"></script>
 <script src="js/common.js"></script>
+<script src="js/app.js"></script>
 
 <script src="js/train.js"></script>
 </body>
