@@ -17,11 +17,16 @@ TABS = [
 
 # 线性图标路径，直接内联渲染，避免 emoji 与截图风格不一致
 ICON_PATHS = {
-    "home": '<path d="M7 11V8.4a3 3 0 0 1 5 0l0 1 0-1a3 3 0 0 1 5 0V11"/><path d="M7 11v4.2a4.8 4.8 0 0 0 4.8 4.8h.4a4.8 4.8 0 0 0 4.8-4.8V11"/><circle cx="5.4" cy="11.6" r="2.6"/><circle cx="18.6" cy="11.6" r="2.6"/><circle cx="5.4" cy="11.6" r=".8" fill="currentColor" stroke="none"/><circle cx="18.6" cy="11.6" r=".8" fill="currentColor" stroke="none"/>',
+    "home": '<path d="M7 10.4V8.6C7 6.6 9.7 6.2 10.8 8.2L12 9.7L13.2 8.2C14.3 6.2 17 6.6 17 8.6V14a5 5 0 0 1-5 5h0a5 5 0 0 1-5-5V10.4"/><circle cx="5.2" cy="11.4" r="2.6"/><circle cx="18.8" cy="11.4" r="2.6"/><circle cx="5.2" cy="11.4" r=".8" fill="currentColor" stroke="none"/><circle cx="18.8" cy="11.4" r=".8" fill="currentColor" stroke="none"/>',
+    "home_active": '<path fill="currentColor" stroke="none" d="M7 10.4V8.6C7 6.6 9.7 6.2 10.8 8.2L12 9.7L13.2 8.2C14.3 6.2 17 6.6 17 8.6V14a5 5 0 0 1-5 5h0a5 5 0 0 1-5-5V10.4Z"/><circle cx="5.2" cy="11.4" r="2.6" fill="currentColor" stroke="none"/><circle cx="18.8" cy="11.4" r="2.6" fill="currentColor" stroke="none"/><circle cx="5.2" cy="11.4" r=".8" fill="#fff" stroke="none"/><circle cx="18.8" cy="11.4" r=".8" fill="#fff" stroke="none"/>',
     "trip": '<path d="M6 3.5h10.2a2.3 2.3 0 0 1 2.3 2.3v10.9a3.8 3.8 0 0 1-3.8 3.8H6a2.5 2.5 0 0 1-2.5-2.5V6A2.5 2.5 0 0 1 6 3.5Z"/><path d="M8 9h6.5M8 13h3.5"/>',
-    "service": '<path d="M12 3.2a8.4 8.4 0 1 1-6.6 13.4l-.4 3.4 3.9-1.6A8.4 8.4 0 0 1 12 3.2Z"/><circle cx="8.5" cy="11.4" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="11.4" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.5" cy="11.4" r="1.2" fill="currentColor" stroke="none"/>',
+    "service": '<path d="M20 11.4a8 8 0 0 1-8 8H8.4L4.2 21l1-4.2A8 8 0 1 1 20 11.4Z"/><circle cx="8.3" cy="11.4" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="11.4" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.7" cy="11.4" r="1.2" fill="currentColor" stroke="none"/>',
+    "service_active": '<path fill="currentColor" stroke="none" d="M20 11.4a8 8 0 0 1-8 8H8.4L4.2 21l1-4.2A8 8 0 1 1 20 11.4Z"/><circle cx="8.3" cy="11.4" r="1.2" fill="#fff" stroke="none"/><circle cx="12" cy="11.4" r="1.2" fill="#fff" stroke="none"/><circle cx="15.7" cy="11.4" r="1.2" fill="#fff" stroke="none"/>',
     "world": '<path d="M12 21.5s6.8-6.3 6.8-11a6.8 6.8 0 1 0-13.6 0c0 4.7 6.8 11 6.8 11Z"/><circle cx="12" cy="10.3" r="2.4"/>',
+    "world_active": '<path fill="currentColor" stroke="none" d="M12 21.5s6.8-6.3 6.8-11a6.8 6.8 0 1 0-13.6 0c0 4.7 6.8 11 6.8 11Z"/><circle cx="12" cy="10.3" r="2.4" fill="#fff" stroke="none"/>',
     "mine": '<circle cx="12" cy="12" r="9"/><path d="M8.6 14.1a4.6 4.6 0 0 0 6.8 0"/>',
+    "mine_active": '<circle cx="12" cy="12" r="9" fill="currentColor" stroke="none"/><path d="M8.6 14.1a4.6 4.6 0 0 0 6.8 0" fill="none" stroke="#fff" stroke-width="1.7"/>',
+    "trip_active": '<path fill="currentColor" stroke="none" d="M6 3.5h10.2a2.3 2.3 0 0 1 2.3 2.3v10.9a3.8 3.8 0 0 1-3.8 3.8H6a2.5 2.5 0 0 1-2.5-2.5V6A2.5 2.5 0 0 1 6 3.5Z"/><path d="M8 9h6.5M8 13h3.5" fill="none" stroke="#fff" stroke-width="1.7"/>',
     "coupon": '<path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4V7Z"/><path d="M12 7v10"/>',
     "star": '<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.6l6.2-.9L12 3Z"/>',
     "points": '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v5c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 11v5c0 1.7 3.6 3 8 3s8-1.3 8-3v-5"/>',
@@ -49,7 +54,7 @@ def icon_svg(name, cls="liu_icon"):
 
 def tabbar(active):
     items = "\n".join(
-        f'    <a class="liu_tab_item {"liu_active" if href == active else ""}" href="{href}"><i class="liu_tab_icon">{icon_svg(key)}</i><span>{label}</span></a>'
+        f'    <a class="liu_tab_item {"liu_active" if href == active else ""}" href="{href}"><i class="liu_tab_icon">{icon_svg(key + "_active" if href == active else key)}</i><span>{label}</span></a>'
         for href, label, key in TABS
     )
     return f'<nav class="liu_tabbar">\n{items}\n  </nav>'
