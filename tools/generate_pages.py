@@ -107,18 +107,18 @@ home_body = '''<section class="liu_home_hero">
   <div class="liu_home_meta"><span>广告</span><span>资质&规则</span></div>
 </section>
 <div class="liu_entry_grid">
-  <a class="liu_entry liu_entry_main liu_entry_orange" href="hotel.html"><strong>酒店</strong><small>特价酒店</small><b class="liu_entry_art">🏨</b></a>
-  <a class="liu_entry liu_entry_peach" href="hotel.html"><span class="liu_badge">有补贴</span><b class="liu_entry_art">🏠</b><span>民宿·客栈</span></a>
-  <a class="liu_entry liu_entry_peach" href="hotel.html"><b class="liu_entry_art">🌍</b><span>海外酒店</span></a>
-  <a class="liu_entry liu_entry_peach" href="hotel.html"><b class="liu_entry_art">🏨</b><span>特价酒店</span></a>
-  <a class="liu_entry liu_entry_main liu_entry_blue" href="flight.html"><strong>机票</strong><small>低价机票</small><b class="liu_entry_art">✈️</b></a>
-  <a class="liu_entry liu_entry_sky" href="train.html"><b class="liu_entry_art">🚆</b><span>火车·高铁</span></a>
-  <a class="liu_entry liu_entry_sky" href="ticket.html"><span class="liu_badge">有补贴</span><b class="liu_entry_art">🚗</b><span>租车自驾</span></a>
-  <a class="liu_entry liu_entry_sky" href="flight.html"><b class="liu_entry_art">🚐</b><span>接送/送机</span></a>
-  <a class="liu_entry liu_entry_main liu_entry_green" href="ticket.html"><strong>旅游</strong><small>出境/国内游</small><b class="liu_entry_art">🌴</b></a>
-  <a class="liu_entry liu_entry_mint" href="ticket.html"><b class="liu_entry_art">🎫</b><span>门票·日游</span></a>
+  <a class="liu_entry liu_entry_main liu_entry_orange" href="world.html"><strong>酒店</strong><small>特价酒店</small><b class="liu_entry_art">🏨</b></a>
+  <a class="liu_entry liu_entry_peach" href="world.html"><span class="liu_badge">有补贴</span><b class="liu_entry_art">🏠</b><span>民宿·客栈</span></a>
+  <a class="liu_entry liu_entry_peach" href="world.html"><b class="liu_entry_art">🌍</b><span>海外酒店</span></a>
+  <a class="liu_entry liu_entry_peach" href="world.html"><b class="liu_entry_art">🏨</b><span>特价酒店</span></a>
+  <a class="liu_entry liu_entry_main liu_entry_blue" href="world.html"><strong>机票</strong><small>低价机票</small><b class="liu_entry_art">✈️</b></a>
+  <a class="liu_entry liu_entry_sky" href="world.html"><b class="liu_entry_art">🚆</b><span>火车·高铁</span></a>
+  <a class="liu_entry liu_entry_sky" href="world.html"><span class="liu_badge">有补贴</span><b class="liu_entry_art">🚗</b><span>租车自驾</span></a>
+  <a class="liu_entry liu_entry_sky" href="world.html"><b class="liu_entry_art">🚐</b><span>接送/送机</span></a>
+  <a class="liu_entry liu_entry_main liu_entry_green" href="world.html"><strong>旅游</strong><small>出境/国内游</small><b class="liu_entry_art">🌴</b></a>
+  <a class="liu_entry liu_entry_mint" href="world.html"><b class="liu_entry_art">🎫</b><span>门票·日游</span></a>
   <a class="liu_entry liu_entry_mint" href="world.html"><b class="liu_entry_art">🚌</b><span>跟团游</span></a>
-  <a class="liu_entry liu_entry_mint" href="settings.html"><b class="liu_entry_art">💰</b><span>借钱/分期</span></a>
+  <a class="liu_entry liu_entry_mint" href="user.html"><b class="liu_entry_art">💰</b><span>借钱/分期</span></a>
 </div>
 <div class="liu_promo">
   <img src="images/home-promo.svg" alt="春节大促活动插画">
@@ -133,8 +133,8 @@ home_body = '''<section class="liu_home_hero">
   <div class="liu_coupon"><b>周边游券</b><small>18点抢</small><i>🎡</i></div>
 </div>
 <div class="liu_photo_pair liu_home_pair">
-  <a class="liu_photo_card" href="detail.html?type=destination&id=d1"><img src="images/home-island.svg" alt="海岛风景"><span class="liu_photo_caption">枸杞岛</span></a>
-  <a class="liu_photo_card" href="detail.html?type=destination&id=d3"><img src="images/home-fishing.svg" alt="渔村风光"></a>
+  <a class="liu_photo_card" href="world.html"><img src="images/home-island.svg" alt="海岛风景"><span class="liu_photo_caption">枸杞岛</span></a>
+  <a class="liu_photo_card" href="world.html"><img src="images/home-fishing.svg" alt="渔村风光"></a>
 </div>'''
 
 # ---------------- 行程 ----------------
@@ -142,13 +142,13 @@ trip_body = '''<section class="liu_trip_hero">
   <img src="images/banner-trip.svg" alt="秋日露营插画">
   <div class="liu_trip_hero_shade"></div>
   <div class="liu_trip_tabs"><button class="liu_active" type="button">我的行程</button><button type="button">全部订单</button></div>
-  <div class="liu_trip_hero_text"><strong>赏秋寻韵</strong><span>去哪儿免费定制“私人专属行程”</span><a class="liu_trip_button" href="order.html">专业定制师</a></div>
+  <div class="liu_trip_hero_text"><strong>赏秋寻韵</strong><span>去哪儿免费定制“私人专属行程”</span><a class="liu_trip_button" href="trip.html">专业定制师</a></div>
 </section>
 <div class="liu_sheet liu_trip_sheet">
   <h2 class="liu_inspire_title">旅行灵感</h2>
   <div class="liu_inspire_pair">
-    <a class="liu_inspire_card" href="detail.html?type=guide&id=g1"><img src="images/trip-lake.svg" alt="山水营地"><p>京郊小桂林｜带小狗游山玩水 ⛰️ 坐快艇 🚤 徒步 🐾</p></a>
-    <a class="liu_inspire_card" href="detail.html?type=hotel&id=h4"><img src="images/trip-beijing.svg" alt="北京民宿室内"><p>京郊宝藏度假民宿，乡野生活治愈身心</p></a>
+    <a class="liu_inspire_card" href="world.html"><img src="images/trip-lake.svg" alt="山水营地"><p>京郊小桂林｜带小狗游山玩水 ⛰️ 坐快艇 🚤 徒步 🐾</p></a>
+    <a class="liu_inspire_card" href="trip.html"><img src="images/trip-beijing.svg" alt="北京民宿室内"><p>京郊宝藏度假民宿，乡野生活治愈身心</p></a>
   </div>
   <div class="liu_inspire_pair liu_inspire_extra">
     <div class="liu_inspire_mini"><i class="liu_mini_avatar"></i><small>带狗狗游山玩水的小分队</small><span>♡ 49</span></div>
@@ -198,9 +198,9 @@ world_cards = [
 
 def world_card(src, cls, title, sub):
     if cls:
-        return (f'<a class="liu_world_card {cls}" href="detail.html?type=destination&id=d1">'
+        return (f'<a class="liu_world_card {cls}" href="world.html">'
                 f'<img src="{src}" alt="{title}"><span class="liu_world_card_label">{title}</span></a>')
-    return (f'<a class="liu_world_card" href="detail.html?type=destination&id=d2">'
+    return (f'<a class="liu_world_card" href="world.html">'
             f'<div class="liu_world_thumb"><img src="{src}" alt="{title}"></div>'
             f'<div class="liu_world_info"><b>{title}</b><small>{sub}</small></div></a>')
 
@@ -237,178 +237,26 @@ mine_body = '''<section class="liu_mine_head">
 </section>
 <div class="liu_vip">
   <div class="liu_vip_main"><div><strong>V1 大众会员</strong><div class="liu_vip_perks"><span><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v5c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 11v5c0 1.7 3.6 3 8 3s8-1.3 8-3v-5"/></svg>积分当钱花</span><span><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h15a1 1 0 0 1 1 1v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a1 1 0 0 1 1-1Z"/><path d="M4 7V5a2 2 0 0 1 2-2h11"/><path d="M16 13h3"/></svg>酒店免费取消</span><span><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3V2h6v1"/><path d="M9 10h6M9 14h6"/></svg>延迟退房</span></div></div><div class="liu_crown"><svg viewBox="0 0 64 56"><path d="M6 16 20 28 32 8l12 20 14-12-6 36H12L6 16Z"/><path d="M12 48h40"/></svg></div></div>
-  <div class="liu_vip_foot"><span>更多会员惊喜，敬请期待</span><a href="settings.html">立即查看 ›</a></div>
+  <div class="liu_vip_foot"><span>更多会员惊喜，敬请期待</span><a href="user.html">立即查看 ›</a></div>
 </div>
 <div class="liu_mine_card liu_mine_grid">
   <div><b class="liu_orange">7</b><small>优惠券</small></div><div><b>0</b><small>收藏浏览</small></div><div><b>0</b><small>积分</small></div>
 </div>
 <div class="liu_mine_card liu_order_grid">
-  <a href="orders.html"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/></svg><small>待付款</small></a><a href="orders.html"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3V2h6v1"/><path d="M9 10h6M9 14h6"/></svg><small>待出行</small></a><a href="orders.html"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15a3 3 0 0 1-3 3H8l-4 3V6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v9Z"/><path d="M8 9h8M8 13h5"/></svg><small>待点评</small></a><a href="orders.html"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 6"/><path d="M4 5v5h5"/><path d="M12 8v5M9.5 9.5h5"/></svg><small>退款/售后</small></a><a class="liu_order_last" href="orders.html"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><small>我的订单</small></a>
+  <a href="user.html"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/></svg><small>待付款</small></a><a href="user.html"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3V2h6v1"/><path d="M9 10h6M9 14h6"/></svg><small>待出行</small></a><a href="user.html"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15a3 3 0 0 1-3 3H8l-4 3V6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v9Z"/><path d="M8 9h8M8 13h5"/></svg><small>待点评</small></a><a href="user.html"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 6"/><path d="M4 5v5h5"/><path d="M12 8v5M9.5 9.5h5"/></svg><small>退款/售后</small></a><a class="liu_order_last" href="user.html"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><small>我的订单</small></a>
 </div>
-<div class="liu_mine_notice"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14"/><path d="M8 17l-2 4M16 17l2 4"/><path d="M9 13h.01M15 13h.01"/></svg><span>登录12306账号可享极速出票、优先退改</span><a href="train.html">去查看 ›</a></div>
+<div class="liu_mine_notice"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14"/><path d="M8 17l-2 4M16 17l2 4"/><path d="M9 13h.01M15 13h.01"/></svg><span>登录12306账号可享极速出票、优先退改</span><a href="world.html">去查看 ›</a></div>
 <div class="liu_mine_card liu_money_grid">
-  <div><b>20万</b><small>信用贷<br>最高可借</small></div><div><b>10万</b><small>拿去花<br>最高额度</small></div><div><b>50万</b><small>生意人贷<br>最高可借</small></div><div><b>20万</b><small>银行专区<br>最高可借</small></div><a class="liu_wallet" href="settings.html"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h15a1 1 0 0 1 1 1v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a1 1 0 0 1 1-1Z"/><path d="M4 7V5a2 2 0 0 1 2-2h11"/><path d="M16 13h3"/></svg><small>我的钱包</small></a>
+  <div><b>20万</b><small>信用贷<br>最高可借</small></div><div><b>10万</b><small>拿去花<br>最高额度</small></div><div><b>50万</b><small>生意人贷<br>最高可借</small></div><div><b>20万</b><small>银行专区<br>最高可借</small></div><a class="liu_wallet" href="user.html"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h15a1 1 0 0 1 1 1v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a1 1 0 0 1 1-1Z"/><path d="M4 7V5a2 2 0 0 1 2-2h11"/><path d="M16 13h3"/></svg><small>我的钱包</small></a>
 </div>
 <div class="liu_mine_card liu_mine_five">
-  <a href="settings.html"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M6.5 15c1-2 4-2 5 0M14 9h4M14 13h4M14 17h4"/></svg><small>常用信息</small></a><a href="settings.html"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><small>我的发票</small></a><a href="settings.html"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h8v14H8z"/><path d="M11 9h3M11 13h3"/></svg><small>权益卡</small></a><a href="settings.html"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="M14 6l4 4"/></svg><small>我的点评</small></a><a href="settings.html"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v15H5V3Z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><small>我的笔记</small></a>
+  <a href="user.html"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M6.5 15c1-2 4-2 5 0M14 9h4M14 13h4M14 17h4"/></svg><small>常用信息</small></a><a href="user.html"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><small>我的发票</small></a><a href="user.html"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h8v14H8z"/><path d="M11 9h3M11 13h3"/></svg><small>权益卡</small></a><a href="user.html"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="M14 6l4 4"/></svg><small>我的点评</small></a><a href="user.html"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v15H5V3Z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><small>我的笔记</small></a>
   <span class="liu_page_dot"></span>
 </div>
 <div class="liu_photo_pair liu_mine_photo">
-  <a class="liu_photo_card" href="detail.html?type=guide&id=g1"><img src="images/mine-card1.svg" alt="旅行祝福"><span class="liu_photo_mine_text">WISHING YOU<br>MORE HAPPINESS</span><span class="liu_photo_mine_cn">快乐多一点</span></a>
-  <a class="liu_photo_card" href="detail.html?type=hotel&id=h3"><img src="images/mine-card2.svg" alt="粉色民宿"><span class="liu_photo_top">怀柔宝藏民宿</span></a>
+  <a class="liu_photo_card" href="world.html"><img src="images/mine-card1.svg" alt="旅行祝福"><span class="liu_photo_mine_text">WISHING YOU<br>MORE HAPPINESS</span><span class="liu_photo_mine_cn">快乐多一点</span></a>
+  <a class="liu_photo_card" href="world.html"><img src="images/mine-card2.svg" alt="粉色民宿"><span class="liu_photo_top">怀柔宝藏民宿</span></a>
 </div>'''
-
-# ---------------- 子页面（保留功能，套用移动端外壳） ----------------
-def channel_banner(image, title, subtitle):
-    return f'''<div class="liu_page_banner liu_wrap"><img src="{image}" alt="频道横幅"><div class="liu_banner_mask"></div><div class="liu_page_banner_text"><h1>{title}</h1><p>{subtitle}</p></div></div>'''
-
-
-flight_body = sub_body(channel_banner("images/banner-beach.svg", "机票频道", "比价、筛选、收藏，找到最适合你的航班") + '''
-<div class="liu_card liu_panel">
-  <form class="liu_search_form" id="liu_flight_form">
-    <div class="liu_field"><label>出发城市</label><input name="from" data-cities="北京,上海,广州,深圳,三亚,成都,厦门,杭州,青岛,南京,重庆,西安" value="北京"></div>
-    <div class="liu_swap" id="liu_swap_flight" title="交换出发与到达">⇄</div>
-    <div class="liu_field"><label>到达城市</label><input name="to" data-cities="北京,上海,广州,深圳,三亚,成都,厦门,杭州,青岛,南京,重庆,西安" value="三亚"></div>
-    <div class="liu_field"><label>出发日期</label><input type="date" name="date"></div>
-    <div class="liu_field"><label>航空公司</label><select name="airline"><option>全部航司</option><option>中国南方航空</option><option>海南航空</option><option>中国东方航空</option><option>春秋航空</option><option>四川航空</option><option>吉祥航空</option><option>中国国航</option><option>厦门航空</option></select></div>
-    <button class="liu_btn liu_btn_orange" type="submit">搜索</button>
-  </form>
-</div>
-<div class="liu_list_layout">
-  <aside class="liu_card liu_filter"><h3>筛选条件</h3>
-    <div class="liu_filter_group"><h4>航空公司</h4><div id="liu_airline_filters"></div></div>
-    <div class="liu_filter_group"><h4>价格上限：<span class="liu_text_orange" id="liu_price_label">1500</span> 元</h4><input class="liu_range" type="range" id="liu_price_range" min="300" max="1500" step="50" value="1500"></div>
-    <button class="liu_btn liu_btn_light liu_btn_block" id="liu_reset_filter">重置筛选</button>
-    <div class="liu_card liu_hot_lines"><h3>热门航线</h3><ul id="liu_hot_lines"></ul></div>
-  </aside>
-  <section class="liu_card liu_results">
-    <div class="liu_results_head"><span class="liu_text_muted" id="liu_result_count">共 0 个航班</span>
-      <div class="liu_sort"><button class="liu_sort_btn liu_active" data-sort="price">价格优先</button><button class="liu_sort_btn" data-sort="time">起飞时间</button><button class="liu_sort_btn" data-sort="duration">飞行时长</button></div></div>
-    <div id="liu_results"></div>
-  </section>
-</div>''')
-
-hotel_body = sub_body(channel_banner("images/banner-city.svg", "酒店频道", "从海边度假到城市商旅，找到心仪的下榻之处") + '''
-<div class="liu_card liu_panel">
-  <form class="liu_search_form" id="liu_hotel_form">
-    <div class="liu_field"><label>目的地</label><input name="city" data-cities="三亚,成都,厦门,北京,杭州,上海,青岛" value="三亚"></div>
-    <div class="liu_field"><label>入住日期</label><input type="date" name="checkin"></div>
-    <div class="liu_field"><label>离店日期</label><input type="date" name="checkout"></div>
-    <div class="liu_field"><label>房间人数</label><select name="guests"><option>1间2人</option><option>1间1人</option><option>2间4人</option></select></div>
-    <button class="liu_btn liu_btn_orange" type="submit">搜索</button>
-  </form>
-</div>
-<div class="liu_list_layout">
-  <aside class="liu_card liu_filter"><h3>筛选条件</h3>
-    <div class="liu_filter_group"><h4>城市</h4><select id="liu_city_filter" style="width:100%;padding:9px;border:1px solid var(--liu-border);border-radius:8px"><option value="">全部城市</option><option>三亚</option><option>成都</option><option>厦门</option><option>北京</option><option>杭州</option><option>上海</option><option>青岛</option></select></div>
-    <div class="liu_filter_group"><h4>酒店星级</h4><div id="liu_star_filters"><label class="liu_check"><input type="checkbox" value="5"> 五星级</label><label class="liu_check"><input type="checkbox" value="4"> 四星级</label><label class="liu_check"><input type="checkbox" value="3"> 三星级</label></div></div>
-    <div class="liu_filter_group"><h4>价格上限：<span class="liu_text_orange" id="liu_price_label">1500</span> 元</h4><input class="liu_range" type="range" id="liu_price_range" min="300" max="1500" step="50" value="1500"></div>
-    <button class="liu_btn liu_btn_light liu_btn_block" id="liu_reset_filter">重置筛选</button>
-  </aside>
-  <section class="liu_card liu_results">
-    <div class="liu_results_head"><span class="liu_text_muted" id="liu_result_count">共 0 家酒店</span>
-      <div class="liu_sort"><button class="liu_sort_btn liu_active" data-sort="recommend">综合推荐</button><button class="liu_sort_btn" data-sort="price">价格优先</button><button class="liu_sort_btn" data-sort="score">评分优先</button></div></div>
-    <div id="liu_results"></div>
-  </section>
-</div>''')
-
-train_body = sub_body(channel_banner("images/banner-mountain.svg", "火车票频道", "高铁动车普速全覆盖，行程安排更从容") + '''
-<div class="liu_card liu_panel">
-  <form class="liu_search_form" id="liu_train_form">
-    <div class="liu_field"><label>出发站</label><input name="from" data-cities="北京,上海,成都,厦门,杭州,青岛,福州" value="北京"></div>
-    <div class="liu_swap" id="liu_swap_train" title="交换出发与到达">⇄</div>
-    <div class="liu_field"><label>到达站</label><input name="to" data-cities="北京,上海,成都,厦门,杭州,青岛,福州" value="上海"></div>
-    <div class="liu_field"><label>出发日期</label><input type="date" name="date"></div>
-    <button class="liu_btn liu_btn_orange" type="submit">查询车票</button>
-  </form>
-</div>
-<div class="liu_card liu_results" style="margin-top:14px">
-  <div class="liu_results_head"><div class="liu_search_tabs" id="liu_train_tabs"><button class="liu_search_tab liu_active" data-type="全部">全部车次</button><button class="liu_search_tab" data-type="高铁">高铁</button><button class="liu_search_tab" data-type="动车">动车</button><button class="liu_search_tab" data-type="普速">普速</button></div>
-    <div class="liu_sort"><button class="liu_sort_btn liu_active" data-sort="depart">按发车时间</button><button class="liu_sort_btn" data-sort="price">按价格</button></div></div>
-  <div class="liu_text_muted" id="liu_result_count" style="margin-bottom:8px">共 0 趟车次</div>
-  <div id="liu_results"></div>
-</div>''')
-
-ticket_body = sub_body(channel_banner("images/banner-beach.svg", "门票玩乐频道", "热门景点、亲子乐园与船票，电子票即买即用") + '''
-<div class="liu_card liu_panel">
-  <div class="liu_search_form" style="grid-template-columns:2fr 1fr 1fr auto">
-    <div class="liu_field"><label>关键词</label><input id="liu_keyword" placeholder="输入景点名称或城市"></div>
-    <div class="liu_field"><label>城市</label><select id="liu_city_filter"><option value="">全部城市</option><option>三亚</option><option>成都</option><option>厦门</option><option>上海</option><option>杭州</option><option>北京</option></select></div>
-    <div class="liu_field"><label>游玩日期</label><input type="date" id="liu_play_date"></div>
-    <button class="liu_btn liu_btn_orange" id="liu_search_btn">搜索门票</button>
-  </div>
-</div>
-<section class="liu_section"><div class="liu_section_head"><div><h2 class="liu_section_title">热门玩乐项目</h2><p class="liu_section_sub" id="liu_result_count">显示全部项目</p></div>
-  <div class="liu_sort" id="liu_category_tabs"><button class="liu_sort_btn liu_active" data-category="全部">全部</button><button class="liu_sort_btn" data-category="景点门票">景点门票</button><button class="liu_sort_btn" data-category="船票">船票</button><button class="liu_sort_btn" data-category="玩乐">玩乐</button></div></div>
-  <div class="liu_grid liu_grid_dest" id="liu_results"></div>
-</section>''')
-
-detail_body = sub_body('''<div class="liu_crumb"><a href="index.html">首页</a> › <span id="liu_crumb_current">内容详情</span> › <span id="liu_crumb_title">详情</span></div>
-<div class="liu_card liu_detail_top">
-  <div><img class="liu_gallery_main" id="liu_gallery_main" src="images/banner-beach.svg" alt="内容主图"><div class="liu_gallery_thumbs" id="liu_gallery_thumbs"></div></div>
-  <div><div id="liu_detail_info"><h1 class="liu_detail_title">正在加载内容…</h1></div><div class="liu_card liu_book_box" id="liu_book_box"></div></div>
-</div>
-<div class="liu_card"><div class="liu_detail_tabs" id="liu_detail_tabs"><button class="liu_detail_tab liu_active" data-tab="intro">内容介绍</button><button class="liu_detail_tab" data-tab="features">实用信息</button><button class="liu_detail_tab" data-tab="reviews">游客评价</button></div><div class="liu_detail_content" id="liu_detail_content"></div></div>
-<section class="liu_section"><div class="liu_section_head"><div><h2 class="liu_section_title">你可能也喜欢</h2><p class="liu_section_sub">更多精彩目的地推荐</p></div></div><div class="liu_related" id="liu_related_grid"></div></section>''')
-
-order_body = sub_body('''<div class="liu_crumb"><a href="index.html">首页</a> › 订单填写</div>
-<div class="liu_form_page">
-  <form class="liu_card liu_form_card" id="liu_order_form"><h2>填写订单信息</h2>
-    <div class="liu_card" id="liu_product_info" style="padding:14px;margin-bottom:18px;background:#f6faff"></div>
-    <div class="liu_form_grid">
-      <div class="liu_field"><label>联系人姓名 *</label><input id="liu_contact" placeholder="请输入真实姓名"><div class="liu_form_error" id="liu_contact_error"></div></div>
-      <div class="liu_field"><label>手机号码 *</label><input id="liu_phone" placeholder="11 位手机号码"><div class="liu_form_error" id="liu_phone_error"></div></div>
-      <div class="liu_field"><label>证件号码 *</label><input id="liu_idcard" placeholder="身份证号后 6 位即可"><div class="liu_form_error" id="liu_idcard_error"></div></div>
-      <div class="liu_field"><label>出行日期</label><input type="date" id="liu_order_date"></div>
-      <div class="liu_field"><label>出行人数 *</label><select id="liu_count"><option value="1">1 人</option><option value="2">2 人</option><option value="3">3 人</option><option value="4">4 人</option><option value="5">5 人</option></select></div>
-      <div class="liu_field"><label>备注</label><input id="liu_remark" placeholder="选填，如需要无烟房"></div>
-    </div>
-    <button class="liu_btn liu_btn_orange liu_btn_block" type="submit" id="liu_submit_order">提交订单</button><div class="liu_form_error" id="liu_form_error"></div>
-  </form>
-  <aside class="liu_card liu_order_summary"><h3>费用明细</h3>
-    <div class="liu_summary_row"><span>产品名称</span><span id="liu_sum_title">—</span></div><div class="liu_summary_row"><span>单价</span><span id="liu_sum_unit">¥ 0</span></div>
-    <div class="liu_summary_row"><span>人数</span><span id="liu_sum_count">1 人</span></div><div class="liu_summary_row"><span>优惠</span><span class="liu_text_orange">新客立减 ¥ 0</span></div>
-    <div class="liu_summary_total"><span>应付总额</span><span id="liu_total_price">¥ 0</span></div>
-    <p class="liu_text_muted" style="font-size:12px;margin-top:16px">本页面为课程项目演示，提交后订单保存在本地 Mock 数据中，不会产生真实交易。</p>
-  </aside>
-</div>''')
-
-orders_body = sub_body('''<div class="liu_card liu_order_summary" style="margin-bottom:12px"><h3>我的订单</h3><p class="liu_text_muted">演示账号：刘丁荣 · 学号 24002120516</p></div>
-<div class="liu_card" id="liu_orders_list"><div class="liu_empty">正在加载订单…</div></div>
-<div style="margin:12px"><a class="liu_btn liu_btn_light liu_btn_block" href="settings.html">前往个人设置</a></div>''')
-
-settings_body = sub_body('''<div class="liu_card liu_profile_head" style="background:linear-gradient(110deg,#19c5b6,#0fa6a8)">
-  <img src="images/avatar.svg" alt="用户头像"><div class="liu_grow"><h2 id="liu_profile_name">刘丁荣</h2><p id="liu_profile_meta">学号 24002120516 · 去哪儿旅行会员</p></div><span class="liu_level" id="liu_profile_level">黄金会员 · 2360 积分</span>
-</div>
-<div class="liu_user_layout">
-  <aside class="liu_card liu_user_menu"><button class="liu_active" data-view="orders">我的订单</button><button data-view="profile">个人资料</button><button data-view="favorites">我的收藏</button><button data-view="settings">账号设置</button><button id="liu_logout">退出登录</button></aside>
-  <section class="liu_card liu_user_content" id="liu_user_content"><div class="liu_empty">正在加载个人信息…</div></section>
-</div>''')
-
-admin_body = sub_body('''<div class="liu_admin_layout">
-  <aside class="liu_card liu_admin_side"><h3>后台管理</h3>
-    <div class="liu_user_menu" style="padding:0"><button class="liu_active" data-view="dashboard">数据概览</button><button data-view="orders">订单管理</button><button data-view="products">商品数据</button></div>
-    <p class="liu_text_muted" style="font-size:12px;margin-top:18px" id="liu_admin_account">当前账号：未登录</p>
-  </aside>
-  <div><div class="liu_stat_grid" id="liu_stats"></div>
-    <div class="liu_card liu_admin_panel" id="liu_dashboard_panel"><h3>近七日订单趋势</h3><p class="liu_text_muted">数据来自本地 Mock 接口，柱状图由原生 CSS 绘制</p><div class="liu_chart" id="liu_chart"></div></div>
-    <div class="liu_card liu_admin_panel" id="liu_order_panel"><div class="liu_results_head"><h3 style="margin:0">订单管理</h3><input id="liu_order_search" placeholder="搜索订单编号或产品名称" style="padding:9px 12px;border:1px solid var(--liu-border);border-radius:8px;width:180px"></div>
-      <div class="liu_admin_table"><div class="liu_table_head"><span>订单编号</span><span>类型</span><span>产品</span><span>金额</span><span>状态</span><span>日期</span><span>操作</span></div><div id="liu_order_table"></div></div></div>
-    <div class="liu_card liu_admin_panel liu_hidden" id="liu_product_panel"><h3>商品数据统计</h3><div id="liu_product_stats" class="liu_feature_list" style="margin-top:16px"></div></div>
-  </div>
-</div>''')
-
-login_body = sub_body('''<div class="liu_card liu_form_card" style="max-width:420px;margin:12px auto">
-  <div class="liu_search_tabs" id="liu_auth_tabs"><button class="liu_search_tab liu_active" data-mode="login">登录</button><button class="liu_search_tab" data-mode="register">注册</button></div>
-  <form id="liu_auth_form" style="margin-top:22px">
-    <div class="liu_field" style="margin-bottom:14px"><label>手机号 / 学号</label><input id="liu_account" placeholder="演示账号：24002120516" value="24002120516"></div>
-    <div class="liu_field liu_hidden" style="margin-bottom:14px" id="liu_register_name"><label>姓名</label><input id="liu_realname" placeholder="请输入姓名"></div>
-    <div class="liu_field" style="margin-bottom:14px"><label>密码</label><input type="password" id="liu_password" placeholder="演示密码：123456" value="123456"></div>
-    <div class="liu_field liu_hidden" style="margin-bottom:14px" id="liu_register_confirm"><label>确认密码</label><input type="password" id="liu_password_confirm" placeholder="再次输入密码"></div>
-    <div class="liu_form_error" id="liu_auth_error"></div><button class="liu_btn liu_btn_orange liu_btn_block" type="submit" id="liu_auth_submit">登录</button>
-  </form>
-  <p class="liu_text_muted" style="font-size:12px;margin-top:18px">本项目为课程演示作品，任意 6 位以上密码均可登录，登录状态保存在浏览器本地。</p>
-</div>''')
 
 pages = {
     "index.html": page("首页", home_body, "", "index.html"),
@@ -416,16 +264,6 @@ pages = {
     "service.html": page("客服中心", service_body, "", "service.html"),
     "world.html": page("看世界", world_body, "", "world.html"),
     "user.html": page("我的", mine_body, "", "user.html"),
-    "flight.html": page("机票频道", flight_body, "flight.js", "index.html", sub_header="机票"),
-    "hotel.html": page("酒店频道", hotel_body, "hotel.js", "index.html", sub_header="酒店"),
-    "train.html": page("火车票频道", train_body, "train.js", "index.html", sub_header="火车票"),
-    "ticket.html": page("门票玩乐频道", ticket_body, "ticket.js", "index.html", sub_header="门票玩乐"),
-    "detail.html": page("内容详情", detail_body, "detail.js", "index.html", sub_header="内容详情"),
-    "order.html": page("订单填写", order_body, "order.js", "trip.html", sub_header="填写订单"),
-    "orders.html": page("我的订单", orders_body, "orders.js", "user.html", sub_header="我的订单"),
-    "settings.html": page("个人设置", settings_body, "user.js", "user.html", sub_header="个人设置"),
-    "admin.html": page("后台管理", admin_body, "admin.js", "user.html", sub_header="后台管理"),
-    "login.html": page("登录注册", login_body, "login.js", "user.html", sub_header="登录注册"),
 }
 
 for name, content in pages.items():

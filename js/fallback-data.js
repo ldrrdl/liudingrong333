@@ -7,7 +7,7 @@ window.LIU_FALLBACK_DATA = {
         "image": "images/banner-beach.svg",
         "title": "海岛度假季",
         "subtitle": "三亚往返机票低至 3 折，邂逅碧海蓝天",
-        "link": "detail.html?type=guide&id=g1",
+        "link": "world.html",
         "theme": "blue"
       },
       {
@@ -15,7 +15,7 @@ window.LIU_FALLBACK_DATA = {
         "image": "images/banner-city.svg",
         "title": "城市漫游计划",
         "subtitle": "穿梭沪上街头，发现城市另一面",
-        "link": "detail.html?type=guide&id=g4",
+        "link": "world.html",
         "theme": "purple"
       },
       {
@@ -23,7 +23,7 @@ window.LIU_FALLBACK_DATA = {
         "image": "images/banner-mountain.svg",
         "title": "山野徒步正当时",
         "subtitle": "去看雪山与湖泊，给心情放个假",
-        "link": "detail.html?type=guide&id=g2",
+        "link": "world.html",
         "theme": "green"
       }
     ],

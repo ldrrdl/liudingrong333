@@ -12,7 +12,7 @@
       homeSearch.addEventListener('click', function () {
         const keyword = document.getElementById('liu_home_search').value.trim();
         if (!keyword) { common.toast('请输入想搜索的景点或城市'); return; }
-        location.href = 'ticket.html?city=' + encodeURIComponent(keyword);
+        location.href = 'world.html?city=' + encodeURIComponent(keyword);
       });
     }
 
@@ -24,7 +24,7 @@
         tab.classList.add('liu_active');
         if (tab.textContent === '全部订单') {
           common.toast('已切换到全部订单');
-          setTimeout(function () { location.href = 'orders.html'; }, 500);
+          setTimeout(function () { location.href = 'user.html'; }, 500);
         } else {
           common.toast('当前显示我的行程');
         }
@@ -72,7 +72,7 @@
       addButton.addEventListener('click', function () {
         common.showModal(
           '<h3>发布内容</h3><p class="liu_text_muted">分享你的旅行灵感，让更多人看到</p>' +
-          '<div class="liu_row" style="margin-top:18px"><a class="liu_btn liu_btn_block" href="order.html">写游记</a>' +
+          '<div class="liu_row" style="margin-top:18px"><a class="liu_btn liu_btn_block" href="trip.html">写游记</a>' +
           '<button class="liu_btn liu_btn_ghost liu_btn_block" id="liu_close_add">取消</button></div>'
         );
         const close = document.getElementById('liu_close_add');

@@ -1,8 +1,8 @@
 {
   "banners": [
-    { "id": "b1", "image": "images/banner-beach.svg", "title": "海岛度假季", "subtitle": "三亚往返机票低至 3 折，邂逅碧海蓝天", "link": "detail.html?type=guide&id=g1", "theme": "blue" },
-    { "id": "b2", "image": "images/banner-city.svg", "title": "城市漫游计划", "subtitle": "穿梭沪上街头，发现城市另一面", "link": "detail.html?type=guide&id=g4", "theme": "purple" },
-    { "id": "b3", "image": "images/banner-mountain.svg", "title": "山野徒步正当时", "subtitle": "去看雪山与湖泊，给心情放个假", "link": "detail.html?type=guide&id=g2", "theme": "green" }
+    { "id": "b1", "image": "images/banner-beach.svg", "title": "海岛度假季", "subtitle": "三亚往返机票低至 3 折，邂逅碧海蓝天", "link": "world.html", "theme": "blue" },
+    { "id": "b2", "image": "images/banner-city.svg", "title": "城市漫游计划", "subtitle": "穿梭沪上街头，发现城市另一面", "link": "world.html", "theme": "purple" },
+    { "id": "b3", "image": "images/banner-mountain.svg", "title": "山野徒步正当时", "subtitle": "去看雪山与湖泊，给心情放个假", "link": "world.html", "theme": "green" }
   ],
   "destinations": [
     { "id": "d1", "city": "三亚", "image": "images/city-sanya.svg", "price": 680, "desc": "碧海蓝天 · 热带天堂", "tag": "海岛游" },

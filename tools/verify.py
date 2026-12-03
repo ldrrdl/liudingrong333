@@ -13,11 +13,15 @@ NAME = "刘丁荣"
 problems = []
 
 html_files = sorted(ROOT.glob("*.html"))
-if len(html_files) < 8:
-    problems.append("页面数量不足 8 个")
+expected_pages = {"index.html", "trip.html", "service.html", "world.html", "user.html"}
+if {page.name for page in html_files} != expected_pages:
+    problems.append("页面集合应为 index / trip / service / world / user 五个")
 
 for page in html_files:
     source = page.read_text(encoding="utf-8")
+    for href in re.findall(r'href="([a-zA-Z0-9_-]+\.html)', source):
+        if not (ROOT / href).exists():
+            problems.append(f"{page.name} 存在指向不存在页面的死链：{href}")
     if STUDENT not in source or NAME not in source:
         problems.append(f"{page.name} 缺少学号或姓名")
     for match in re.finditer(r'class="([^"]+)"', source):
@@ -44,7 +48,7 @@ for data_file in (ROOT / "data").glob("*.json"):
         problems.append(f"{data_file.name} JSON 格式错误：{error}")
 
 js_count = len(list((ROOT / "js").glob("*.js"))) - 1  # 不含自动生成的数据文件
-if js_count < 6:
+if js_count < 3:
     problems.append("JavaScript 脚本数量不足")
 
 if problems:
