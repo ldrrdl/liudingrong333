@@ -66,17 +66,19 @@
       });
     });
 
-    // 看世界固定悬浮球：第一次点击出现引导遮罩，再次点击进入发笔记页
+    // 看世界：点击绿色加号悬浮球展开橙色写笔记球，再点橙色球进入发笔记页
     const addButton = document.getElementById('liu_world_add');
+    const noteButton = document.getElementById('liu_world_note');
     const guide = document.getElementById('liu_world_guide');
     const guideClose = document.getElementById('liu_world_guide_close');
     if (addButton) {
       addButton.addEventListener('click', function () {
-        if (document.body.classList.contains('liu_guide_open')) {
-          window.location.href = 'note.html';
-          return;
-        }
         document.body.classList.add('liu_guide_open');
+      });
+    }
+    if (noteButton) {
+      noteButton.addEventListener('click', function () {
+        window.location.href = 'note.html';
       });
     }
     if (guideClose) {
