@@ -42,7 +42,7 @@ body { margin: 0; }
   gap: 3px; color: #9aa3af; font-size: 11px; transition: color .2s;
 }
 .liu_tab_item:hover { color: var(--liu_teal); }
-.liu_tab_item.liu_active { color: var(--liu_teal); font-weight: 700; }
+.liu_tab_item.liu_active { color: #61d0e1; font-weight: 700; }
 .liu_tab_icon { font-size: 23px; line-height: 1; font-style: normal; }
 
 /* ---------- 通用小组件 ---------- */
