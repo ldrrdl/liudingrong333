@@ -837,3 +837,69 @@ body.liu_guide_open .liu_world_fab_wrap { display: flex; }
   background: #f5f5f5; color: #5c6772; font-size: 12px; white-space: nowrap;
 }
 .liu_note_chips button.liu_active { background: #dff5f6; color: #1aa9b2; }
+
+/* ================================================================
+   第四轮精修：按 375px 参考图逐页校对字号、对齐与图标位置
+   ================================================================ */
+.liu_tab_item { font-size: 10px; }
+
+/* 首页：右上角足迹收藏、金刚区文字图标不重叠、整体字号上提 */
+.liu_home_fav span { font-size: 11px; }
+.liu_app .liu_coupon { flex-basis: 60px; }
+.liu_entry_grid { grid-auto-rows: 69px; }
+.liu_home_top .liu_search_pill input { font-size: 13px; }
+.liu_home_hero_text strong { font-size: 36px; letter-spacing: 3px; }
+.liu_home_hero_text em { font-size: 15px; letter-spacing: 9px; }
+.liu_entry_grid { grid-template-columns: 1.35fr 1fr 1fr 1fr; }
+.liu_entry_main { padding: 16px 0 0 11px; }
+.liu_entry_main strong { font-size: 20px; }
+.liu_entry_main small { font-size: 11px; margin-top: 2px; }
+.liu_entry_main b { right: 5px; bottom: 7px; top: auto; transform: none; font-size: 26px; }
+.liu_entry:not(.liu_entry_main) span { font-size: 12px; }
+.liu_entry:not(.liu_entry_main) b { font-size: 24px; }
+.liu_entry { font-size: 12px; }
+.liu_promo_text strong { font-size: 24px; }
+.liu_promo_text span { font-size: 10px; }
+.liu_coupon b { font-size: 12px; }
+.liu_coupon small { font-size: 10px; }
+
+/* 行程：顶部标签配色与字号、标题字号 */
+.liu_trip_hero { height: 360px; }
+.liu_trip_tabs button { color: #7d8996; font-size: 13px; }
+.liu_trip_tabs button.liu_active { color: #0f1620; font-size: 16px; }
+.liu_trip_hero_text strong { font-size: 34px; }
+.liu_trip_hero_text span { font-size: 14px; }
+.liu_inspire_title { font-size: 17px; }
+.liu_inspire_card p { font-size: 13px; }
+
+/* 客服：标语位置与字号、列表标题副标题图标 */
+.liu_service_pill { margin-left: 76px; font-size: 12px; padding: 7px 12px; }
+.liu_service_title { font-size: 19px; }
+.liu_service_item { padding: 12px 0; }
+.liu_service_icon { flex-basis: 38px; width: 38px; height: 38px; font-size: 20px; }
+.liu_service_item b { font-size: 14px; }
+.liu_service_item small { font-size: 11px; }
+.liu_service_time { font-size: 11px; }
+
+/* 看世界：顶部标题与卡片字号 */
+.liu_world_top strong { font-size: 19px; }
+.liu_app_section_title { font-size: 17px; }
+.liu_chip { font-size: 12px; }
+.liu_chip small { font-size: 9px; }
+.liu_world_info b { font-size: 12px; }
+.liu_world_info small { font-size: 9px; }
+.liu_broadcast { font-size: 12px; }
+.liu_broadcast b { font-size: 12px; }
+.liu_broadcast_text { font-size: 11px; }
+
+/* 我的：头像与各级文字字号 */
+.liu_mine_user img { width: 54px; height: 54px; }
+.liu_mine_info b { font-size: 17px; }
+.liu_mine_info small { font-size: 11px; }
+.liu_vip strong { font-size: 19px; }
+.liu_vip_gift { font-size: 12px; }
+.liu_mine_grid b { font-size: 16px; }
+.liu_mine_grid small { font-size: 11px; }
+.liu_order_grid small, .liu_mine_five small { font-size: 10px; }
+.liu_money_grid b { font-size: 14px; }
+.liu_money_grid small { font-size: 9px; }

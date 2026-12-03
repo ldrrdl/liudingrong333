@@ -3,7 +3,7 @@
     <circle cx="67" cy="78" r="66" fill="#fff" opacity=".32" filter="url(#haze)"/>
     <circle cx="307" cy="34" r="48" fill="#fff" opacity=".3" filter="url(#haze)"/>
     <path d="M0 132 Q187 102 375 142 L375 170 L0 170Z" fill="#eaf7ff" opacity=".7"/>
-    <g transform="translate(217, 4)">
+    <g transform="translate(16, -6) scale(0.82)">
       <path d="M-8 150 q4 -48 36 -52 t38 52z" fill="#fff"/>
       <path d="M4 112 q28 -18 52 0" fill="none" stroke="#d4e9f8" stroke-width="3"/>
       <path d="M14 62 q-4 -40 28 -40 t28 40 q0 32 -28 34 q-28 -2 -28 -34z" fill="#f6c9a8"/>
