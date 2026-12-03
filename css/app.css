@@ -486,7 +486,7 @@ body.liu_guide_open .liu_world_fab_wrap { display: flex; }
 .liu_trip_tabs { top: 12px; left: 12px; right: 12px; gap: 16px; }
 .liu_trip_tabs button { font-size: 13px; }
 .liu_trip_tabs button.liu_active { font-size: 15px; }
-.liu_trip_hero_text { left: 20px; top: 112px; }
+.liu_trip_hero_text { left: 20px; top: 88px; }
 .liu_trip_hero_text strong { font-size: 32px; letter-spacing: 3px; }
 .liu_trip_hero_text span { font-size: 13px; margin-top: 8px; }
 .liu_trip_button { margin-top: 18px; padding: 8px 20px; font-size: 12px; }
@@ -864,7 +864,7 @@ body.liu_guide_open .liu_world_fab_wrap { display: flex; }
 .liu_coupon small { font-size: 10px; }
 
 /* 行程：顶部标签配色与字号、标题字号 */
-.liu_trip_hero { height: 360px; }
+.liu_trip_hero { height: 345px; }
 .liu_trip_tabs button { color: #7d8996; font-size: 13px; }
 .liu_trip_tabs button.liu_active { color: #0f1620; font-size: 16px; }
 .liu_trip_hero_text strong { font-size: 34px; }
@@ -926,7 +926,7 @@ body.liu_guide_open .liu_world_fab_wrap { display: flex; }
 }
 
 /* 行程：旅行灵感标题与下方卡片按参考图精修 */
-.liu_trip_sheet { padding: 20px 12px 20px; }
+.liu_trip_sheet { margin-top: -2px; padding: 20px 12px 20px; }
 .liu_app .liu_inspire_title { margin: 0 0 10px; font-size: 14px; font-weight: 700; }
 .liu_app .liu_inspire_pair { gap: 4px; margin: 0 -7px; }
 .liu_app .liu_inspire_card img { height: 231px; border-radius: 8px; }
