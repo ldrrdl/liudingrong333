@@ -66,17 +66,27 @@
       });
     });
 
-    // 看世界悬浮加号
+    // 看世界固定悬浮球：第一次点击出现引导遮罩，再次点击进入发笔记页
     const addButton = document.getElementById('liu_world_add');
+    const guide = document.getElementById('liu_world_guide');
+    const guideClose = document.getElementById('liu_world_guide_close');
     if (addButton) {
       addButton.addEventListener('click', function () {
-        common.showModal(
-          '<h3>发布内容</h3><p class="liu_text_muted">分享你的旅行灵感，让更多人看到</p>' +
-          '<div class="liu_row" style="margin-top:18px"><a class="liu_btn liu_btn_block" href="trip.html">写游记</a>' +
-          '<button class="liu_btn liu_btn_ghost liu_btn_block" id="liu_close_add">取消</button></div>'
-        );
-        const close = document.getElementById('liu_close_add');
-        if (close) close.addEventListener('click', common.closeModal);
+        if (document.body.classList.contains('liu_guide_open')) {
+          window.location.href = 'note.html';
+          return;
+        }
+        document.body.classList.add('liu_guide_open');
+      });
+    }
+    if (guideClose) {
+      guideClose.addEventListener('click', function () {
+        document.body.classList.remove('liu_guide_open');
+      });
+    }
+    if (guide) {
+      guide.addEventListener('click', function () {
+        document.body.classList.remove('liu_guide_open');
       });
     }
   });

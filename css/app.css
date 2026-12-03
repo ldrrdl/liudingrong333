@@ -295,12 +295,38 @@ body { margin: 0; }
 .liu_world_promo { position: relative; height: 120px; margin: 0 12px; border-radius: 12px; overflow: hidden; }
 .liu_world_promo img { width: 100%; height: 100%; object-fit: cover; }
 .liu_world_promo_text { position: absolute; left: 14px; top: 18px; color: #126bb3; font-size: 18px; font-weight: 900; line-height: 1.25; }
-.liu_world_add {
-  position: absolute; right: 14px; bottom: 70px; z-index: 5;
-  width: 46px; height: 46px; border: 0; border-radius: 50%;
-  background: var(--liu_teal); color: #fff; font-size: 28px;
-  box-shadow: 0 8px 18px rgba(16,180,165,.35);
+/* 固定悬浮球：位置不随页面滚动改变，点击后进入发布笔记引导态 */
+.liu_world_fab_wrap {
+  position: fixed; left: 50%; top: 57%; transform: translate(-50%, -50%);
+  z-index: 86; display: flex; flex-direction: column; align-items: center;
 }
+.liu_world_fab {
+  width: 64px; height: 64px; border: 4px solid #fff; border-radius: 50%;
+  background: linear-gradient(145deg, #ffd486, #ff9a3c);
+  box-shadow: 0 8px 22px rgba(230, 140, 45, .42);
+  display: grid; place-items: center; padding: 0;
+}
+.liu_world_fab svg {
+  width: 34px; height: 34px; fill: none; stroke: #fff;
+  stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;
+}
+.liu_world_fab_text {
+  display: none; margin-top: 10px; color: #fff; font-size: 17px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, .55);
+}
+.liu_world_guide {
+  position: fixed; left: 0; right: 0; top: 0; bottom: 66px;
+  z-index: 85; display: none; background: rgba(0, 0, 0, .52);
+}
+.liu_world_guide_close {
+  position: fixed; left: 50%; top: 76%; transform: translate(-50%, -50%);
+  z-index: 87; display: none; width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .65); background: rgba(48, 48, 48, .78);
+  color: #fff; font-size: 24px; line-height: 1; padding: 0;
+}
+body.liu_guide_open .liu_world_guide,
+body.liu_guide_open .liu_world_guide_close,
+body.liu_guide_open .liu_world_fab_text { display: block; }
 
 /* ---------- 我的 ---------- */
 .liu_mine_head { padding: 18px 14px 14px; background: linear-gradient(160deg, #d9f0ff, #f5fbff 70%); }
@@ -738,3 +764,63 @@ body { margin: 0; }
 .liu_vip { min-height: 74px; }
 .liu_vip_gift { display: block; margin-top: 10px; font-size: 11px; color: #1664a8; font-weight: 700; }
 .liu_crown svg { width: 52px; height: 46px; }
+
+/* ---------------- 发笔记 ---------------- */
+.liu_app.liu_app_full { background: #fff; }
+.liu_note_bar {
+  position: relative; display: flex; align-items: center; justify-content: flex-end;
+  gap: 8px; height: 48px; padding: 0 12px; background: #fff;
+}
+.liu_note_cancel {
+  position: absolute; left: 14px; top: 0; height: 48px; padding: 0;
+  border: 0; background: none; color: #818b98; font-size: 15px;
+}
+.liu_note_draft, .liu_note_publish {
+  height: 26px; padding: 0 12px; border: 0; border-radius: 3px; font-size: 12px;
+}
+.liu_note_draft { background: #f4f5f6; color: #68737f; }
+.liu_note_publish { background: #75d0d7; color: #fff; }
+.liu_note_body { min-height: calc(100vh - 48px); padding-bottom: 32px; background: #fff; }
+.liu_note_title {
+  width: 100%; height: 40px; padding: 0 14px; border: 0; border-bottom: 1px solid #eff0f2;
+  outline: none; background: #fff; font-size: 15px; color: #26333f;
+}
+.liu_note_title::placeholder, .liu_note_content::placeholder { color: #b6bec8; }
+.liu_note_rule { display: none; }
+.liu_note_content {
+  display: block; width: 100%; height: 152px; padding: 12px 14px 0;
+  border: 0; outline: none; resize: none; background: #fff;
+  font-size: 15px; line-height: 1.6; color: #26333f;
+}
+.liu_note_count { padding: 0 14px; text-align: right; font-size: 12px; color: #b6bec8; }
+.liu_note_count a { color: #2cbcc4; text-decoration: none; }
+.liu_note_upload {
+  display: block; position: relative; width: 88px; height: 80px; margin: 22px 14px 0;
+  border-radius: 2px; background: #f5f5f5; cursor: pointer; overflow: hidden;
+}
+.liu_note_upload input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.liu_note_plus {
+  display: grid; place-items: center; width: 100%; height: 100%;
+  color: #c9d0d8; font-size: 34px; font-weight: 300;
+}
+.liu_note_upload img { width: 100%; height: 100%; object-fit: cover; }
+.liu_note_line { height: 1px; margin: 16px 14px 0; background: #f0f1f3; }
+.liu_note_row {
+  display: flex; align-items: center; gap: 5px; width: 100%; min-height: 44px;
+  padding: 0 14px; border: 0; background: #fff; text-align: left;
+}
+.liu_note_row b { color: #111820; font-size: 15px; font-weight: 700; }
+.liu_note_row small { color: #aab3bd; font-size: 12px; }
+.liu_note_row i { margin-left: auto; color: #c4ccd4; font-size: 20px; font-style: normal; }
+.liu_note_pin svg { width: 17px; height: 17px; fill: #111820; }
+.liu_note_hash { font-size: 17px; }
+.liu_note_excl { font-size: 13px; }
+.liu_note_chips {
+  display: flex; gap: 8px; padding: 1px 14px 9px; overflow-x: auto; scrollbar-width: none;
+}
+.liu_note_chips::-webkit-scrollbar { display: none; }
+.liu_note_chips button {
+  flex: 0 0 auto; padding: 5px 9px; border: 0; border-radius: 3px;
+  background: #f5f5f5; color: #5c6772; font-size: 12px; white-space: nowrap;
+}
+.liu_note_chips button.liu_active { background: #dff5f6; color: #1aa9b2; }

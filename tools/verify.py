@@ -15,10 +15,10 @@ problems = []
 html_files = sorted(ROOT.glob("*.html"))
 expected_pages = {
     "index.html", "trip.html", "service.html", "world.html", "user.html",
-    "custom.html", "complaint.html", "login.html"
+    "custom.html", "complaint.html", "login.html", "note.html"
 }
 if {page.name for page in html_files} != expected_pages:
-    problems.append("页面集合应为五个主页面加 custom / complaint / login 三个功能页")
+    problems.append("页面集合应为五个主页面加 custom / complaint / login / note 四个功能页")
 
 for page in html_files:
     source = page.read_text(encoding="utf-8")

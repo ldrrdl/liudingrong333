@@ -218,5 +218,109 @@
 
     var help = document.getElementById('liu_login_help');
     if (help) help.addEventListener('click', function () { toast('如遇登录问题，请联系在线客服'); });
+
+    /* ---------------- 发笔记 ---------------- */
+    var noteTitle = document.getElementById('liu_note_title');
+    var noteContent = document.getElementById('liu_note_content');
+    var noteLeft = document.getElementById('liu_note_left');
+
+    if (noteContent && noteLeft) {
+      noteContent.addEventListener('input', function () {
+        noteLeft.textContent = '还可写' + (1500 - noteContent.value.length) + '字';
+      });
+    }
+
+    var noteCancel = document.getElementById('liu_note_cancel');
+    if (noteCancel) noteCancel.addEventListener('click', function () { window.location.href = 'world.html'; });
+
+    var noteDraft = document.getElementById('liu_note_draft');
+    if (noteDraft) {
+      noteDraft.addEventListener('click', function () {
+        try {
+          localStorage.setItem('liu_note_draft', JSON.stringify({
+            title: noteTitle ? noteTitle.value : '',
+            content: noteContent ? noteContent.value : ''
+          }));
+        } catch (error) { /* 隐私模式下忽略 */ }
+        toast('草稿已保存');
+      });
+    }
+
+    var notePublish = document.getElementById('liu_note_publish');
+    if (notePublish) {
+      notePublish.addEventListener('click', function () {
+        if (!noteTitle || !noteTitle.value.trim()) { toast('请先填写标题'); return; }
+        if (!noteContent || noteContent.value.trim().length < 5) { toast('正文至少需要5个字'); return; }
+        toast('发布成功，感谢分享旅行灵感');
+        setTimeout(function () { window.location.href = 'world.html'; }, 1000);
+      });
+    }
+
+    var noteFile = document.getElementById('liu_note_file');
+    if (noteFile) {
+      noteFile.addEventListener('change', function () {
+        var file = noteFile.files && noteFile.files[0];
+        if (!file) return;
+        var box = noteFile.parentNode;
+        if (window.FileReader) {
+          var reader = new FileReader();
+          reader.onload = function () {
+            box.querySelector('.liu_note_plus').innerHTML = '<img src="' + reader.result + '" alt="笔记图片预览">';
+          };
+          reader.readAsDataURL(file);
+        }
+        toast('图片已添加');
+      });
+    }
+
+    document.querySelectorAll('#liu_note_chips button').forEach(function (chip) {
+      chip.addEventListener('click', function () { chip.classList.toggle('liu_active'); });
+    });
+
+    var notePlace = document.getElementById('liu_note_place');
+    if (notePlace) {
+      notePlace.addEventListener('click', function () {
+        modal('<h3>添加地点</h3><p class="liu_text_muted">选择笔记对应的地点</p>' +
+          '<div class="liu_row" style="flex-wrap:wrap;gap:8px;margin-top:12px">' +
+          ['北京', '上海', '三亚', '成都', '厦门', '杭州'].map(function (city) {
+            return '<button type="button" class="liu_btn liu_btn_light liu_note_city" data-city="' + city + '">' + city + '</button>';
+          }).join('') + '</div>');
+        document.querySelectorAll('.liu_note_city').forEach(function (button) {
+          button.addEventListener('click', function () {
+            notePlace.querySelector('small').textContent = button.dataset.city;
+            if (common.closeModal) common.closeModal();
+            toast('已添加地点：' + button.dataset.city);
+          });
+        });
+      });
+    }
+
+    var noteTopic = document.getElementById('liu_note_topic');
+    if (noteTopic) {
+      noteTopic.addEventListener('click', function () {
+        var chips = document.getElementById('liu_note_chips');
+        if (chips) chips.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        toast('选择下方话题会获得更多的赞');
+      });
+    }
+
+    var noteKind = document.getElementById('liu_note_kind');
+    if (noteKind) {
+      noteKind.addEventListener('click', function () {
+        modal('<h3>内容类型声明</h3><p class="liu_text_muted">请选择内容类型</p>' +
+          '<div class="liu_row" style="flex-wrap:wrap;gap:8px;margin-top:12px">' +
+          ['原创', '转载', 'AI 辅助创作'].map(function (kind) {
+            return '<button type="button" class="liu_btn liu_btn_light liu_note_kind" data-kind="' + kind + '">' + kind + '</button>';
+          }).join('') + '</div>');
+        document.querySelectorAll('.liu_note_kind').forEach(function (button) {
+          button.addEventListener('click', function () {
+            noteKind.querySelector('small') || noteKind.appendChild(document.createElement('small'));
+            noteKind.querySelector('small').textContent = '：' + button.dataset.kind;
+            if (common.closeModal) common.closeModal();
+            toast('已声明内容类型');
+          });
+        });
+      });
+    }
   });
 })();

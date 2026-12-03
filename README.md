@@ -19,11 +19,12 @@
 | 定制行程 | `custom.html` | 功能页面 | 定制师横幅、四步骤、出行需求表单、图形/短信验证码与提交校验 |
 | 投诉建议 | `complaint.html` | 功能页面 | 产品选择、问题类型、文字描述字数统计、图片上传与提交反馈 |
 | 登录注册 | `login.html` | 功能页面 | 手机号验证码登录、协议勾选、第三方登录入口与倒计时 |
+| 发笔记 | `note.html` | 功能页面 | 看世界悬浮球点击进入，标题/正文编辑、字数提示、图片上传、地点、话题与内容类型声明 |
 ## 二、技术架构
 
 - **结构**：HTML5 语义化标签，目录与文件全部使用英文命名，首页为 `index.html`，图片统一放在 `images/`。
 - **样式**：`css/style.css` 为基础样式，`css/app.css` 为移动端 App 仿制布局，使用 CSS 变量、Flexbox、Grid 与媒体查询，375px 画布居中显示。
-- **脚本**：原生 JavaScript（ES6+），共 5 个脚本；`js/api.js` 封装数据请求，`js/common.js` 封装公共交互，`js/app.js` 负责五个主页面事件，`js/forms.js` 负责三个功能页表单交互，`js/fallback-data.js` 提供本地兜底数据。
+- **脚本**：原生 JavaScript（ES6+），共 5 个脚本；`js/api.js` 封装数据请求，`js/common.js` 封装公共交互，`js/app.js` 负责五个主页面事件，`js/forms.js` 负责四个功能页表单交互，`js/fallback-data.js` 提供本地兜底数据。
 - **数据**：本地 JSON 文件 + Node.js 内置 `http` 模块搭建的 Mock 接口；直接打开 HTML 时自动切换到 `js/fallback-data.js` 本地兜底数据。
 - **本地存储**：`localStorage` 保存收藏、登录状态与个人设置。
 - **素材**：`images/` 下 46 张 SVG 插画，由 `tools/generate_images.py` 本地生成，含游视界横幅、秋日露营、山水营地、北京民宿、客服头图、雪山、烟花、滑雪、海岛渔村等，无网络图片、无带文字截图。
@@ -33,7 +34,7 @@
 
 ### 方式一：直接打开（最简单）
 
-双击 `index.html` 即可浏览五个主页面，点击行程页「专业定制师」、客服页「投诉建议」、我的页「登录/注册」可进入三个功能页。此时数据来自 `js/fallback-data.js`，收藏等操作保存在浏览器本地。
+双击 `index.html` 即可浏览五个主页面，点击行程页「专业定制师」、客服页「投诉建议」、我的页「登录/注册」可进入四个功能页，看世界悬浮球点击后可进入发笔记页。此时数据来自 `js/fallback-data.js`，收藏等操作保存在浏览器本地。
 
 ### 方式二：启动本地 Mock 服务（推荐，可体验完整接口）
 
@@ -68,7 +69,7 @@ node server.js
 4. 客服列表点击接入提示。
 5. 看世界月份胶囊横向滚动与选中态切换。
 6. 看世界搜索框按卡片标题本地过滤。
-7. 看世界悬浮加号弹出发布内容面板（自定义 Modal）。
+7. 看世界橙色铅笔悬浮球固定在页面中下部不随滚动移动；第一次点击出现遮罩与关闭按钮，再次点击悬浮球进入发笔记编辑页。
 8. 滚动进入视口时元素渐显（IntersectionObserver，带兼容降级）。
 9. 页面滚动时返回顶部按钮显示与平滑滚动。
 10. 收藏夹功能：收藏或取消，数据写入 `localStorage`。
@@ -90,7 +91,7 @@ node server.js
 ```bash
 python tools/generate_data.py     # 根据基础 JSON 生成详情数据与前端兜底数据
 python tools/generate_images.py   # 重新生成 46 张本地 SVG 图片
-python tools/generate_pages.py    # 重新生成 8 个 HTML 页面
+python tools/generate_pages.py    # 重新生成 9 个 HTML 页面
 python tools/verify.py            # 项目自检：命名规范、资源引用、页面信息
 ```
 

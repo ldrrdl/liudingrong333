@@ -224,7 +224,12 @@ world_body = f'''<section class="liu_world_head">
 <div class="liu_dots"><i class="liu_active"></i><i></i><i></i></div>
 <div class="liu_broadcast"><span class="liu_broadcast_icon"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l9 5V5l-9 5H4Z"/><path d="M19 9a4 4 0 0 1 0 6"/></svg></span><b>广播</b><span class="liu_broadcast_text">【重要通知】#攻略笔记内容评级功能…</span><span class="liu_broadcast_more">›</span></div>
 <div class="liu_world_promo"><img src="images/world-promo.svg" alt="滑雪活动插画"><span class="liu_world_promo_badge">瓜分现金</span><div class="liu_world_promo_text"><strong>开板啦！</strong><strong>去雪道撒欢</strong><small>带话题，发笔记&nbsp; 瓜分10000元现金</small></div></div>
-<button class="liu_world_add" type="button" id="liu_world_add">+</button>'''
+<div class="liu_world_guide" id="liu_world_guide"></div>
+<div class="liu_world_fab_wrap" id="liu_world_fab_wrap">
+  <button class="liu_world_fab" type="button" id="liu_world_add" aria-label="发笔记"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 30.5 28.5 11a3 3 0 0 1 4.2 0l1.3 1.3a3 3 0 0 1 0 4.2L14.5 36H9v-5.5Z"/><path d="M11 30h5M26 13l4 4"/></svg></button>
+  <span class="liu_world_fab_text">发笔记</span>
+</div>
+<button class="liu_world_guide_close" type="button" id="liu_world_guide_close" aria-label="关闭">×</button>'''
 
 # ---------------- 我的 ----------------
 mine_body = '''<section class="liu_mine_head">
@@ -304,6 +309,27 @@ complaint_body = '''<div class="liu_full_header liu_full_header_white">
 </section>
 <div class="liu_full_footer"><button class="liu_big_submit" type="button" id="liu_complaint_submit">提交</button></div>'''
 
+# ---------------- 发笔记 ----------------
+note_body = '''<div class="liu_note_bar">
+  <button class="liu_note_cancel" type="button" id="liu_note_cancel">取消</button>
+  <button class="liu_note_draft" type="button" id="liu_note_draft">存草稿</button>
+  <button class="liu_note_publish" type="button" id="liu_note_publish">发布</button>
+</div>
+<section class="liu_note_body">
+  <input class="liu_note_title" id="liu_note_title" maxlength="50" placeholder="填写标题会有更多赞哦～" aria-label="标题">
+  <div class="liu_note_rule"></div>
+  <textarea class="liu_note_content" id="liu_note_content" maxlength="1500" placeholder="美好的一天，写点什么吧..." aria-label="正文"></textarea>
+  <div class="liu_note_count"><span id="liu_note_left">还可写1500字</span> <a href="world.html" id="liu_note_rule_link">金骆驼笔记ⓘ</a></div>
+  <label class="liu_note_upload"><input type="file" id="liu_note_file" accept="image/*"><span class="liu_note_plus">+</span></label>
+  <div class="liu_note_line"></div>
+  <button class="liu_note_row" type="button" id="liu_note_place"><span class="liu_note_pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><b>添加地点</b><small>(选择对应地点吧)</small><i>›</i></button>
+  <div class="liu_note_line"></div>
+  <button class="liu_note_row" type="button" id="liu_note_topic"><b class="liu_note_hash">#</b><b>参与话题</b><small>(带话题会获得更多的赞～)</small><i>›</i></button>
+  <div class="liu_note_chips" id="liu_note_chips"><button type="button"># 周末京郊去班味</button><button type="button"># 冬日限定旅行清单</button><button type="button"># 新加坡航空特惠</button></div>
+  <div class="liu_note_line"></div>
+  <button class="liu_note_row" type="button" id="liu_note_kind"><b class="liu_note_excl">❗</b><b>内容类型声明</b><i>›</i></button>
+</section>'''
+
 # ---------------- 登录注册 ----------------
 login_body = '''<div class="liu_full_header liu_full_header_white">
   <a class="liu_full_back" href="user.html" aria-label="返回">‹</a><button class="liu_help" type="button" id="liu_login_help">遇到问题?</button>
@@ -331,6 +357,7 @@ pages = {
     "custom.html": page("定制行程", custom_body, "forms.js", "", show_tabbar=False),
     "complaint.html": page("投诉建议", complaint_body, "forms.js", "", show_tabbar=False),
     "login.html": page("登录注册", login_body, "forms.js", "", show_tabbar=False),
+    "note.html": page("发笔记", note_body, "forms.js", "", show_tabbar=False),
 }
 
 for name, content in pages.items():
