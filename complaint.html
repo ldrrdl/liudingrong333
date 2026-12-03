@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="去哪儿旅行移动端仿制作品 - 24002120516 刘丁荣">
+  <title>投诉建议 - 24002120516 刘丁荣</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<!-- 学号：24002120516  姓名：刘丁荣 -->
+<div class="liu_app liu_app_full">
+
+  <main class="liu_main">
+<div class="liu_full_header liu_full_header_white">
+  <a class="liu_full_back" href="service.html" aria-label="返回">‹</a><strong>投诉建议</strong><button class="liu_history" type="button" id="liu_history">◷<small>历史反馈</small></button>
+</div>
+<section class="liu_complaint_body">
+  <h2 class="liu_complaint_title">01 请您选择遇到问题的产品?</h2>
+  <div class="liu_product_grid" id="liu_product_grid">
+    <button type="button" class="liu_active" data-value="机票"><b>✈</b><span>机票</span></button>
+    <button type="button" data-value="酒店"><b>▤</b><span>酒店</span></button>
+    <button type="button" data-value="火车票"><b>▣</b><span>火车票</span></button>
+    <button type="button" data-value="门票"><b>▧</b><span>门票</span></button>
+    <button type="button" data-value="其他"><b>✤</b><span>其他</span></button>
+  </div>
+  <h2 class="liu_complaint_title">02 请描述您的具体问题:</h2>
+  <div class="liu_complaint_card">
+    <b class="liu_field_title">投诉建议类型</b>
+    <div class="liu_type_row" id="liu_complaint_type"><button type="button" class="liu_active">非订单问题</button><button type="button">订单问题</button></div>
+    <b class="liu_field_title">文字描述</b>
+    <div class="liu_textarea_wrap"><textarea id="liu_complaint_text" maxlength="500" placeholder="请描述您在使用去哪儿网过程中遇到的问题，如您投诉订单问题，请提供订单号，以便我们提供更好的服务（不少于5个字）"></textarea><span class="liu_char_count" id="liu_char_count">0/500</span></div>
+    <b class="liu_field_title">上传图片</b>
+    <label class="liu_upload"><input type="file" id="liu_upload_file" accept="image/*"><span class="liu_upload_plus">+</span></label>
+  </div>
+</section>
+<div class="liu_full_footer"><button class="liu_big_submit" type="button" id="liu_complaint_submit">提交</button></div>
+  </main>
+
+</div>
+<script src="js/fallback-data.js"></script>
+<script src="js/api.js"></script>
+<script src="js/common.js"></script>
+<script src="js/app.js"></script>
+
+<script src="js/forms.js"></script>
+</body>
+</html>

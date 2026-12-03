@@ -635,3 +635,106 @@ body { margin: 0; }
   font-size: 21px; font-weight: 900; letter-spacing: 1px;
   text-shadow: 0 2px 4px rgba(90, 70, 0, .18);
 }
+
+/* ================================================================
+   新增功能页：定制行程 / 投诉建议 / 登录注册
+   ================================================================ */
+.liu_app.liu_app_full { padding-bottom: 0; }
+.liu_full_header {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  height: 44px; padding: 0 12px; background: #fff; color: #26333f;
+}
+.liu_full_header strong { font-size: 15px; font-weight: 700; }
+.liu_full_back { position: absolute; left: 10px; top: 0; height: 44px; line-height: 42px; font-size: 27px; color: inherit; }
+.liu_full_header_teal { background: #6ed4e2; color: #fff; }
+.liu_full_header_white { border-bottom: 1px solid #eef1f4; }
+.liu_history, .liu_help { position: absolute; right: 10px; top: 3px; border: 0; background: none; color: #33475e; text-align: center; }
+.liu_history { font-size: 17px; line-height: 1.1; }
+.liu_history small { display: block; font-size: 8px; }
+.liu_help { top: 14px; color: #3fc6d8; font-size: 12px; }
+.liu_full_footer {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 375px; padding: 10px 12px 14px; background: #fff;
+  box-shadow: 0 -4px 14px rgba(0, 0, 0, .06); z-index: 20;
+}
+.liu_big_submit { width: 100%; height: 44px; border: 0; border-radius: 24px; background: #6ed4e2; color: #fff; font-size: 15px; font-weight: 700; }
+
+/* 定制行程 */
+.liu_custom_top { background: #6ed4e2; padding: 10px 10px 12px; color: #fff; }
+.liu_custom_banner { display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 10px; background: #fff; color: #26333f; }
+.liu_custom_banner img { width: 112px; height: 92px; border-radius: 8px; object-fit: cover; flex: none; }
+.liu_custom_banner b { display: block; font-size: 12px; line-height: 1.4; }
+.liu_custom_banner small { display: block; margin-top: 6px; font-size: 9px; line-height: 1.5; color: #8492a0; }
+.liu_steps { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; font-size: 10px; }
+.liu_steps i { font-style: normal; opacity: .7; }
+.liu_custom_form { background: #fff; padding-bottom: 80px; }
+.liu_form_row { display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 12px; border-bottom: 1px solid #f0f2f5; }
+.liu_form_row label { width: 72px; flex: none; font-size: 12px; color: #33475e; }
+.liu_form_row input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 12px; color: #26333f; }
+.liu_form_row input::placeholder { color: #b9c2cc; }
+.liu_value { font-size: 12px; color: #26333f; }
+.liu_placeholder { font-size: 12px; color: #b9c2cc; }
+.liu_row_link { cursor: pointer; }
+.liu_row_link i { font-style: normal; color: #9aa7b4; font-size: 16px; }
+.liu_segment { display: flex; gap: 8px; }
+.liu_segment button { padding: 7px 12px; border: 1px solid #e0e6ec; border-radius: 6px; background: #fff; font-size: 11px; color: #33475e; }
+.liu_segment button.liu_active { background: #6ed4e2; border-color: #6ed4e2; color: #fff; }
+.liu_custom_form .liu_captcha {
+  flex: none; width: 66px; height: 28px; line-height: 26px; text-align: center;
+  border: 1px solid #e5e9ee; border-radius: 3px; color: #2b3946;
+  font-size: 15px; font-weight: 900; font-style: italic; letter-spacing: 2px;
+  background: repeating-linear-gradient(115deg, #f5f7fa 0 6px, #e9edf2 6px 12px);
+  cursor: pointer; user-select: none;
+}
+.liu_send_code { flex: none; border: 0; background: none; color: #3fc6d8; font-size: 11px; white-space: nowrap; }
+
+/* 投诉建议 */
+.liu_complaint_body { min-height: calc(100vh - 44px); background: #f6f7f8; padding: 12px 10px 80px; }
+.liu_complaint_title { margin: 4px 0 10px; font-size: 13px; font-weight: 800; color: #374454; }
+.liu_product_grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 18px; }
+.liu_product_grid button { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 62px; border: 1px solid transparent; border-radius: 10px; background: #fff; }
+.liu_product_grid button.liu_active { border-color: #6ed4e2; }
+.liu_product_grid b { font-size: 22px; line-height: 1; color: #5aa9d8; }
+.liu_product_grid span { margin-top: 6px; font-size: 10px; color: #374454; }
+.liu_complaint_card { padding: 14px 12px; border-radius: 10px; background: #fff; }
+.liu_field_title { display: block; margin-bottom: 10px; font-size: 13px; font-weight: 700; color: #374454; }
+.liu_type_row { display: flex; gap: 10px; margin-bottom: 18px; }
+.liu_type_row button { padding: 8px 16px; border: 1px solid #e2e6eb; border-radius: 7px; background: #fff; font-size: 12px; color: #4a5866; }
+.liu_type_row button.liu_active { border-color: #6ed4e2; color: #2cbfd0; }
+.liu_textarea_wrap { position: relative; margin-bottom: 18px; }
+.liu_textarea_wrap textarea { width: 100%; height: 150px; padding: 12px; resize: none; border: 0; border-radius: 8px; background: #f3f4f6; font-size: 12px; line-height: 1.6; color: #374454; }
+.liu_textarea_wrap textarea::placeholder { color: #aeb7c0; }
+.liu_char_count { position: absolute; right: 12px; bottom: 10px; font-size: 11px; color: #9aa7b4; }
+.liu_upload { display: inline-block; width: 74px; height: 74px; overflow: hidden; border: 1px dashed #cfd6dd; border-radius: 8px; text-align: center; line-height: 72px; cursor: pointer; }
+.liu_upload input { display: none; }
+.liu_upload_plus { font-size: 30px; color: #b6c0ca; }
+
+/* 登录注册 */
+.liu_login_body { display: flex; flex-direction: column; min-height: calc(100vh - 44px); padding: 0 16px 18px; background: #fff; }
+.liu_login_body h1 { margin: 56px 0 0; text-align: center; font-size: 28px; font-weight: 700; color: #2e3a45; }
+.liu_login_hint { margin: 14px 0 46px; text-align: center; font-size: 15px; color: #63717e; }
+.liu_phone_row { display: flex; align-items: center; height: 52px; border-bottom: 1px solid #e8ebef; }
+.liu_area_code { font-size: 16px; color: #2e3a45; white-space: nowrap; }
+.liu_area_code i { margin: 0 10px 0 3px; font-style: normal; color: #98a4b0; }
+.liu_phone_row input { flex: 1; border: 0; outline: 0; font-size: 15px; }
+.liu_phone_row input::placeholder { color: #b2bbc4; }
+.liu_get_code { height: 48px; margin-top: 26px; border: 0; border-radius: 26px; background: #e6e8ea; color: #a9b1b9; font-size: 15px; font-weight: 700; }
+.liu_get_code.liu_enabled { background: #6ed4e2; color: #fff; }
+.liu_voice_hint { margin: 20px 0; text-align: center; font-size: 13px; color: #63717e; }
+.liu_third_row { display: flex; justify-content: center; gap: 34px; margin-top: auto; padding-top: 110px; }
+.liu_third_item { width: 42px; height: 42px; padding: 9px; border: 0; border-radius: 50%; background: #09bb07; }
+.liu_third_item svg { width: 24px; height: 24px; fill: #fff; }
+.liu_third_alipay { background: #1677ff; }
+.liu_third_apple { background: #000; }
+.liu_agreement { display: block; margin-top: 24px; text-align: center; font-size: 11px; color: #63717e; line-height: 1.6; }
+.liu_agreement input { vertical-align: middle; }
+.liu_agreement a { color: #3fc6d8; }
+
+/* 我的页：登录入口与会员卡 */
+.liu_mine_head { height: 90px; }
+.liu_mine_user { text-decoration: none; color: inherit; }
+.liu_mine_info b { font-size: 15px; color: #26333f; }
+.liu_mine_info small { font-size: 10px; color: #8492a0; }
+.liu_vip { min-height: 74px; }
+.liu_vip_gift { display: block; margin-top: 10px; font-size: 11px; color: #1664a8; font-weight: 700; }
+.liu_crown svg { width: 52px; height: 46px; }

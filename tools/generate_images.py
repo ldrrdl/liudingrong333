@@ -670,7 +670,32 @@ def mine_card(w, h, kind):
     return defs, body
 
 
+def custom_banner(w, h):
+    """定制行程横幅插画：定制师手持笔记本，无文字。"""
+    defs = linear("bg", [(0, "#e8fbff"), (1, "#ffffff")]) + linear("desk", [(0, "#8fdce8"), (1, "#5ec3d4")])
+    body = f'''
+    <rect width="{w}" height="{h}" fill="url(#bg)"/>
+    <circle cx="{int(w*.12)}" cy="{int(h*.26)}" r="{int(h*.2)}" fill="#d9f6fb"/>
+    <path d="M0 {int(h*.82)} L{w} {int(h*.66)} L{w} {h} L0 {h}Z" fill="url(#desk)" opacity=".45"/>
+    <g transform="translate({int(w*.06)}, {int(h*.08)}) scale(.82)">
+      <path d="M8 118 q4 -38 34 -42 t36 42z" fill="#2f8fd0"/>
+      <path d="M20 88 q22 -12 44 0" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/>
+      <path d="M20 58 q-4 -34 26 -34 t26 34 q0 28 -26 30 q-26 -2 -26 -30z" fill="#f6c9a8"/>
+      <path d="M14 54 q0 -40 32 -40 t32 40 q-12 -14 -32 -12 q-20 -2 -32 12z" fill="#26313b"/>
+      <circle cx="34" cy="56" r="2.5" fill="#26313b"/><circle cx="54" cy="56" r="2.5" fill="#26313b"/>
+      <path d="M40 70 q5 4 10 0" fill="none" stroke="#d98b7a" stroke-width="2" stroke-linecap="round"/>
+      <path d="M18 96 q-22 6 -12 24 l24 0" fill="#f6c9a8"/>
+      <path d="M22 82 l26 4 l-4 26 l-24 -6z" fill="#fff"/>
+      <path d="M24 86 l20 3" stroke="#9fd8e8" stroke-width="2"/>
+      <path d="M48 86 l14 6 l-14 6z" fill="#dff3f8"/>
+    </g>
+    <g fill="#fff" opacity=".85"><circle cx="{int(w*.72)}" cy="{int(h*.24)}" r="4"/><circle cx="{int(w*.84)}" cy="{int(h*.44)}" r="3"/><circle cx="{int(w*.68)}" cy="{int(h*.68)}" r="2.5"/></g>
+    '''
+    return defs, body
+
+
 for name, fn, args in [
+    ("custom-banner.svg", custom_banner, (112, 92)),
     ("banner-home.svg", home_banner, (375, 250)),
     ("banner-trip.svg", trip_banner, (375, 340)),
     ("trip-lake.svg", trip_lake, (170, 140)),
