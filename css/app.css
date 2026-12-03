@@ -965,3 +965,17 @@ body.liu_guide_open .liu_world_fab_wrap { display: flex; }
 .liu_app .liu_service_time::after {
   content: ''; flex: 1; height: 1px; background: #eef0f3;
 }
+
+/* ================================================================
+   第七轮精修：行程页按 375×750 参考图做视口自适应
+   —— 750px 高视口时与参考图逐像素一致；矮视口时 banner 与卡片
+      按同比例缩短，"旅行灵感"板块整体上移，首屏露出内容保持一致。
+   ================================================================ */
+.liu_app .liu_trip_hero { height: min(345px, 45.8vh); }
+.liu_app .liu_trip_hero_text { top: min(88px, 11.7vh); }
+.liu_app .liu_trip_sheet { margin-top: -2px; padding: min(20px, 2.67vh) 12px min(20px, 2.67vh); }
+.liu_app .liu_inspire_title { margin: 0 0 min(10px, 1.33vh); }
+.liu_app .liu_inspire_card img { height: min(231px, 30.8vh); }
+.liu_app .liu_inspire_card p { margin: min(10px, 1.33vh) 2px 0; }
+/* 每段文字固定两行，换行位置与参考图一致，不随宽度再次折行 */
+.liu_inspire_line { display: block; white-space: nowrap; }

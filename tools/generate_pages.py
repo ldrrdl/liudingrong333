@@ -152,8 +152,8 @@ trip_body = '''<section class="liu_trip_hero">
 <div class="liu_sheet liu_trip_sheet">
   <h2 class="liu_inspire_title">旅行灵感</h2>
   <div class="liu_inspire_pair">
-    <a class="liu_inspire_card" href="world.html"><img src="images/trip-lake.svg" alt="山水营地"><p>京郊小桂林｜带小狗游山<br>玩水 ⛰️ 坐快艇 🚤 徒步 🐾</p></a>
-    <a class="liu_inspire_card" href="trip.html"><img src="images/trip-beijing.svg" alt="北京民宿室内"><p>京郊宝藏度假民宿，乡野<br>生活治愈身心</p></a>
+    <a class="liu_inspire_card" href="world.html"><img src="images/trip-lake.svg" alt="山水营地"><p><span class="liu_inspire_line">京郊小桂林｜带小狗游山</span><span class="liu_inspire_line">玩水 ⛰️ 坐快艇 🚤 徒步 🐾</span></p></a>
+    <a class="liu_inspire_card" href="trip.html"><img src="images/trip-beijing.svg" alt="北京民宿室内"><p><span class="liu_inspire_line">京郊宝藏度假民宿，乡野</span><span class="liu_inspire_line">生活治愈身心</span></p></a>
   </div>
   <div class="liu_inspire_pair liu_inspire_extra">
     <div class="liu_inspire_mini"><i class="liu_mini_avatar"></i><small>带狗狗游山玩水的小分队</small><span>♡ 49</span></div>
