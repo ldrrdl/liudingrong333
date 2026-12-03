@@ -924,3 +924,12 @@ body.liu_guide_open .liu_world_fab_wrap { display: flex; }
   position: absolute; right: 3px; bottom: 3px; margin: 0;
   font-size: 20px; line-height: 1; font-style: normal;
 }
+
+/* 行程：旅行灵感标题与下方卡片按参考图精修 */
+.liu_trip_sheet { padding: 20px 12px 20px; }
+.liu_app .liu_inspire_title { margin: 0 0 10px; font-size: 14px; font-weight: 700; }
+.liu_app .liu_inspire_pair { gap: 4px; margin: 0 -7px; }
+.liu_app .liu_inspire_card img { height: 231px; border-radius: 8px; }
+.liu_app .liu_inspire_card p {
+  margin: 8px 2px 0; font-size: 13px; line-height: 1.25; color: #2b333d;
+}
