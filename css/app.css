@@ -933,3 +933,35 @@ body.liu_guide_open .liu_world_fab_wrap { display: flex; }
 .liu_app .liu_inspire_card p {
   margin: 8px 2px 0; font-size: 13px; line-height: 1.25; color: #2b333d;
 }
+
+/* ================================================================
+   第六轮精修：客服页头部标语/图标与列表排版紧凑化
+   ================================================================ */
+/* 标语胶囊：参考图位于人物右侧、水平居中偏右 */
+.liu_app .liu_service_pill {
+  margin-left: 96px; text-align: center; font-size: 12px; font-weight: 700;
+  padding: 8px 12px; letter-spacing: .5px;
+}
+/* 投诉建议图标：气泡+感叹号，描边更贴近参考 */
+.liu_app .liu_service_complaint svg { width: 20px; height: 20px; stroke-width: 1.8; }
+.liu_app .liu_service_complaint small { font-size: 11px; }
+/* 列表白色线性 SVG 图标 */
+.liu_app .liu_service_icon { display: grid; place-items: center; }
+.liu_app .liu_service_icon svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+/* 排版紧凑：列表项间距压缩，让"打车在线客服"完整显示 */
+.liu_app .liu_service_head { height: 100px; }
+.liu_app .liu_service_sheet { margin-top: -18px; padding: 14px 12px 12px; }
+.liu_app .liu_service_title { font-size: 18px; margin: 0 0 4px; }
+.liu_app .liu_service_item { padding: 8px 0; gap: 10px; }
+.liu_app .liu_service_icon { flex-basis: 34px; width: 34px; height: 34px; }
+.liu_app .liu_service_item b { font-size: 14px; }
+.liu_app .liu_service_item small { font-size: 11px; margin-top: 2px; }
+/* "1个月前的消息"分界线：两侧淡色横线 */
+.liu_app .liu_service_time {
+  display: flex; align-items: center; gap: 10px;
+  margin: 6px 0; font-size: 11px;
+}
+.liu_app .liu_service_time::before,
+.liu_app .liu_service_time::after {
+  content: ''; flex: 1; height: 1px; background: #eef0f3;
+}

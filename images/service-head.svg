@@ -1,18 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 375 170" width="375" height="170" role="img" aria-label="旅行插画"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfeaff"/><stop offset="1" stop-color="#f4fbff"/></linearGradient><filter id="haze" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="12"/></filter></defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 375 170" width="375" height="170" role="img" aria-label="客服人物插画"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfeaff"/><stop offset="1" stop-color="#f4fbff"/></linearGradient><filter id="haze" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="12"/></filter></defs>
     <rect width="375" height="170" fill="url(#bg)"/>
-    <circle cx="67" cy="78" r="66" fill="#fff" opacity=".32" filter="url(#haze)"/>
-    <circle cx="307" cy="34" r="48" fill="#fff" opacity=".3" filter="url(#haze)"/>
-    <path d="M0 132 Q187 102 375 142 L375 170 L0 170Z" fill="#eaf7ff" opacity=".7"/>
-    <g transform="translate(16, -6) scale(0.82)">
-      <path d="M-8 150 q4 -48 36 -52 t38 52z" fill="#fff"/>
-      <path d="M4 112 q28 -18 52 0" fill="none" stroke="#d4e9f8" stroke-width="3"/>
-      <path d="M14 62 q-4 -40 28 -40 t28 40 q0 32 -28 34 q-28 -2 -28 -34z" fill="#f6c9a8"/>
-      <path d="M10 56 q0 -42 32 -42 t32 42 q-10 -16 -32 -14 q-20 2 -32 14z" fill="#3c2c2a"/>
-      <path d="M12 54 q-10 16 -4 34 M70 54 q10 16 4 34" fill="none" stroke="#3c2c2a" stroke-width="10" stroke-linecap="round"/>
-      <circle cx="30" cy="60" r="2.5" fill="#3c2c2a"/><circle cx="52" cy="60" r="2.5" fill="#3c2c2a"/>
-      <path d="M38 74 q5 4 10 0" fill="none" stroke="#d98b7a" stroke-width="2" stroke-linecap="round"/>
-      <path d="M8 56 q0 -46 34 -46 t34 46" fill="none" stroke="#2b8fd8" stroke-width="7"/>
-      <rect x="2" y="52" width="12" height="24" rx="6" fill="#2b8fd8"/><rect x="70" y="52" width="12" height="24" rx="6" fill="#2b8fd8"/>
-      <path d="M74 74 q16 14 6 30" fill="none" stroke="#2b8fd8" stroke-width="4"/><circle cx="80" cy="104" r="5" fill="#2b8fd8"/>
+    <path d="M40 0 130 170M150 0 250 170M300 0 375 120" fill="none" stroke="#fff" stroke-width="2" opacity=".35"/>
+    <circle cx="60" cy="70" r="60" fill="#fff" opacity=".3" filter="url(#haze)"/>
+    <circle cx="310" cy="30" r="46" fill="#fff" opacity=".28" filter="url(#haze)"/>
+    <path d="M0 150 Q187 120 375 158 L375 170 L0 170Z" fill="#eaf7ff" opacity=".65"/>
+    <g transform="translate(26, 26) scale(0.58)">
+      <!-- 肩部 / 白衬衫 -->
+      <path d="M2 168 q6 -54 44 -62 l18 12 18 -12 q38 8 44 62z" fill="#fff"/>
+      <path d="M44 106 l20 14 20 -14" fill="none" stroke="#dbe7f2" stroke-width="2.5"/>
+      <!-- 颈部 -->
+      <path d="M52 92 h24 v18 q-12 8 -24 0z" fill="#f2c6a8"/>
+      <!-- 脸 -->
+      <path d="M40 56 q-2 -40 24 -40 t24 40 q0 32 -24 36 q-24 -4 -24 -36z" fill="#f8d5ba"/>
+      <!-- 盘发 / 黑发 -->
+      <path d="M38 54 q-2 -44 26 -44 t26 44 q-8 -18 -26 -16 q-18 2 -26 16z" fill="#2f2a2c"/>
+      <ellipse cx="40" cy="26" rx="9" ry="7" fill="#2f2a2c"/>
+      <path d="M40 50 q-10 14 -5 32 q-9 -14 -3 -32z M89 50 q10 14 5 32 q9 -14 3 -32z" fill="#2f2a2c"/>
+      <!-- 耳麦：头梁 + 耳罩 + 话筒 -->
+      <path d="M34 46 q0 -40 30 -40 t30 40" fill="none" stroke="#2f8fd0" stroke-width="6"/>
+      <rect x="28" y="48" width="12" height="26" rx="6" fill="#2f8fd0"/>
+      <path d="M90 66 q14 12 4 30" fill="none" stroke="#2f8fd0" stroke-width="4"/>
+      <circle cx="94" cy="96" r="5" fill="#2f8fd0"/>
+      <!-- 五官 -->
+      <path d="M50 58 q4 3 8 0 M68 58 q4 3 8 0" fill="none" stroke="#4a3b36" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="54" cy="59" r="1.6" fill="#333"/><circle cx="72" cy="59" r="1.6" fill="#333"/>
+      <path d="M63 62 q-2 6 2 7" fill="none" stroke="#e0a58c" stroke-width="1.4"/>
+      <path d="M57 76 q6 6 13 0" fill="none" stroke="#c9736a" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- 抬起的手（扶话筒） -->
+      <path d="M92 132 q14 -18 8 -34" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+      <path d="M96 100 q-4 -8 -6 -4 q-2 4 4 8" fill="#f8d5ba"/>
     </g>
     </svg>

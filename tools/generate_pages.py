@@ -162,27 +162,39 @@ trip_body = '''<section class="liu_trip_hero">
 </div>'''
 
 # ---------------- 客服 ----------------
+# 客服列表图标：白色线性 SVG，与参考图一致
+SVC_ICON = {
+    "hotel": '<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>',
+    "other": '<svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>',
+    "plane": '<svg viewBox="0 0 24 24"><path d="M21 15.5 14 12V5.5a2 2 0 0 0-4 0V12L3 15.5v2l7-2v3l-2 1.5V21l4-1 4 1v-1L14 18.5v-3l7 2Z"/></svg>',
+    "world": '<svg viewBox="0 0 24 24"><circle cx="12" cy="11" r="8"/><path d="M4 11h16M12 3c3 3 3 13 0 16M12 3c-3 3-3 13 0 16M6.5 19c2-2 3-5 3-8s-1-6-3-8M17.5 19c-2-2-3-5-3-8s1-6 3-8"/></svg>',
+    "car": '<svg viewBox="0 0 24 24"><path d="M5 11l1.6-4.2A2 2 0 0 1 8.5 5.5h7a2 2 0 0 1 1.9 1.3L19 11h1a1.5 1.5 0 0 1 1.5 1.5V16a1 1 0 0 1-1 1h-1v1a1.5 1.5 0 0 1-3 0v-1H7.5v1a1.5 1.5 0 0 1-3 0v-1h-1a1 1 0 0 1-1-1v-3.5A1.5 1.5 0 0 1 4 11h1Zm1.2 0h11.6l-1.2-3H7.4L6.2 11Z"/><circle cx="7.5" cy="15" r="1" fill="#fff" stroke="none"/><circle cx="16.5" cy="15" r="1" fill="#fff" stroke="none"/></svg>',
+    "station": '<svg viewBox="0 0 24 24"><path d="M3 20V8l5-4 5 4v12H3Zm3-9h4V9H6v2Zm0 4h4v-2H6v2Zm5.5 5v-6H18v6h-6.5ZM18 15l2.5-3H22v8h-2v1a1.5 1.5 0 0 1-3 0v-1h1Z"/><circle cx="16.5" cy="19" r=".9" fill="#fff" stroke="none"/><circle cx="21" cy="19" r=".9" fill="#fff" stroke="none"/></svg>',
+    "airport": '<svg viewBox="0 0 24 24"><path d="M2.5 14 21 7l-1.4 3.6L12 13.5l-2 5.5-1.6-.6.6-5-6.3 1.1Z"/><path d="M13 16h8v3.5h-8a1.75 1.75 0 0 1 0-3.5Z"/><circle cx="15" cy="17.75" r=".8" fill="#fff" stroke="none"/><circle cx="19" cy="17.75" r=".8" fill="#fff" stroke="none"/></svg>',
+    "taxi": '<svg viewBox="0 0 24 24"><circle cx="7" cy="4" r="2"/><path d="M7 7v5M3 10h8M5 12l-1.5 7M9 12l1.5 7M11 16h3v-3l2-2h3l2 2v3h2v3.5h-13V16Z"/><circle cx="14" cy="18" r=".9" fill="#fff" stroke="none"/><circle cx="19" cy="18" r=".9" fill="#fff" stroke="none"/></svg>',
+}
 service_items = [
-    ("🏨", "#ff9146", "酒店在线客服", "智能酒店门票客服，轻松解决您的问题"),
-    ("🧩", "#ff9f43", "其他客服", "点击咨询其他业务问题"),
-    ("✈️", "#4ca8f4", "机票在线客服", "智能机票客服，轻松解决您的问题"),
+    ("hotel", "#ff9146", "酒店在线客服", "智能酒店门票客服，轻松解决您的问题"),
+    ("other", "#ff9f43", "其他客服", "点击咨询其他业务问题"),
+    ("plane", "#4ca8f4", "机票在线客服", "智能机票客服，轻松解决您的问题"),
 ]
 service_items2 = [
-    ("🌐", "#4ca8f4", "境外租车在线客服", "智能境外租车客服，轻松解决您的问题"),
-    ("🚗", "#4ca8f4", "境内租车在线客服", "智能境内租车客服，轻松解决您的问题"),
-    ("🚉", "#4ca8f4", "接送站在线客服", "智能接送站客服，轻松解决您的问题"),
-    ("🛫", "#4ca8f4", "接送机在线客服", "智能接送机客服，轻松解决您的问题"),
-    ("🚕", "#4ca8f4", "打车在线客服", "智能打车客服，轻松解决您的问题"),
+    ("world", "#4ca8f4", "境外租车在线客服", "智能境外租车客服，轻松解决您的问题"),
+    ("car", "#4ca8f4", "境内租车在线客服", "智能境内租车客服，轻松解决您的问题"),
+    ("station", "#4ca8f4", "接送站在线客服", "智能接送站客服，轻松解决您的问题"),
+    ("airport", "#4ca8f4", "接送机在线客服", "智能接送机客服，轻松解决您的问题"),
+    ("taxi", "#4ca8f4", "打车在线客服", "智能打车客服，轻松解决您的问题"),
 ]
 
 
 def service_item(icon, color, title, subtitle):
-    return f'<div class="liu_service_item"><span class="liu_service_icon" style="background:{color}">{icon}</span><div><b>{title}</b><small>{subtitle}</small></div></div>'
+    svg = SVC_ICON[icon]
+    return f'<div class="liu_service_item"><span class="liu_service_icon" style="background:{color}">{svg}</span><div><b>{title}</b><small>{subtitle}</small></div></div>'
 
 
 service_body = f'''<section class="liu_service_head">
   <img src="images/service-head.svg" alt="客服头图插画">
-  <div class="liu_service_head_top"><span class="liu_service_pill">去哪儿客服，全程为您服务</span><a class="liu_service_complaint" href="complaint.html"><svg viewBox="0 0 24 24"><path d="M20 15a3 3 0 0 1-3 3H8l-4 3V6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v9Z"/><path d="M9 10h6M9 14h4"/></svg><small>投诉建议</small></a></div>
+  <div class="liu_service_head_top"><span class="liu_service_pill">去哪儿客服，全程为您服务</span><a class="liu_service_complaint" href="complaint.html"><svg viewBox="0 0 24 24"><path d="M5 3h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-4 3v-3H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M12 7v6M12 16h.01"/></svg><small>投诉建议</small></a></div>
 </section>
 <div class="liu_sheet liu_service_sheet">
   <h2 class="liu_service_title">找客服帮忙</h2>
