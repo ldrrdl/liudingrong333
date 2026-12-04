@@ -979,3 +979,81 @@ body.liu_guide_open .liu_world_fab_wrap { display: flex; }
 .liu_app .liu_inspire_card p { margin: min(10px, 1.33vh) 2px 0; }
 /* 每段文字固定两行，换行位置与参考图一致，不随宽度再次折行 */
 .liu_inspire_line { display: block; white-space: nowrap; }
+
+/* ================================================================
+   第八轮精修：看世界页按参考图逐项校正
+   ① 顶部「宝藏百城 看世界 北京」大小/颜色/位置
+   ② 出行灵感四个板块文字居中、字号、去除默认边框
+   ③ 广播：左对齐、橙色实心喇叭、黑字广播+橙色标签、淡橙背景
+   ④ 瓜分现金：文案三行左对齐（开板啦！/去雪道撒欢/蓝色底条小字）
+   ================================================================ */
+
+/* ① 顶部标题 */
+.liu_app .liu_world_top { top: 15px; left: 20px; right: 16px; gap: 12px; }
+.liu_app .liu_world_top > span:first-child { font-size: 15px; opacity: .88; font-weight: 400; }
+.liu_app .liu_world_top strong { font-size: 23px; font-weight: 800; letter-spacing: 2px; opacity: 1; }
+.liu_app .liu_world_city { font-size: 15px; opacity: .9; }
+.liu_app .liu_world_city i { font-style: normal; font-size: 12px; }
+/* 右上两个圆：米色底 + 深色线性图标，与参考一致 */
+.liu_app .liu_world_icons { gap: 8px; }
+.liu_app .liu_world_icons i { width: 32px; height: 32px; background: #f8e8ce; }
+.liu_app .liu_world_icons svg { width: 18px; height: 18px; color: #3a332a; stroke: #3a332a; stroke-width: 1.8; }
+
+/* ② 出行灵感标题 + 四个板块文字居中 */
+.liu_app .liu_app_section_title { font-size: 20px; font-weight: 800; margin: 16px 10px 10px; }
+.liu_app .liu_chip_row { gap: 6px; padding: 0 10px 4px; }
+.liu_app .liu_chip {
+  flex: 1 1 0; min-width: 0; height: 46px; padding: 5px 2px;
+  border: 0; border-radius: 9px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; font-size: 15px; font-weight: 700;
+  box-shadow: 0 2px 8px rgba(40, 70, 110, .05);
+}
+.liu_app .liu_chip small { display: block; margin-top: 2px; font-size: 10px; font-weight: 400; text-align: center; opacity: .8; }
+.liu_app .liu_chip.liu_active { background: #223047; color: #fff; }
+
+/* ③ 广播：整体左对齐，颜色与图标与参考一致 */
+.liu_app .liu_broadcast {
+  justify-content: flex-start; gap: 6px; padding: 11px 12px;
+  background: linear-gradient(90deg, #fff3e3 0%, #fffaf1 55%, #fffdf9 100%);
+  border-radius: 10px; box-shadow: none; font-size: 13px;
+}
+.liu_app .liu_broadcast_icon { flex: 0 0 auto; display: grid; place-items: center; }
+.liu_app .liu_broadcast_icon svg { width: 19px; height: 19px; fill: #f47b2a; stroke: none; }
+.liu_app .liu_broadcast b { flex: 0 0 auto; color: #22262e; font-size: 16px; font-weight: 800; }
+.liu_app .liu_broadcast_text {
+  flex: 1 1 auto; min-width: 0; color: #454b55; font-size: 13px;
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: left;
+}
+.liu_app .liu_broadcast_text em { color: #f47b2a; font-style: normal; font-weight: 700; }
+.liu_app .liu_broadcast_more { flex: 0 0 auto; margin-left: auto; font-size: 16px; color: #7c8794; }
+
+/* ④ 瓜分现金：文案三行左对齐，落在左侧蓝色卡片内 */
+.liu_app .liu_world_promo_text { left: 32px; top: 22px; color: #16558f; font-size: 18px; font-weight: 900; line-height: 1.16; }
+.liu_app .liu_world_promo_text strong { display: block; letter-spacing: 1px; }
+.liu_app .liu_world_promo_text small {
+  display: inline-block; margin-top: 5px; padding: 2px 7px; border-radius: 3px;
+  background: #1a5fb4; color: #fff; font-size: 8px; font-weight: 600; letter-spacing: 0;
+}
+.liu_app .liu_world_promo_badge { font-size: 10px; padding: 3px 14px; }
+
+/* 第八轮补充：顶部文字与促销标签细节微调 */
+.liu_app .liu_world_top > span:first-child { opacity: .78; }
+.liu_app .liu_world_city { opacity: .8; }
+.liu_app .liu_world_top strong { font-size: 22px; letter-spacing: 1px; }
+/* 促销大字与参考手写体字号接近，蓝色底条小字略放大 */
+.liu_app .liu_world_promo_text { font-size: 20px; top: 20px; }
+.liu_app .liu_world_promo_text small { font-size: 9px; padding: 2px 8px; }
+/* 「瓜分现金」标签：橙红渐变 + 两侧金色圆点，与参考一致 */
+.liu_app .liu_world_promo_badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: linear-gradient(90deg, #ff9a3c, #f6552e);
+  color: #fff3c4; font-size: 11px; font-weight: 800; letter-spacing: 1px;
+  padding: 3px 12px; border-radius: 0 0 12px 12px;
+}
+.liu_app .liu_world_promo_badge::before,
+.liu_app .liu_world_promo_badge::after {
+  content: ''; width: 9px; height: 9px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffe27a, #f5a623);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.5);
+}

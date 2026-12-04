@@ -1,9 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 351 120" width="351" height="120" role="img" aria-label="旅行插画"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6ff"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>
-    <rect width="351" height="120" fill="url(#sky)"/>
-    <path d="M0 120 L351 24 L351 120Z" fill="#fff"/>
-    <path d="M0 120 Q140 69 351 105" fill="none" stroke="#b4d8e9" stroke-width="3"/>
-    <g fill="#2f6b62"><path d="M42 96 l16 -52 l16 52z"/><path d="M280 79 l12 -40 l12 40z"/></g>
-    <g fill="#e45c50"><circle cx="210" cy="52" r="8"/><path d="M210 57 l-9 24 h18z"/></g>
-    <path d="M175 93 l70 -19" stroke="#333" stroke-width="4"/>
-    <g fill="#5ad1c4"><circle cx="147" cy="28" r="3"/><circle cx="231" cy="21" r="3"/></g>
-    </svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 351 120" width="351" height="120" role="img" aria-label="开板啦去雪道撒欢活动插画"><defs>
+    <linearGradient id="wpPaper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e3c3"/><stop offset="1" stop-color="#e8d3ac"/></linearGradient>
+    <linearGradient id="wpSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dbeaf6"/><stop offset="1" stop-color="#f3f9fd"/></linearGradient>
+    <linearGradient id="wpCard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#67c9f2"/><stop offset="1" stop-color="#3aa6e8"/></linearGradient>
+  </defs>
+  <!-- 米色笔记本底 + 螺旋装订孔 -->
+  <rect width="351" height="120" fill="url(#wpPaper)"/>
+  <g fill="#dcc59f" opacity=".8"><rect x="0" y="0" width="351" height="4"/></g>
+  <g fill="none" stroke="#c9ad82" stroke-width="2.4">
+    <circle cx="13" cy="24" r="4.6"/><circle cx="13" cy="52" r="4.6"/><circle cx="13" cy="80" r="4.6"/><circle cx="13" cy="108" r="4.6"/>
+    <path d="M17 24h9M17 52h9M17 80h9M17 108h9"/>
+  </g>
+  <!-- 左侧蓝色卡片（承载文案） -->
+  <rect x="24" y="12" width="150" height="98" rx="10" fill="url(#wpCard)"/>
+  <!-- 卡片上的雪花装饰 -->
+  <g stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".85">
+    <path d="M158 24v9M153.5 28.5h9M155 27l6 6M161 27l-6 6"/>
+    <path d="M32 100v7M28.5 103.5h7"/>
+  </g>
+  <!-- 中间黄色小标签 -->
+  <rect x="176" y="44" width="11" height="30" rx="3" fill="#f7c948"/>
+  <circle cx="181.5" cy="52" r="1.6" fill="#c99a1e"/><circle cx="181.5" cy="59" r="1.6" fill="#c99a1e"/><circle cx="181.5" cy="66" r="1.6" fill="#c99a1e"/>
+  <!-- 右侧滑雪照片（轻微旋转） -->
+  <g transform="rotate(-4 250 58)">
+    <rect x="196" y="10" width="104" height="80" rx="3" fill="#fff"/>
+    <rect x="200" y="14" width="96" height="66" fill="url(#wpSky)"/>
+    <path d="M200 68l24-26 14 14 12-9 46 21v12H200Z" fill="#a9c9df"/>
+    <path d="M200 80h96" stroke="#f7fbff" stroke-width="4"/>
+    <g fill="#3f6f9e"><circle cx="248" cy="42" r="5"/><path d="M243 48q5-6 10 0l4 16h-18Z"/></g>
+    <path d="M228 68l44-13" stroke="#c0392b" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M252 36v-9M247 30h10" stroke="#e2653f" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+  <!-- 右上第二张照片局部 -->
+  <g transform="rotate(7 318 46)">
+    <rect x="300" y="8" width="56" height="62" rx="3" fill="#fff"/>
+    <rect x="303" y="11" width="50" height="50" fill="#bfe0f2"/>
+    <path d="M303 55l16-20 11 11 8-7 15 16v6H303Z" fill="#7fb2d2"/>
+  </g>
+  </svg>
