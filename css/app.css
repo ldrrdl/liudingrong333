@@ -1057,3 +1057,189 @@ body.liu_guide_open .liu_world_fab_wrap { display: flex; }
   background: radial-gradient(circle at 35% 30%, #ffe27a, #f5a623);
   box-shadow: inset 0 0 0 1px rgba(255,255,255,.5);
 }
+
+/* ================================================================
+   第九轮精修：我的页按参考图逐项校正
+   ① 20万右上角橙红小圆点   ② 右上三图标（气泡替换信封）
+   ③ 优惠券/收藏浏览/积分：图标+文字+数字横排、竖直分隔线
+   ④ 大众会员卡片浅蓝渐变 + V1 斜体 + 3D倾斜皇冠
+   ⑤ 头像蓝色猫头鹰（重绘 avatar.svg）
+   ⑥ 全页图标线条粗细/颜色、文字字号与位置
+   ================================================================ */
+
+/* 页面底色：参考为中性浅灰，非偏蓝 */
+.liu_app { background: #f5f5f5; }
+
+/* 头部：参考中三图标与头像同一行（图标绝对定位右上） */
+.liu_app .liu_mine_head {
+  position: relative; height: 62px; padding: 8px 14px 0;
+  background: linear-gradient(180deg, #eaf7fe 0%, #f1f8fd 55%, #f5f5f5 100%);
+}
+.liu_app .liu_mine_top { position: absolute; top: 10px; right: 14px; gap: 10px; }
+.liu_app .liu_mine_top_icon svg { width: 20px; height: 20px; color: #1d2733; stroke-width: 2; }
+.liu_app .liu_mine_user { margin-top: 0; gap: 10px; }
+.liu_app .liu_mine_user img { width: 44px; height: 44px; border: 0; }
+.liu_app .liu_mine_info b { font-size: 17px; font-weight: 800; color: #1c232c; }
+.liu_app .liu_mine_info small { display: block; margin-top: 2px; font-size: 12px; color: #9aa3ad; }
+
+/* ④ 大众会员卡片 */
+.liu_app .liu_vip {
+  margin: 4px 12px 0; padding: 14px 16px; min-height: 82px;
+  border-radius: 16px;
+  background: linear-gradient(105deg, #f0f9ff 0%, #dcefff 55%, #c9e7fa 100%);
+}
+.liu_app .liu_vip_main { align-items: center; }
+.liu_app .liu_vip strong { display: flex; align-items: baseline; gap: 2px; font-size: 22px; font-weight: 800; color: #2b7fc4; }
+.liu_app .liu_vip strong i { font-size: 28px; font-style: italic; font-weight: 900; letter-spacing: -1px; }
+.liu_app .liu_vip strong sub { font-size: 14px; font-weight: 800; }
+.liu_app .liu_vip strong span { margin-left: 8px; font-size: 22px; font-weight: 800; letter-spacing: 1px; }
+.liu_app .liu_vip_gift { margin-top: 12px; font-size: 13px; color: #3f8ec9; font-weight: 600; }
+.liu_app .liu_crown { align-self: flex-start; margin-top: -8px; margin-right: 2px; }
+.liu_app .liu_crown svg { width: 66px; height: 60px; fill: none; stroke: none; stroke-width: 0; }
+
+/* ③ 合并白卡：优惠券行 / 订单行 / 12306 提示 */
+.liu_app .liu_mine_super {
+  margin: 8px 12px 0; padding: 0 14px; border-radius: 14px; background: #fff;
+}
+.liu_app .liu_stats_row { display: grid; grid-template-columns: repeat(3, 1fr); height: 52px; align-items: center; }
+.liu_app .liu_stat {
+  display: flex; align-items: center; justify-content: center; gap: 4px;
+  position: relative; font-size: 13px; color: #3b434d; white-space: nowrap;
+}
+.liu_app .liu_stat + .liu_stat::before {
+  content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+  width: 1px; height: 20px; background: #e9edf2;
+}
+.liu_app .liu_stat svg { width: 17px; height: 17px; fill: none; stroke: #3b434d; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.liu_app .liu_stat b { font-size: 13px; font-weight: 700; color: #232a33; }
+
+/* 订单行五图标：黑色粗线 */
+.liu_app .liu_order_grid {
+  display: grid; grid-template-columns: repeat(5, 1fr); height: 72px; align-items: center;
+  margin: 0; padding: 0; border-top: 1px solid #f1f3f6; text-align: center;
+}
+.liu_app .liu_order_grid a { gap: 6px; color: #2f3742; }
+.liu_app .liu_order_grid svg { width: 24px; height: 24px; fill: none; stroke: #2f3742; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.liu_app .liu_order_grid small { font-size: 12px; color: #3b434d; }
+.liu_app .liu_order_grid .liu_order_last { color: #16c2b3; }
+.liu_app .liu_order_last svg { stroke: #3fd0cf; }
+.liu_app .liu_order_last small { color: #16c2b3; }
+.liu_app .liu_order_last::before { left: -6px; top: 8px; bottom: 8px; background: #edf0f4; }
+
+/* 12306 提示条：并入白卡、去背景 */
+.liu_app .liu_mine_notice {
+  display: flex; align-items: center; gap: 6px;
+  margin: 0; padding: 10px 2px; border-top: 1px solid #f1f3f6;
+  background: transparent; border-radius: 0; box-shadow: none;
+  font-size: 12px; color: #6b7580;
+}
+.liu_app .liu_mine_notice svg { width: 17px; height: 17px; fill: none; stroke: #35c3d6; stroke-width: 1.8; }
+.liu_app .liu_mine_notice span { flex: 1; }
+.liu_app .liu_mine_notice a { color: #8a94a0; font-weight: 400; }
+
+/* ① 金融区：20万小红点 + 小"万"字 */
+.liu_app .liu_mine_card.liu_money_grid {
+  margin: 10px 12px 0; padding: 12px 6px; height: 86px; border-radius: 14px;
+  display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; text-align: center;
+}
+.liu_app .liu_money_grid b { display: inline-block; position: relative; font-size: 20px; font-weight: 700; color: #232a33; line-height: 1.2; }
+.liu_app .liu_money_grid b em { font-size: 12px; font-weight: 500; font-style: normal; }
+.liu_app .liu_red_dot { position: absolute; top: -1px; right: -7px; width: 6px; height: 6px; border-radius: 50%; background: #ff5722; }
+.liu_app .liu_money_grid small { display: block; margin-top: 6px; font-size: 11px; line-height: 1.45; color: #9aa3ad; }
+.liu_app .liu_money_grid small em { font-style: normal; font-weight: 600; color: #3b434d; font-size: 12px; }
+.liu_app .liu_wallet { display: flex; flex-direction: column; align-items: center; gap: 5px; color: #3fd0cf; }
+.liu_app .liu_wallet svg { width: 24px; height: 24px; fill: none; stroke: #3fd0cf; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.liu_app .liu_wallet small { display: block; margin: 0; font-size: 12px; color: #232a33; }
+
+/* 工具区：圆角方框图标 + 底部分页条 */
+.liu_app .liu_mine_card.liu_mine_five {
+  position: relative; margin: 10px 12px 0; padding: 14px 6px 20px;
+  min-height: 91px; border-radius: 14px;
+  display: grid; grid-template-columns: repeat(5, 1fr); text-align: center;
+}
+.liu_app .liu_mine_five a { gap: 7px; }
+.liu_app .liu_mine_five svg { width: 24px; height: 24px; fill: none; stroke: #5f7288; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.liu_app .liu_mine_five small { font-size: 12px; color: #3b434d; }
+.liu_app .liu_page_dot { bottom: 8px; width: 18px; height: 4px; background: #3fd0cf; }
+
+/* 底部导航文字更细更浅 */
+.liu_app .liu_tab_item { font-size: 11px; color: #9a9fa6; }
+.liu_app .liu_tab_item.liu_active { color: #3ec8cc; font-weight: 600; }
+.liu_app .liu_tab_icon svg { width: 24px; height: 24px; }
+
+/* 第九轮补充：垂直位置精确对齐参考（白卡 154/324/420）+ 图标线条细化 */
+.liu_app .liu_mine_head { height: 57px; }
+.liu_app .liu_vip {
+  margin: 2px 12px 0; padding: 10px 16px;
+  height: 83px; min-height: 0; box-sizing: border-box;
+}
+.liu_app .liu_vip_gift { margin-top: 6px; }
+.liu_app .liu_crown svg { width: 72px; height: 64px; }
+.liu_app .liu_mine_super { margin: 4px 12px 0; }
+.liu_app .liu_mine_card.liu_money_grid { margin: 8px 12px 0; height: 86px; }
+.liu_app .liu_mine_card.liu_mine_five { margin: 8px 12px 0; min-height: 91px; }
+/* 图标细线，与参考一致；文字统一 +1px */
+.liu_app .liu_stat svg { stroke-width: 1.5; }
+.liu_app .liu_stat, .liu_app .liu_stat b { font-size: 14px; }
+.liu_app .liu_order_grid svg { stroke-width: 1.9; }
+.liu_app .liu_order_grid small { font-size: 13px; }
+.liu_app .liu_mine_five small { font-size: 13px; }
+.liu_app .liu_money_grid small em { font-size: 13px; }
+.liu_app .liu_money_grid small { font-size: 11px; }
+.liu_app .liu_wallet small { font-size: 13px; }
+
+/* 第九轮最终微调：字号/线条/颜色/垂直位置逐像素对齐 */
+.liu_app .liu_mine_user img { width: 48px; height: 48px; }
+.liu_app .liu_mine_top { gap: 8px; }
+.liu_app .liu_mine_top_icon svg { width: 21px; height: 21px; }
+/* VIP：更淡的浅蓝渐变、字号回调、皇冠缩小 */
+.liu_app .liu_vip {
+  height: 87px;
+  background: linear-gradient(105deg, #f8fcff 0%, #eaf6ff 55%, #d8edfb 100%);
+}
+.liu_app .liu_vip strong { color: #3a90cf; }
+.liu_app .liu_vip strong i { font-size: 26px; }
+.liu_app .liu_vip strong span { font-size: 20px; }
+.liu_app .liu_vip_gift { font-size: 12px; font-weight: 500; color: #5aa5d8; }
+.liu_app .liu_crown svg { width: 60px; height: 54px; }
+/* 三张白卡垂直位置 */
+.liu_app .liu_mine_super { margin: 6px 12px 0; }
+.liu_app .liu_mine_card.liu_money_grid { margin: 9px 12px 0; }
+.liu_app .liu_mine_card.liu_mine_five { margin: 9px 12px 0; }
+/* 统计行：细线、常规字重 */
+.liu_app .liu_stat, .liu_app .liu_stat b { font-size: 13px; }
+.liu_app .liu_stat b { font-weight: 600; }
+.liu_app .liu_stat svg { width: 16px; height: 16px; stroke-width: 1.4; }
+/* 订单行：线条与文字回调 */
+.liu_app .liu_order_grid svg { stroke: #3b434d; stroke-width: 1.6; }
+.liu_app .liu_order_last svg { stroke: #3fd0cf; }
+.liu_app .liu_order_grid small { font-size: 12px; color: #4a525c; }
+/* 金融区：数字常规字重、小红点 5px */
+.liu_app .liu_money_grid b { font-size: 18px; font-weight: 500; }
+.liu_app .liu_money_grid b em { font-size: 11px; }
+.liu_app .liu_red_dot { width: 5px; height: 5px; top: 0; right: -6px; }
+.liu_app .liu_money_grid small { font-size: 10px; }
+.liu_app .liu_money_grid small em { font-size: 12px; font-weight: 500; color: #4a525c; }
+.liu_app .liu_wallet svg { width: 22px; height: 22px; }
+.liu_app .liu_wallet small { font-size: 12px; }
+/* 工具区：图标与文字回调、分页条补灰点 */
+.liu_app .liu_mine_five svg { width: 22px; height: 22px; stroke: #6b7c90; stroke-width: 1.6; }
+.liu_app .liu_mine_five small { font-size: 12px; color: #4a525c; }
+.liu_app .liu_page_dot::after {
+  content: ''; position: absolute; left: 22px; top: 0;
+  width: 4px; height: 4px; border-radius: 50%; background: #dfe4e9;
+}
+
+/* 第九轮收尾：皇冠放大上移、VIP 背景再调淡、标语上移 */
+.liu_app .liu_vip { background: linear-gradient(105deg, #fafdff 0%, #f0f8ff 55%, #e2f1fc 100%); }
+.liu_app .liu_crown { margin-top: -20px; margin-right: -2px; }
+.liu_app .liu_crown svg { width: 84px; height: 76px; }
+.liu_app .liu_vip_gift { margin-top: 2px; }
+
+/* 皇冠位置与卡片底色最后一次对齐 */
+.liu_app .liu_vip { background: linear-gradient(105deg, #eef8ff 0%, #e0f1fd 55%, #cfe8fa 100%); }
+.liu_app .liu_crown { margin-top: -28px; margin-right: 6px; }
+
+/* 皇冠尺寸回调至参考（约 48×44 可见区域） */
+.liu_app .liu_crown { margin-top: -22px; }
+.liu_app .liu_crown svg { width: 76px; height: 68px; }

@@ -254,25 +254,41 @@ mine_body = '''<section class="liu_mine_head">
   <div class="liu_mine_top">
     <span class="liu_mine_top_icon"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 8 5v10l-8 5-8-5V7l8-5Z"/><circle cx="12" cy="12" r="3"/></svg></span>
     <span class="liu_mine_top_icon"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M4 12h16"/></svg></span>
-    <span class="liu_mine_top_icon"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>
+    <span class="liu_mine_top_icon"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M7 9h10M7 13h7"/></svg></span>
   </div>
   <a class="liu_mine_user" href="login.html"><img src="images/avatar.svg" alt="用户头像"><div class="liu_mine_info"><b>登录/注册</b><small>登录享受更多优惠及服务</small></div></a>
 </section>
 <div class="liu_vip">
-  <div class="liu_vip_main"><div><strong>V1 大众会员</strong><span class="liu_vip_gift">登录有好礼 ›</span></div><div class="liu_crown"><svg viewBox="0 0 64 56"><path d="M6 16 20 28 32 8l12 20 14-12-6 36H12L6 16Z"/><path d="M12 48h40"/></svg></div></div>
+  <div class="liu_vip_main"><div><strong><i>V</i><sub>1</sub><span>大众会员</span></strong><span class="liu_vip_gift">登录有好礼 ›</span></div><div class="liu_crown"><svg viewBox="0 0 80 72" aria-hidden="true"><defs><linearGradient id="liu_crG" x1="0" y1="0" x2="0.85" y2="1"><stop offset="0" stop-color="#a8e8fb"/><stop offset=".42" stop-color="#4cb3e9"/><stop offset="1" stop-color="#1a72c4"/></linearGradient><linearGradient id="liu_crB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6cc9f0"/><stop offset="1" stop-color="#166fbd"/></linearGradient></defs><g transform="rotate(15 40 36)"><path d="M12 24 C12 18 15 15 19 19 L28 33 C32 22 37 14 40 10 C43 14 48 22 52 33 L61 19 C65 15 68 18 68 24 L64 51 C64 57 55 60 40 60 C25 60 16 57 16 51 Z" fill="url(#liu_crG)"/><path d="M16 26 C16 21 18 19 21 22 L29 34 C33 24 37 16 40 12 L38 52 C26 50 18 48 17 46 Z" fill="#ffffff" opacity=".22"/><path d="M16 50 Q40 60 64 50 L63 56 Q40 66 17 56 Z" fill="url(#liu_crB)"/><circle cx="12" cy="20" r="4.5" fill="#8ad9f5"/><circle cx="68" cy="20" r="4.5" fill="#8ad9f5"/><circle cx="40" cy="9" r="4" fill="#8ad9f5"/><path d="M33 30 L40 47 L47 30 L43.5 30 L40 39.5 L36.5 30 Z" fill="#eaf8ff" opacity=".95"/></g></svg></div></div>
 </div>
-<div class="liu_mine_card liu_mine_grid">
-  <div><b>0</b><small>优惠券</small></div><div><b>0</b><small>收藏浏览</small></div><div><b>0</b><small>积分</small></div>
+<div class="liu_mine_super">
+  <div class="liu_stats_row">
+    <div class="liu_stat"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4V6Z"/><path d="M10 10h4M12 8.5v4"/></svg><span>优惠券</span><b>0</b></div>
+    <div class="liu_stat"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.6l6.2-.9L12 3Z"/></svg><span>收藏浏览</span><b>0</b></div>
+    <div class="liu_stat"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg><span>积分</span><b>0</b></div>
+  </div>
+  <div class="liu_order_grid">
+    <a href="login.html"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg><small>待付款</small></a>
+    <a href="login.html"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="6" width="14" height="15" rx="2"/><path d="M9 6V4h6v2M9 12h6"/></svg><small>待出行</small></a>
+    <a href="login.html"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8.4c-1.4-1.9-4-1-4 1.3 0 2 2.3 3.6 4 5.1 1.7-1.5 4-3.1 4-5.1 0-2.3-2.6-3.2-4-1.3Z"/></svg><small>待点评</small></a>
+    <a href="login.html"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M8 15h7m-3-3-3 3 3 3"/></svg><small>退款/售后</small></a>
+    <a class="liu_order_last" href="login.html"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 9h8M8 13h8"/></svg><small>我的订单</small></a>
+  </div>
+  <div class="liu_mine_notice"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14"/><path d="M8 17l-2 4M16 17l2 4"/><path d="M9 13h.01M15 13h.01"/></svg><span>登录 12306 账号可享极速出票、优先退改</span><a href="login.html">去查看 ›</a></div>
 </div>
-<div class="liu_mine_card liu_order_grid">
-  <a href="login.html"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/></svg><small>待付款</small></a><a href="login.html"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3V2h6v1"/><path d="M9 10h6M9 14h6"/></svg><small>待出行</small></a><a href="login.html"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15a3 3 0 0 1-3 3H8l-4 3V6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v9Z"/><path d="M8 9h8M8 13h5"/></svg><small>待点评</small></a><a href="login.html"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 6"/><path d="M4 5v5h5"/><path d="M12 8v5M9.5 9.5h5"/></svg><small>退款/售后</small></a><a class="liu_order_last" href="login.html"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><small>我的订单</small></a>
-</div>
-<div class="liu_mine_notice"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14"/><path d="M8 17l-2 4M16 17l2 4"/><path d="M9 13h.01M15 13h.01"/></svg><span>登录12306账号可享极速出票、优先退改</span><a href="login.html">去查看 ›</a></div>
 <div class="liu_mine_card liu_money_grid">
-  <div><b>20万</b><small>信用贷<br>最高额度</small></div><div><b>10万</b><small>拿去花<br>最高额度</small></div><div><b>50万</b><small>生意人贷<br>最高可借</small></div><div><b>20万</b><small>银行专区<br>最高可借</small></div><a class="liu_wallet" href="login.html"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h15a1 1 0 0 1 1 1v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a1 1 0 0 1 1-1Z"/><path d="M4 7V5a2 2 0 0 1 2-2h11"/><path d="M16 13h3"/></svg><small>我的钱包</small></a>
+  <div><b>20<em>万</em><i class="liu_red_dot"></i></b><small><em>信用贷</em><br>最高额度</small></div>
+  <div><b>10<em>万</em></b><small><em>拿去花</em><br>最高额度</small></div>
+  <div><b>50<em>万</em></b><small><em>生意人贷</em><br>最高可借</small></div>
+  <div><b>20<em>万</em></b><small><em>银行专区</em><br>最高可借</small></div>
+  <a class="liu_wallet" href="login.html"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18"/><path d="M16 14h5v3h-5a1.5 1.5 0 0 1 0-3Z"/></svg><small>我的钱包</small></a>
 </div>
 <div class="liu_mine_card liu_mine_five">
-  <a href="login.html"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M6.5 15c1-2 4-2 5 0M14 9h4M14 13h4M14 17h4"/></svg><small>常用信息</small></a><a href="login.html"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><small>我的发票</small></a><a href="login.html"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h8v14H8z"/><path d="M11 9h3M11 13h3"/></svg><small>权益卡</small></a><a href="login.html"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="M14 6l4 4"/></svg><small>我的点评</small></a><a href="login.html"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v15H5V3Z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><small>我的笔记</small></a>
+  <a href="login.html"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="10" r="2"/><path d="M6 15c0-1.7 1.3-2.6 3-2.6s3 .9 3 2.6M15 9h3M15 13h3"/></svg><small>常用信息</small></a>
+  <a href="login.html"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10a3 3 0 0 1 3 3v11l-2.5-1.8-2.5 1.8-2.5-1.8-2.5 1.8L7 18V7a3 3 0 0 1 3-3Z"/><path d="M9 9h6M9 12h4"/></svg><small>我的发票</small></a>
+  <a href="login.html"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m12 7 1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4L12 7Z"/></svg><small>权益卡</small></a>
+  <a href="login.html"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m8 15 6-6 2 2-6 6-2.8.8.8-2.8Z"/></svg><small>我的点评</small></a>
+  <a href="login.html"><svg class="liu_icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 15V9.5a2.5 2.5 0 0 1 5 0V14a2.5 2.5 0 0 1-5 0"/></svg><small>我的笔记</small></a>
   <span class="liu_page_dot"></span>
 </div>'''
 
