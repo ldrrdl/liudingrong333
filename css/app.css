@@ -1334,3 +1334,101 @@ body.liu_guide_open .liu_world_fab_wrap { display: flex; }
 .liu_app .liu_third_wechat svg { width: 30px; height: 30px; }
 .liu_app .liu_third_apple svg { width: 24px; height: 24px; }
 .liu_app .liu_agreement { bottom: 30px; }
+
+/* ================================================================
+   第十一轮：定制行程页按参考图逐像素精修
+   顶部青色区 144px、步骤条白色圆角面板、表单 48px 行高
+   ================================================================ */
+.liu_app .liu_full_header { height: 44px; }
+.liu_app .liu_full_header_teal { background: #62d3e7; }
+.liu_app .liu_full_header strong { font-size: 18px; font-weight: 500; letter-spacing: 1px; }
+.liu_app .liu_full_back { font-size: 32px; line-height: 38px; }
+
+.liu_app .liu_custom_top {
+  height: 100px; padding: 5px 15px 0; box-sizing: border-box;
+  background: #62d3e7; color: #fff;
+}
+.liu_app .liu_custom_banner {
+  height: 94px; padding: 0; gap: 8px; border-radius: 10px;
+  align-items: stretch; background: #fff;
+}
+.liu_app .liu_custom_banner img {
+  width: 92px; height: 94px; border-radius: 10px 0 0 10px;
+  object-fit: fill; flex: none;
+}
+.liu_app .liu_custom_banner > div { flex: 1; min-width: 0; padding: 16px 8px 0 0; }
+.liu_app .liu_custom_banner b {
+  display: block; font-size: 14px; font-weight: 800;
+  line-height: 1.35; color: #202b36; white-space: nowrap;
+}
+.liu_app .liu_custom_banner small {
+  display: block; margin-top: 6px; font-size: 10px;
+  line-height: 1.5; color: #9aa7b4;
+}
+.liu_app .liu_cb_l1, .liu_app .liu_cb_l2 { display: block; white-space: nowrap; }
+
+.liu_app .liu_steps {
+  height: 57px; margin: 0; padding: 0 8px; box-sizing: border-box;
+  border-radius: 16px 16px 0 0;
+  background: linear-gradient(180deg, #f3fdfe 0 44px, #ffffff 44px);
+  justify-content: space-between; align-items: center;
+  font-size: 12.5px; font-weight: 400; color: #5cc4dd;
+}
+.liu_app .liu_steps span { color: #5cc4dd; }
+.liu_app .liu_steps i { color: #9ad9e6; font-size: 11px; font-weight: 400; opacity: 1; }
+
+.liu_app .liu_custom_form { background: #fff; padding-bottom: 0; }
+.liu_app .liu_form_row {
+  position: relative; min-height: 48px; padding: 0 14px; gap: 8px;
+  border-bottom: 1px solid #f0f2f5;
+}
+.liu_app .liu_form_row label {
+  width: 76px; flex: none; font-size: 15px; font-weight: 400;
+  color: #5f6c7a; line-height: 1.25;
+}
+.liu_app .liu_form_row input { font-size: 15px; color: #22303d; }
+.liu_app .liu_form_row input::placeholder { color: #b9c2cc; }
+.liu_app .liu_value { font-size: 15px; font-weight: 700; color: #1f2d3a; }
+.liu_app .liu_placeholder { font-size: 14px; color: #b9c2cc; }
+
+/* 出发地 / 目的地 / 出行人数：细线 chevron 贴右，出行日期无箭头 */
+.liu_app .liu_row_link i {
+  position: absolute; right: 23px; top: 50%;
+  width: 7px; height: 7px; font-size: 0; color: transparent;
+  border-right: 1.6px solid #3fc6d8; border-top: 1.6px solid #3fc6d8;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.liu_app .liu_segment { gap: 10px; }
+.liu_app .liu_segment button {
+  width: 100px; height: 38px; padding: 0; border-radius: 6px;
+  font-size: 14px; color: #33475e;
+}
+.liu_app .liu_segment button.liu_active {
+  background: #5ecbe0; border-color: #5ecbe0; color: #fff;
+}
+.liu_app .liu_captcha_row { min-height: 54px; }
+.liu_app .liu_sms_row { min-height: 49px; }
+.liu_app .liu_custom_form .liu_captcha {
+  position: relative; flex: none; width: 115px; height: 32px;
+  line-height: 30px; text-align: center; overflow: hidden;
+  border: 1px solid #e2e6eb; border-radius: 2px; background: #fff;
+  color: #14181c; font-family: "Comic Sans MS", "Segoe Script", cursive;
+  font-size: 22px; font-weight: 900; font-style: italic; letter-spacing: 1px;
+  cursor: pointer; user-select: none;
+}
+.liu_app .liu_custom_form .liu_captcha::after {
+  content: ""; position: absolute; left: 10px; right: 10px; top: 52%;
+  height: 2px; background: #1b1f24; transform: rotate(-4deg);
+}
+.liu_app .liu_send_code { font-size: 14px; color: #3fc6d8; }
+
+.liu_app .liu_full_footer {
+  padding: 0 15px 4px; border-top: 12px solid #f7f8fa;
+  background: #fff; box-shadow: none;
+}
+.liu_app .liu_big_submit {
+  height: 44px; border-radius: 24px;
+  background: linear-gradient(90deg, #5cc9e0, #6ad9e9);
+  color: #fff; font-size: 17px; font-weight: 500;
+}

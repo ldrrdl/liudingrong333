@@ -300,21 +300,21 @@ custom_body = '''<div class="liu_full_header liu_full_header_teal">
 <section class="liu_custom_top">
   <div class="liu_custom_banner">
     <img src="images/custom-banner.svg" alt="定制师插画">
-    <div><b>没找到心仪产品？找个定制师来帮你</b><small>提交您的需求即可获得专属方案，方案确认满意前不收费。</small></div>
+    <div><b>没找到心仪产品？找个定制师来帮你</b><small><span class="liu_cb_l1">提交您的需求即可获得专属方案，方案确认满意前不</span><span class="liu_cb_l2">收费。</span></small></div>
   </div>
-  <div class="liu_steps"><span>1.提交需求</span><i>→</i><span>2.电话沟通</span><i>→</i><span>3.确认方案</span><i>→</i><span>4.快乐出行</span></div>
 </section>
+<div class="liu_steps"><span>1.提交需求</span><i>→</i><span>2.电话沟通</span><i>→</i><span>3.确认方案</span><i>→</i><span>4.快乐出行</span></div>
 <form class="liu_custom_form" id="liu_custom_form">
   <div class="liu_form_row"><label>出行性质</label><div class="liu_segment" id="liu_custom_type"><button class="liu_active" type="button" data-value="私人定制">私人定制</button><button type="button" data-value="企业定制">企业定制</button></div></div>
   <div class="liu_form_row liu_row_link"><label>出发地</label><span class="liu_value">大连</span><i>›</i></div>
   <div class="liu_form_row liu_row_link" id="liu_custom_dest"><label>目的地</label><span class="liu_placeholder">请选择实际的目的地</span><i>›</i></div>
   <div class="liu_form_row liu_row_link" id="liu_custom_people"><label>出行人数</label><span class="liu_value">1成人、0儿童、0老人</span><i>›</i></div>
-  <div class="liu_form_row liu_row_link"><label>出行日期</label><input type="text" id="liu_custom_date" placeholder="请选择实际出行日期" readonly><i>›</i></div>
+  <div class="liu_form_row"><label>出行日期</label><input type="text" id="liu_custom_date" placeholder="请选择实际出行日期" readonly></div>
   <div class="liu_form_row"><label>联系人</label><input type="text" id="liu_custom_name" value="去哪儿用户"></div>
   <div class="liu_form_row"><label>手机号</label><input type="tel" id="liu_custom_phone" maxlength="11" placeholder="请填写联系人手机号"></div>
   <div class="liu_form_row"><label>沟通方式</label><div class="liu_segment" id="liu_custom_contact"><button type="button" data-value="在线沟通">在线沟通</button><button class="liu_active" type="button" data-value="电话沟通">电话沟通</button></div></div>
-  <div class="liu_form_row"><label>图形验证码</label><input type="text" id="liu_captcha_input" placeholder="请输入图形验证码"><span class="liu_captcha" id="liu_captcha_code" title="点击更换">RR3S</span></div>
-  <div class="liu_form_row"><label>验证码</label><input type="text" id="liu_custom_sms" maxlength="4" placeholder="请输入4位短信验证码"><button class="liu_send_code" type="button" id="liu_custom_send">发送验证码</button></div>
+  <div class="liu_form_row liu_captcha_row"><label>图形验证<br>码</label><input type="text" id="liu_captcha_input" placeholder="请输入图形验证码"><span class="liu_captcha" id="liu_captcha_code" title="点击更换">FR3S</span></div>
+  <div class="liu_form_row liu_sms_row"><label>验证码</label><input type="text" id="liu_custom_sms" maxlength="4" placeholder="请输入4位短信验证码"><button class="liu_send_code" type="button" id="liu_custom_send">发送验证码</button></div>
 </form>
 <div class="liu_full_footer"><button class="liu_big_submit" type="button" id="liu_custom_submit">提交</button></div>'''
 

@@ -31,7 +31,7 @@
     var customDest = document.getElementById('liu_custom_dest');
     var customPeople = document.getElementById('liu_custom_people');
     var sendButton = document.getElementById('liu_custom_send');
-    var captchaValue = 'RR3S';
+    var captchaValue = 'FR3S';
     var peopleOptions = ['1成人、0儿童、0老人', '2成人、1儿童、0老人', '2成人、0儿童、1老人'];
     var peopleIndex = 0;
 
