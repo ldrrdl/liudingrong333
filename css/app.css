@@ -1517,3 +1517,39 @@ body.liu_guide_open .liu_world_fab_wrap { display: flex; }
 .liu_app .liu_custom_form + .liu_full_footer .liu_big_submit { height: 38px; }
 
 .liu_app.liu_app_full { padding-bottom: 12px; }
+
+/* ================================================================
+   第十五轮：定制行程页板块高度与字号按参考图（375px 归一）校准
+   参考行高约 48px，顶部青色区约 142px，步骤条约 57px
+   ================================================================ */
+.liu_app .liu_full_header { height: 46px; }
+.liu_app .liu_full_back { height: 46px; line-height: 44px; }
+.liu_app .liu_full_header strong { font-size: 16px; letter-spacing: 1px; }
+
+.liu_app .liu_custom_top {
+  height: 96px; padding: 4px 15px 15px; box-sizing: border-box;
+}
+.liu_app .liu_custom_banner { height: 77px; }
+.liu_app .liu_custom_banner img { width: 76px; height: 77px; }
+.liu_app .liu_custom_banner > div { padding: 10px 8px 0 0; }
+.liu_app .liu_custom_banner b { font-size: 13px; }
+.liu_app .liu_custom_banner small { margin-top: 6px; font-size: 10px; }
+
+.liu_app .liu_steps { height: 57px; font-size: 13px; }
+
+.liu_app .liu_form_row { min-height: 48px; }
+.liu_app .liu_form_row label { font-size: 14px; }
+.liu_app .liu_form_row input { font-size: 14px; }
+.liu_app .liu_value { font-size: 14px; }
+.liu_app .liu_placeholder { font-size: 14px; }
+.liu_app .liu_segment button { height: 38px; font-size: 14px; }
+.liu_app .liu_captcha_row { min-height: 52px; }
+.liu_app .liu_sms_row { min-height: 48px; }
+.liu_app .liu_custom_form .liu_captcha { height: 34px; line-height: 34px; font-size: 25px; }
+.liu_app .liu_send_code { font-size: 14px; }
+
+.liu_app .liu_custom_form + .liu_full_footer {
+  padding: 0 15px; border-top: 10px solid #f7f8fa;
+}
+.liu_app .liu_custom_form + .liu_full_footer .liu_big_submit { height: 42px; font-size: 14px; }
+.liu_app.liu_app_full { padding-bottom: 0; }
