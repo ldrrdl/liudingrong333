@@ -1243,3 +1243,94 @@ body.liu_guide_open .liu_world_fab_wrap { display: flex; }
 /* 皇冠尺寸回调至参考（约 48×44 可见区域） */
 .liu_app .liu_crown { margin-top: -22px; }
 .liu_app .liu_crown svg { width: 76px; height: 68px; }
+
+/* ================================================================
+   第十轮精修：登录注册页按参考图逐项校正
+   ① 协议文字强制两行：第一行「已阅读并同意《用户服务协议》、《隐私政策》及」
+      第二行「《内容平台协议》」；圆形青色勾选框、13px
+   ② 微信/支付宝/苹果三图标：34px 圆、双气泡微信、白色"支"字支付宝
+   ③ 其余文字字体、字号、位置逐像素对齐
+   ================================================================ */
+
+/* 头部：细线返回箭头、去分隔线、"遇到问题?" 字号与右边距 */
+.liu_app .liu_full_header_white { border-bottom: 0; }
+.liu_app .liu_full_back { left: 16px; line-height: 44px; font-size: 0; }
+.liu_app .liu_full_back svg {
+  width: 21px; height: 21px; vertical-align: middle;
+  fill: none; stroke: #5a6470; stroke-width: 1.9;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.liu_app .liu_help { right: 16px; top: 11px; font-size: 15px; font-weight: 400; color: #4fc3d3; }
+
+/* 标题：常规字重、纯黑、按参考上移 */
+.liu_app .liu_login_body { position: relative; min-height: calc(100vh - 44px); padding: 0 16px 18px; }
+.liu_app .liu_login_body h1 {
+  margin: 28px 0 0; font-size: 32px; font-weight: 400;
+  color: #1a1a1a; letter-spacing: 1px;
+}
+.liu_app .liu_login_hint { margin: 14px 0 40px; font-size: 15px; color: #8a9099; }
+
+/* 输入行：竖直分隔线、字号与颜色 */
+.liu_app .liu_phone_row { height: 46px; }
+.liu_app .liu_area_code {
+  display: flex; align-items: center; height: 24px;
+  padding-right: 28px; margin-right: 18px;
+  border-right: 1px solid #e6e8eb;
+  font-size: 16px; color: #1f1f1f;
+}
+.liu_app .liu_area_code i { margin: 0 0 0 6px; font-size: 17px; color: #8a9099; }
+.liu_app .liu_phone_row input { font-size: 17px; }
+.liu_app .liu_phone_row input::placeholder { color: #9aa0a8; }
+
+/* 获取验证码按钮：更窄、更高、文字更大更细 */
+.liu_app .liu_get_code {
+  margin: 24px 12px 0; height: 50px; border-radius: 25px;
+  background: #e9e9e9; color: #b3b3b3; font-size: 17px; font-weight: 400;
+}
+.liu_app .liu_voice_hint { margin: 20px 0 0; font-size: 14px; color: #6b7078; }
+
+/* 三个第三方图标：36px 圆底，贴底绝对定位 */
+.liu_app .liu_third_row {
+  position: absolute; bottom: 101px; left: 0; right: 0;
+  margin: 0; padding: 0; gap: 38px;
+}
+.liu_app .liu_third_item { width: 36px; height: 36px; padding: 5px; }
+.liu_app .liu_third_item svg { width: 26px; height: 26px; fill: #fff; }
+.liu_app .liu_third_wechat { background: #4caf50; }
+.liu_app .liu_third_alipay { background: #1677ff; }
+.liu_app .liu_third_apple { background: #000; }
+
+/* 协议：圆形空心勾选框 + 两行固定换行 + 字号/颜色 */
+.liu_app .liu_agreement {
+  position: absolute; bottom: 27px; left: 0; right: 0; margin: 0;
+  display: flex; align-items: flex-start; justify-content: center; gap: 6px;
+  font-size: 13px; line-height: 1.55; color: #9aa0a8;
+}
+.liu_app .liu_agreement input {
+  appearance: none; -webkit-appearance: none; flex: 0 0 auto;
+  width: 14px; height: 14px; margin: 3px 0 0;
+  border: 1.5px solid #4fc3d3; border-radius: 50%; background: #fff;
+}
+.liu_app .liu_agreement input:checked { background: #4fc3d3; }
+.liu_app .liu_agreement_text { text-align: center; }
+.liu_app .liu_agree_l1, .liu_app .liu_agree_l2 { display: block; white-space: nowrap; }
+.liu_app .liu_agreement a { color: #4fc3d3; }
+
+/* 第十轮补充：逐像素对齐（标题/表单上移、竖线右移、协议 12px） */
+.liu_app .liu_login_body h1 { margin: 19px 0 0; }
+.liu_app .liu_login_hint { margin: 14px 0 33px; }
+.liu_app .liu_phone_row { height: 42px; }
+.liu_app .liu_area_code { padding-right: 38px; }
+.liu_app .liu_get_code { margin: 26px 12px 0; height: 52px; }
+.liu_app .liu_voice_hint { margin: 25px 0 0; }
+.liu_app .liu_agreement { font-size: 12px; }
+
+/* 第十轮收尾：协议文字更细更浅、圆圈略放大 */
+.liu_app .liu_agreement { font-size: 11px; font-weight: 400; color: #a2a9b2; }
+.liu_app .liu_agreement input { width: 15px; height: 15px; border-width: 1.4px; }
+
+/* 图标内部图案与协议垂直位置最终对齐 */
+.liu_app .liu_third_wechat { padding: 3px; }
+.liu_app .liu_third_wechat svg { width: 30px; height: 30px; }
+.liu_app .liu_third_apple svg { width: 24px; height: 24px; }
+.liu_app .liu_agreement { bottom: 30px; }
