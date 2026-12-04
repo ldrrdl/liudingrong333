@@ -1432,3 +1432,39 @@ body.liu_guide_open .liu_world_fab_wrap { display: flex; }
   background: linear-gradient(90deg, #5cc9e0, #6ad9e9);
   color: #fff; font-size: 17px; font-weight: 500;
 }
+
+/* ================================================================
+   第十二轮：首页枸杞岛/看世界悬浮球与标签/发笔记板块上移
+   ================================================================ */
+/* 枸杞岛：参考图为白色行书大字，位于图片中部偏下 */
+.liu_app .liu_home_pair .liu_photo_caption {
+  left: 20px; bottom: 64px;
+  font-family: "STXingkai", "华文行楷", "KaiTi", "楷体", cursive;
+  font-size: 40px; font-weight: 700; font-style: italic;
+  letter-spacing: 3px; line-height: 1;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, .3);
+}
+
+/* 悬浮球：相对 375 容器居中定位，避免宽屏时贴到视口右缘 */
+.liu_app .liu_world_add {
+  position: fixed; left: calc(50% + 130px); right: auto;
+  bottom: 85px; width: 42px; height: 42px; line-height: 42px;
+  background: #08bcd2; font-size: 26px; font-weight: 700;
+  box-shadow: 0 8px 18px rgba(8, 188, 210, .38);
+}
+
+/* 圣诞元旦推荐地：青底白字标签上移到卡片中下部并放大 */
+.liu_app .liu_world_card_label {
+  left: 8px; right: auto; bottom: 60px;
+  padding: 5px 8px; border-radius: 4px;
+  background: #17c9c0; color: #fff;
+  font-size: 14px; font-weight: 800; line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* 发笔记：压缩上半部分，使下方板块整体上移对齐参考 */
+.liu_app .liu_note_upload { height: 72px; margin-top: 13px; }
+.liu_app .liu_note_line { margin-top: 7px; }
+.liu_app .liu_note_row { min-height: 40px; }
+.liu_app .liu_note_chips { padding-bottom: 0; }
+.liu_app .liu_note_excl svg { display: block; width: 16px; height: 16px; }

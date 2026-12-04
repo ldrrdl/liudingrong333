@@ -6,13 +6,20 @@
   const esc = common.escapeHtml;
 
   document.addEventListener('DOMContentLoaded', function () {
-    // 首页搜索按钮
+    // 首页搜索框：点击后清除默认提示文字
+    const homeInput = document.getElementById('liu_home_search');
+    if (homeInput) {
+      homeInput.addEventListener('focus', function () {
+        if (homeInput.value === '附近的景点') homeInput.value = '';
+      });
+    }
+    // 首页搜索按钮：仅演示提示，不跳转
     const homeSearch = document.getElementById('liu_home_search_btn');
     if (homeSearch) {
       homeSearch.addEventListener('click', function () {
-        const keyword = document.getElementById('liu_home_search').value.trim();
+        const keyword = homeInput ? homeInput.value.trim() : '';
         if (!keyword) { common.toast('请输入想搜索的景点或城市'); return; }
-        location.href = 'world.html?city=' + encodeURIComponent(keyword);
+        common.toast('已搜索：' + keyword + '（演示）');
       });
     }
 

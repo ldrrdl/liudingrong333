@@ -27,6 +27,7 @@
     var captchaInput = document.getElementById('liu_captcha_input');
     var captchaCode = document.getElementById('liu_captcha_code');
     var customPhone = document.getElementById('liu_custom_phone');
+    var customOrigin = document.getElementById('liu_custom_origin');
     var customDate = document.getElementById('liu_custom_date');
     var customDest = document.getElementById('liu_custom_dest');
     var customPeople = document.getElementById('liu_custom_people');
@@ -70,6 +71,27 @@
       });
     }
 
+    if (customOrigin) {
+      customOrigin.addEventListener('click', function () {
+        modal('<h3>选择出发地</h3>' +
+          '<p class="liu_text_muted">热门城市</p>' +
+          '<div class="liu_row" style="flex-wrap:wrap;gap:8px">' +
+          ['大连', '北京', '上海', '三亚', '成都', '厦门'].map(function (city) {
+            return '<button type="button" class="liu_btn liu_btn_light liu_origin_city" data-city="' + city + '">' + city + '</button>';
+          }).join('') + '</div>' +
+          '<button class="liu_btn liu_btn_ghost liu_btn_block" id="liu_origin_cancel" style="margin-top:14px">取消</button>');
+        document.querySelectorAll('.liu_origin_city').forEach(function (button) {
+          button.addEventListener('click', function () {
+            var target = customOrigin.querySelector('.liu_value, .liu_placeholder');
+            if (target) { target.textContent = button.dataset.city; target.className = 'liu_value'; }
+            if (common.closeModal) common.closeModal();
+          });
+        });
+        var originCancel = document.getElementById('liu_origin_cancel');
+        if (originCancel && common.closeModal) originCancel.addEventListener('click', common.closeModal);
+      });
+    }
+
     if (customDest) {
       customDest.addEventListener('click', function () {
         modal('<h3>选择目的地</h3>' +
@@ -93,10 +115,23 @@
 
     if (customPeople) {
       customPeople.addEventListener('click', function () {
-        peopleIndex = (peopleIndex + 1) % peopleOptions.length;
-        var label = customPeople.querySelector('span');
-        if (label) label.textContent = peopleOptions[peopleIndex];
-        toast('出行人数已更新');
+        modal('<h3>选择出行人数</h3>' +
+          '<p class="liu_text_muted">请选择出行人数</p>' +
+          '<div class="liu_row" style="flex-wrap:wrap;gap:8px">' +
+          peopleOptions.map(function (option, index) {
+            return '<button type="button" class="liu_btn liu_btn_light liu_people_opt" data-index="' + index + '">' + option + '</button>';
+          }).join('') + '</div>' +
+          '<button class="liu_btn liu_btn_ghost liu_btn_block" id="liu_people_cancel" style="margin-top:14px">取消</button>');
+        document.querySelectorAll('.liu_people_opt').forEach(function (button) {
+          button.addEventListener('click', function () {
+            peopleIndex = parseInt(button.dataset.index, 10);
+            var label = customPeople.querySelector('span');
+            if (label) label.textContent = peopleOptions[peopleIndex];
+            if (common.closeModal) common.closeModal();
+          });
+        });
+        var peopleCancel = document.getElementById('liu_people_cancel');
+        if (peopleCancel && common.closeModal) peopleCancel.addEventListener('click', common.closeModal);
       });
     }
 

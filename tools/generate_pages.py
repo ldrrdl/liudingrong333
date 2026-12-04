@@ -112,18 +112,18 @@ home_body = '''<section class="liu_home_hero">
   <div class="liu_home_meta"><span>广告</span><span>资质&规则</span></div>
 </section>
 <div class="liu_entry_grid">
-  <a class="liu_entry liu_entry_main liu_entry_orange" href="world.html"><strong>酒店</strong><small>特价酒店</small><b class="liu_entry_art">🏨</b></a>
-  <a class="liu_entry liu_entry_peach" href="world.html"><span class="liu_badge">有补贴</span><b class="liu_entry_art">🏠</b><span>民宿·客栈</span></a>
-  <a class="liu_entry liu_entry_peach" href="world.html"><b class="liu_entry_art">🌍</b><span>海外酒店</span></a>
-  <a class="liu_entry liu_entry_peach" href="world.html"><b class="liu_entry_art">🏨</b><span>特价酒店</span></a>
-  <a class="liu_entry liu_entry_main liu_entry_blue" href="world.html"><strong>机票</strong><small>低价机票</small><b class="liu_entry_art">✈️</b></a>
-  <a class="liu_entry liu_entry_sky" href="world.html"><b class="liu_entry_art">🚆</b><span>火车·高铁</span></a>
-  <a class="liu_entry liu_entry_sky" href="world.html"><span class="liu_badge">有补贴</span><b class="liu_entry_art">🚗</b><span>租车自驾</span></a>
-  <a class="liu_entry liu_entry_sky" href="world.html"><b class="liu_entry_art">🚐</b><span>接送/送机</span></a>
-  <a class="liu_entry liu_entry_main liu_entry_green" href="world.html"><strong>旅游</strong><small>出境/国内游</small><b class="liu_entry_art">🌴</b></a>
-  <a class="liu_entry liu_entry_mint" href="world.html"><b class="liu_entry_art">🎫</b><span>门票·日游</span></a>
-  <a class="liu_entry liu_entry_mint" href="world.html"><b class="liu_entry_art">🚌</b><span>跟团游</span></a>
-  <a class="liu_entry liu_entry_mint" href="user.html"><b class="liu_entry_art">💰</b><span>借钱/分期</span></a>
+  <a class="liu_entry liu_entry_main liu_entry_orange"><strong>酒店</strong><small>特价酒店</small><b class="liu_entry_art">🏨</b></a>
+  <a class="liu_entry liu_entry_peach"><span class="liu_badge">有补贴</span><b class="liu_entry_art">🏠</b><span>民宿·客栈</span></a>
+  <a class="liu_entry liu_entry_peach"><b class="liu_entry_art">🌍</b><span>海外酒店</span></a>
+  <a class="liu_entry liu_entry_peach"><b class="liu_entry_art">🏨</b><span>特价酒店</span></a>
+  <a class="liu_entry liu_entry_main liu_entry_blue"><strong>机票</strong><small>低价机票</small><b class="liu_entry_art">✈️</b></a>
+  <a class="liu_entry liu_entry_sky"><b class="liu_entry_art">🚆</b><span>火车·高铁</span></a>
+  <a class="liu_entry liu_entry_sky"><span class="liu_badge">有补贴</span><b class="liu_entry_art">🚗</b><span>租车自驾</span></a>
+  <a class="liu_entry liu_entry_sky"><b class="liu_entry_art">🚐</b><span>接送/送机</span></a>
+  <a class="liu_entry liu_entry_main liu_entry_green"><strong>旅游</strong><small>出境/国内游</small><b class="liu_entry_art">🌴</b></a>
+  <a class="liu_entry liu_entry_mint"><b class="liu_entry_art">🎫</b><span>门票·日游</span></a>
+  <a class="liu_entry liu_entry_mint"><b class="liu_entry_art">🚌</b><span>跟团游</span></a>
+  <a class="liu_entry liu_entry_mint"><b class="liu_entry_art">💰</b><span>借钱/分期</span></a>
 </div>
 <div class="liu_promo">
   <img src="images/home-promo.svg" alt="春节大促活动插画">
@@ -138,8 +138,8 @@ home_body = '''<section class="liu_home_hero">
   <div class="liu_coupon"><b>周边游券</b><small>18点抢</small><i>🎡</i></div>
 </div>
 <div class="liu_photo_pair liu_home_pair">
-  <a class="liu_photo_card" href="world.html"><img src="images/home-island.svg" alt="海岛风景"><span class="liu_photo_caption">枸杞岛</span></a>
-  <a class="liu_photo_card" href="world.html"><img src="images/home-fishing.svg" alt="渔村风光"></a>
+  <a class="liu_photo_card"><img src="images/home-island.svg" alt="海岛风景"><span class="liu_photo_caption">枸杞岛</span></a>
+  <a class="liu_photo_card"><img src="images/home-fishing.svg" alt="渔村风光"></a>
 </div>'''
 
 # ---------------- 行程 ----------------
@@ -152,8 +152,8 @@ trip_body = '''<section class="liu_trip_hero">
 <div class="liu_sheet liu_trip_sheet">
   <h2 class="liu_inspire_title">旅行灵感</h2>
   <div class="liu_inspire_pair">
-    <a class="liu_inspire_card" href="world.html"><img src="images/trip-lake.svg" alt="山水营地"><p><span class="liu_inspire_line">京郊小桂林｜带小狗游山</span><span class="liu_inspire_line">玩水 ⛰️ 坐快艇 🚤 徒步 🐾</span></p></a>
-    <a class="liu_inspire_card" href="trip.html"><img src="images/trip-beijing.svg" alt="北京民宿室内"><p><span class="liu_inspire_line">京郊宝藏度假民宿，乡野</span><span class="liu_inspire_line">生活治愈身心</span></p></a>
+    <a class="liu_inspire_card"><img src="images/trip-lake.svg" alt="山水营地"><p><span class="liu_inspire_line">京郊小桂林｜带小狗游山</span><span class="liu_inspire_line">玩水 ⛰️ 坐快艇 🚤 徒步 🐾</span></p></a>
+    <a class="liu_inspire_card"><img src="images/trip-beijing.svg" alt="北京民宿室内"><p><span class="liu_inspire_line">京郊宝藏度假民宿，乡野</span><span class="liu_inspire_line">生活治愈身心</span></p></a>
   </div>
   <div class="liu_inspire_pair liu_inspire_extra">
     <div class="liu_inspire_mini"><i class="liu_mini_avatar"></i><small>带狗狗游山玩水的小分队</small><span>♡ 49</span></div>
@@ -215,7 +215,7 @@ world_cards = [
 
 def world_card(src, cls, title, sub):
     if cls:
-        return (f'<a class="liu_world_card {cls}" href="world.html">'
+        return (f'<a class="liu_world_card {cls}">'
                 f'<img src="{src}" alt="{title}"><span class="liu_world_card_label">{title}</span></a>')
     return (f'<a class="liu_world_card" href="world.html">'
             f'<div class="liu_world_thumb"><img src="{src}" alt="{title}"></div>'
@@ -306,7 +306,7 @@ custom_body = '''<div class="liu_full_header liu_full_header_teal">
 <div class="liu_steps"><span>1.提交需求</span><i>→</i><span>2.电话沟通</span><i>→</i><span>3.确认方案</span><i>→</i><span>4.快乐出行</span></div>
 <form class="liu_custom_form" id="liu_custom_form">
   <div class="liu_form_row"><label>出行性质</label><div class="liu_segment" id="liu_custom_type"><button class="liu_active" type="button" data-value="私人定制">私人定制</button><button type="button" data-value="企业定制">企业定制</button></div></div>
-  <div class="liu_form_row liu_row_link"><label>出发地</label><span class="liu_value">大连</span><i>›</i></div>
+  <div class="liu_form_row liu_row_link" id="liu_custom_origin"><label>出发地</label><span class="liu_value">大连</span><i>›</i></div>
   <div class="liu_form_row liu_row_link" id="liu_custom_dest"><label>目的地</label><span class="liu_placeholder">请选择实际的目的地</span><i>›</i></div>
   <div class="liu_form_row liu_row_link" id="liu_custom_people"><label>出行人数</label><span class="liu_value">1成人、0儿童、0老人</span><i>›</i></div>
   <div class="liu_form_row"><label>出行日期</label><input type="text" id="liu_custom_date" placeholder="请选择实际出行日期" readonly></div>
@@ -361,7 +361,7 @@ note_body = '''<div class="liu_note_bar">
   <button class="liu_note_row" type="button" id="liu_note_topic"><b class="liu_note_hash">#</b><b>参与话题</b><small>(带话题会获得更多的赞～)</small><i>›</i></button>
   <div class="liu_note_chips" id="liu_note_chips"><button type="button"># 周末京郊去班味</button><button type="button"># 冬日限定旅行清单</button><button type="button"># 新加坡航空特惠</button></div>
   <div class="liu_note_line"></div>
-  <button class="liu_note_row" type="button" id="liu_note_kind"><b class="liu_note_excl">❗</b><b>内容类型声明</b><i>›</i></button>
+  <button class="liu_note_row" type="button" id="liu_note_kind"><b class="liu_note_excl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#111820"/><path d="M12 6.5v7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.3" fill="#fff"/></svg></b><b>内容类型声明</b><i>›</i></button>
 </section>'''
 
 # ---------------- 登录注册 ----------------
