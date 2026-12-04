@@ -1478,3 +1478,10 @@ body.liu_guide_open .liu_world_fab_wrap { display: flex; }
   background: #fff; color: #2fa9c4; font-size: 18px; line-height: 26px; text-align: center;
 }
 .liu_people_step b { min-width: 18px; text-align: center; font-size: 16px; color: #1f2d3a; }
+
+/* ================================================================
+   第十三轮：修复定制行程页验证码行被 fixed footer 遮挡
+   容器/表单底部留白曾被覆盖为 0，预览面板较矮时滚动到底会盖住验证码行
+   ================================================================ */
+.liu_app.liu_app_full { padding-bottom: 76px; }
+.liu_app .liu_custom_form { padding-bottom: 12px; }
