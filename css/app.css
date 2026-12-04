@@ -1485,3 +1485,35 @@ body.liu_guide_open .liu_world_fab_wrap { display: flex; }
    ================================================================ */
 .liu_app.liu_app_full { padding-bottom: 76px; }
 .liu_app .liu_custom_form { padding-bottom: 12px; }
+
+/* ================================================================
+   第十四轮：定制行程页各板块高度整体压缩，使完整页面在矮预览面板一屏显示
+   仅压缩高度/间距，字号、颜色、图标与文字内容保持不变
+   ================================================================ */
+.liu_app .liu_full_header { height: 36px; }
+.liu_app .liu_full_back { line-height: 34px; height: 36px; }
+
+.liu_app .liu_custom_top {
+  height: 76px; padding: 10px 15px; box-sizing: border-box;
+}
+.liu_app .liu_custom_banner { height: 56px; border-radius: 8px; }
+.liu_app .liu_custom_banner img { width: 76px; height: 56px; border-radius: 8px 0 0 8px; }
+.liu_app .liu_custom_banner > div { padding: 6px 8px 0 0; }
+.liu_app .liu_custom_banner small { margin-top: 4px; line-height: 1.4; }
+
+.liu_app .liu_steps { height: 42px; }
+
+.liu_app .liu_form_row { min-height: 38px; }
+.liu_app .liu_segment button { height: 32px; }
+.liu_app .liu_captcha_row { min-height: 42px; }
+.liu_app .liu_sms_row { min-height: 40px; }
+.liu_app .liu_custom_form .liu_captcha { height: 28px; line-height: 28px; font-size: 22px; }
+
+/* footer 改为文档流内紧跟表单，不再 fixed 悬浮遮挡 */
+.liu_app .liu_custom_form + .liu_full_footer {
+  position: static; transform: none; left: auto; width: 100%;
+  padding: 0 15px 2px; border-top: 8px solid #f7f8fa;
+}
+.liu_app .liu_custom_form + .liu_full_footer .liu_big_submit { height: 38px; }
+
+.liu_app.liu_app_full { padding-bottom: 12px; }
