@@ -1410,16 +1410,13 @@ body.liu_guide_open .liu_world_fab_wrap { display: flex; }
 .liu_app .liu_captcha_row { min-height: 54px; }
 .liu_app .liu_sms_row { min-height: 49px; }
 .liu_app .liu_custom_form .liu_captcha {
-  position: relative; flex: none; width: 115px; height: 32px;
-  line-height: 30px; text-align: center; overflow: hidden;
-  border: 1px solid #e2e6eb; border-radius: 2px; background: #fff;
-  color: #14181c; font-family: "Comic Sans MS", "Segoe Script", cursive;
-  font-size: 22px; font-weight: 900; font-style: italic; letter-spacing: 1px;
+  position: relative; flex: none; width: 104px; height: 34px;
+  line-height: 34px; text-align: center; overflow: hidden;
+  border: 1px solid #dfe3e8; border-radius: 2px; background: #fafbfc;
+  color: #0d0f12; font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+  font-size: 25px; font-weight: 900; font-style: italic; letter-spacing: -1px;
+  text-shadow: .6px .6px 0 #0d0f12, -.6px -.6px 0 #0d0f12;
   cursor: pointer; user-select: none;
-}
-.liu_app .liu_custom_form .liu_captcha::after {
-  content: ""; position: absolute; left: 10px; right: 10px; top: 52%;
-  height: 2px; background: #1b1f24; transform: rotate(-4deg);
 }
 .liu_app .liu_send_code { font-size: 14px; color: #3fc6d8; }
 
@@ -1468,3 +1465,16 @@ body.liu_guide_open .liu_world_fab_wrap { display: flex; }
 .liu_app .liu_note_row { min-height: 40px; }
 .liu_app .liu_note_chips { padding-bottom: 0; }
 .liu_app .liu_note_excl svg { display: block; width: 16px; height: 16px; }
+
+/* 第十二轮：定制行程验证码涂鸦体 + 出行人数 +/- 步进器 */
+.liu_people_lines { margin: 12px 0 4px; }
+.liu_people_line {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 4px; border-bottom: 1px solid #f0f2f5; font-size: 15px; color: #33475e;
+}
+.liu_people_step { display: flex; align-items: center; gap: 14px; }
+.liu_people_step button {
+  width: 30px; height: 30px; padding: 0; border: 1px solid #5ecbe0; border-radius: 50%;
+  background: #fff; color: #2fa9c4; font-size: 18px; line-height: 26px; text-align: center;
+}
+.liu_people_step b { min-width: 18px; text-align: center; font-size: 16px; color: #1f2d3a; }

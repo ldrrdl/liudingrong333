@@ -32,9 +32,11 @@
     var customDest = document.getElementById('liu_custom_dest');
     var customPeople = document.getElementById('liu_custom_people');
     var sendButton = document.getElementById('liu_custom_send');
-    var captchaValue = 'FR3S';
-    var peopleOptions = ['1成人、0儿童、0老人', '2成人、1儿童、0老人', '2成人、0儿童、1老人'];
-    var peopleIndex = 0;
+    var captchaValue = 'RR3S';
+    var peopleCount = { adult: 1, child: 0, elder: 0 };
+    function peopleLabel() {
+      return peopleCount.adult + '成人、' + peopleCount.child + '儿童、' + peopleCount.elder + '老人';
+    }
 
     activateGroup(document.getElementById('liu_custom_type'));
     activateGroup(document.getElementById('liu_custom_contact'));
@@ -117,21 +119,31 @@
       customPeople.addEventListener('click', function () {
         modal('<h3>选择出行人数</h3>' +
           '<p class="liu_text_muted">请选择出行人数</p>' +
-          '<div class="liu_row" style="flex-wrap:wrap;gap:8px">' +
-          peopleOptions.map(function (option, index) {
-            return '<button type="button" class="liu_btn liu_btn_light liu_people_opt" data-index="' + index + '">' + option + '</button>';
-          }).join('') + '</div>' +
-          '<button class="liu_btn liu_btn_ghost liu_btn_block" id="liu_people_cancel" style="margin-top:14px">取消</button>');
-        document.querySelectorAll('.liu_people_opt').forEach(function (button) {
+          '<div class="liu_people_lines">' +
+          '<div class="liu_people_line"><span>成人</span><div class="liu_people_step"><button type="button" data-key="adult" data-delta="-1">−</button><b id="liu_people_adult">' + peopleCount.adult + '</b><button type="button" data-key="adult" data-delta="1">＋</button></div></div>' +
+          '<div class="liu_people_line"><span>儿童</span><div class="liu_people_step"><button type="button" data-key="child" data-delta="-1">−</button><b id="liu_people_child">' + peopleCount.child + '</b><button type="button" data-key="child" data-delta="1">＋</button></div></div>' +
+          '<div class="liu_people_line"><span>老人</span><div class="liu_people_step"><button type="button" data-key="elder" data-delta="-1">−</button><b id="liu_people_elder">' + peopleCount.elder + '</b><button type="button" data-key="elder" data-delta="1">＋</button></div></div>' +
+          '</div>' +
+          '<button class="liu_btn liu_btn_ghost liu_btn_block" id="liu_people_ok" style="margin-top:14px">确定</button>');
+        document.querySelectorAll('.liu_people_step button').forEach(function (button) {
           button.addEventListener('click', function () {
-            peopleIndex = parseInt(button.dataset.index, 10);
-            var label = customPeople.querySelector('span');
-            if (label) label.textContent = peopleOptions[peopleIndex];
-            if (common.closeModal) common.closeModal();
+            var key = button.getAttribute('data-key');
+            var delta = parseInt(button.getAttribute('data-delta'), 10);
+            var max = key === 'adult' ? 9 : 8;
+            var min = key === 'adult' ? 1 : 0;
+            peopleCount[key] = Math.max(min, Math.min(max, peopleCount[key] + delta));
+            var out = document.getElementById('liu_people_' + key);
+            if (out) out.textContent = peopleCount[key];
           });
         });
-        var peopleCancel = document.getElementById('liu_people_cancel');
-        if (peopleCancel && common.closeModal) peopleCancel.addEventListener('click', common.closeModal);
+        var peopleOk = document.getElementById('liu_people_ok');
+        if (peopleOk) {
+          peopleOk.addEventListener('click', function () {
+            var label = customPeople.querySelector('span');
+            if (label) label.textContent = peopleLabel();
+            if (common.closeModal) common.closeModal();
+          });
+        }
       });
     }
 
