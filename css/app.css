@@ -1630,3 +1630,9 @@ body.liu_guide_open .liu_world_fab_wrap { display: flex; }
 .liu_detail_price span { font-size: 11px; color: #8a97ad; margin-left: 4px; }
 .liu_detail_book { flex: none; height: 42px; padding: 0 26px; border: none; border-radius: 21px; background: linear-gradient(90deg, #ff9a2e, #ff5c1c); color: #ffffff; font-size: 15px; font-weight: 700; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease; }
 .liu_detail_book:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(255, 92, 28, 0.35); }
+
+/* ---------- 列表页 ---------- */
+.liu_list_tabs { display: flex; gap: 8px; margin-bottom: 12px; background: #ffffff; padding: 8px; border-radius: 12px; border: 1px solid #eef1f6; }
+.liu_list_tab { flex: 1; height: 34px; border: none; border-radius: 17px; background: none; font-size: 13px; color: #4a5872; cursor: pointer; transition: all 0.25s ease; }
+.liu_list_tab.liu_active { background: #1677ff; color: #ffffff; font-weight: 700; }
+.liu_list_body .liu_search_item { animation: liuFadeUp 0.3s ease both; }
