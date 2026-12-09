@@ -6,32 +6,5 @@
     "name": "刘丁荣",
     "role": "admin",
     "createdAt": "2026-11-01"
-  },
-  {
-    "id": "u98453861",
-    "username": "teststu01",
-    "password": "12698856426a7d094ea4d3633a4c5a33ba6e12218b56b6b9dda4c73aeb0c57bb",
-    "name": "teststu01",
-    "phone": "13800001111",
-    "role": "user",
-    "createdAt": "2026-12-09"
-  },
-  {
-    "id": "u98539875",
-    "username": "stu2026liu",
-    "password": "20ea5843feedf91de57662d93abfc68eea786ef5880609ec3c1e5a94292c00cf",
-    "name": "stu2026liu",
-    "phone": "",
-    "role": "user",
-    "createdAt": "2026-12-09"
-  },
-  {
-    "id": "u99023223",
-    "username": "stu2026liu2",
-    "password": "20ea5843feedf91de57662d93abfc68eea786ef5880609ec3c1e5a94292c00cf",
-    "name": "stu2026liu2",
-    "phone": "",
-    "role": "user",
-    "createdAt": "2026-12-09"
   }
 ]
