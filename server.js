@@ -103,6 +103,23 @@ function handleApi(req, res, url) {
     if (type) return sendJson(res, 200, Object.values(details).filter((item) => item.type === type));
     return sendJson(res, 200, details);
   }
+  // 接口十：全站搜索（跨机票/酒店/门票/火车票的统一模糊检索）
+  // 用法：GET /api/search?kw=三亚 ；关键词为空时返回 code=1
+  if (pathname === '/api/search' && method === 'GET') {
+    const kw = (url.searchParams.get('kw') || '').trim();
+    if (!kw) return sendJson(res, 200, { code: 1, msg: '请输入搜索关键词', data: null });
+    // 各实体的可搜索字段：名称/城市/标签/航司航班号/车站等
+    const hit = (item, fields) => fields.some((f) => String(item[f] || '').includes(kw));
+    const flights = readJson('flights.json').filter((i) => hit(i, ['airline', 'code', 'from', 'to', 'plane', 'tag']));
+    const hotels = readJson('hotels.json').filter((i) => hit(i, ['name', 'city', 'tags', 'address', 'desc']));
+    const tickets = readJson('tickets.json').filter((i) => hit(i, ['name', 'city', 'category', 'tag']));
+    const trains = readJson('trains.json').filter((i) => hit(i, ['code', 'type', 'from', 'to']));
+    return sendJson(res, 200, {
+      code: 0, msg: 'ok',
+      data: { kw: kw, flights: flights, hotels: hotels, tickets: tickets, trains: trains,
+        total: flights.length + hotels.length + tickets.length + trains.length }
+    });
+  }
   // 接口七：订单列表 / 新增订单
   if (pathname === '/api/orders') {
     const orders = readJson('orders.json');
