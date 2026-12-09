@@ -1,0 +1,84 @@
+# agents.md — 项目协作规范（AI 助手与开发者必读）
+
+> 项目：去哪儿旅行移动端仿制网页 + RAG 知识库智能客服（三级项目）
+> 作者：刘丁荣　学号：24002120516
+> 更新日期：2026-12-09
+> 本文件用于约束任何人（含 AI 编程助手）在本项目中生成代码的方式。修改代码前请先阅读本文件。
+
+## 一、项目概述
+
+在"去哪儿旅行"APP 移动端仿制网页基础上，实现 LLM 应用设计的知识库管理（RAG）方向：
+本地文件上传解析 → 切分入库 → 关键词检索 → 大模型生成回答，以可拖动的卡通地球悬浮球"kk"作为问答入口；另含后台管理系统（登录鉴权、三实体增删改查、ECharts 仪表盘）。
+
+- 运行方式：`node server.js`，访问 `http://localhost:8080`（不要双击 HTML 文件打开）
+- 后台演示账号：`liu / 123456`
+- 技术栈：原生 HTML/CSS/JavaScript + Node.js 原生 http 模块（无 Express、无前端框架）
+
+## 二、目录结构
+
+```
+├── *.html                 页面（10+ 个，均含页头/主体/页脚结构）
+├── css/style.css          公共基础样式（所有页面必须引用）
+├── css/app.css            移动端页面样式
+├── css/admin.css          后台管理样式
+├── js/fallback-data.js    离线兜底数据
+├── js/api.js              接口封装
+├── js/common.js           公共交互（导航高亮、登录态显示、返回顶部等）
+├── js/app.js              首页等页面逻辑
+├── js/forms.js            表单页逻辑（登录/注册/定制/投诉/发笔记）
+├── js/kk.js               AI 悬浮球客服组件
+├── js/admin.js            后台管理前端逻辑
+├── js/echarts.min.js      ECharts 本地库（禁止 CDN）
+├── ai.js / admin.js       RAG 管道 / 认证与后台接口（Node 服务端模块）
+├── server.js              HTTP 服务入口（静态文件 + 路由分发）
+├── data/*.json            JSON 数据存储（users/tokens/flights/hotels/orders/kb 等）
+├── uploads/               知识库上传文件（gitignore）
+├── images/                全部图片资源（本地化，禁止外链）
+└── 24002120516-刘丁荣-*.md/.sql   过程文档（提示词/接口/数据库）
+```
+
+## 三、代码规范（评分依据，必须遵守）
+
+1. **文件头注释**：每个源文件首行注释注明 `姓名：刘丁荣　学号：24002120516　时间：YYYY-MM-DD`，新文件必带，改动旧文件时更新时间。
+2. **命名前缀**：函数、变量、CSS 类、DOM id 一律以姓名拼音 `liu` 开头（如 `liuToggleFavorite`、`liu_acc_login`、`.liu_ad_card`）；AI 生成代码时若发现无前缀命名必须改正。
+3. **注释语言**：中文注释，复杂逻辑（multipart 解析、分词检索、PDF 兜底提取）必须有实现说明注释。
+4. **CSS**：所有页面引用同一个外部 CSS 体系（style.css + app.css），禁止内联样式块和 `style` 属性堆砌（动态定位等必要场景除外）。
+5. **禁止事项**：
+   - 禁止任何 CDN / 外链资源（JS 库、字体、图片全部本地化，图标用内联 SVG 或图片文件）；
+   - 禁止在前端代码出现 API Key（密钥只在服务端 `.env`，已 gitignore）；
+   - 禁止引入第三方框架/依赖包（pdf-parse 除外），保持原生实现。
+
+## 四、接口与响应格式
+
+- 所有接口统一返回 `{ "code": 0, "msg": "ok", "data": ... }`；错误时 code 非 0 并给中文 msg；未登录返回 HTTP 401。
+- 新增接口必须：
+  1. 在 [24002120516-刘丁荣-interface.md](24002120516-刘丁荣-interface.md) 补充文档；
+  2. 服务端打印请求日志（实验取证）；
+  3. 需要鉴权的接口走 `checkAdminAuth()` / `getUserByToken()`。
+- 敏感操作（注册）必须校验图形验证码（一次性、5 分钟过期）。
+
+## 五、数据存储约定
+
+- 数据一律写入 `data/*.json`，通过 server.js 注入的 `readJson()/writeJson()` 读写，禁止绕过封装直接 `fs.writeFile` 写业务数据。
+- `users.json` 密码字段只存 `sha256(盐+明文)` 摘要；`tokens.json` 为运行时数据（已 gitignore，不入库）。
+- 修改数据结构时同步更新 [24002120516-刘丁荣-database.md](24002120516-刘丁荣-database.md) 与 [24002120516-刘丁荣-database.sql](24002120516-刘丁荣-database.sql)。
+
+## 六、前端交互约定
+
+- 统一响应格式请求封装在 `js/api.js`；统一 toast 提示组件复用 `forms.js` 中的实现。
+- 登录态：token 存 `localStorage.liu_token`，用户信息存 `liu_user`，登录态 UI 由 `common.js` 统一渲染，退出登录必须清除全部登录相关键。
+- 悬浮球 kk：拖动边界为居中页面画布（左右 ±4px），向下止于底部导航上方；聊天记录保留最近 6 条。
+- 动画优先使用 CSS transition/keyframes；图表必须用本地 `js/echarts.min.js`。
+
+## 七、Git 工作流
+
+- 提交信息格式：`feat|fix|docs|chore: 中文描述`，每完成一个功能提交一次（指导书要求提交粒度与功能对应）。
+- 远程仓库：`github`（https://github.com/ldrrdl/liudingrong333.git，master）、`gitee`（https://gitee.com/neusoft_wangyao_jsj/webproject.git，master，课程仓库，本项目以 `24002120516+刘丁荣/三级项目/` 子目录 subtree 合并）。
+- 提交前必须确认暂存区不含：`.env`、`data/tokens.json`、`node_modules/`、`uploads/`、`.uploads/`。
+- 禁止 force push；Gitee master 是课程作业仓库，只能 subtree 合并，不能覆盖。
+
+## 八、测试与验收要求
+
+- 新增/修改后端接口：用 curl 实测（正常 + 异常 + 未登录三种场景）并核对响应格式。
+- 涉及 UI 的改动：用浏览器实测（渲染、交互、控制台无报错）。
+- 实验取证：服务端日志、浏览器控制台输出保留截图，用于项目报告。
