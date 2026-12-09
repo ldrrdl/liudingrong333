@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="去哪儿旅行移动端仿制作品 - 24002120516 刘丁荣">
+  <title>注册 - 24002120516 刘丁荣</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<!-- 姓名：刘丁荣  学号：24002120516  时间：2026-12-09 -->
+<div class="liu_app liu_app_full">
+
+  <main class="liu_main">
+    <div class="liu_full_header liu_full_header_white">
+      <a class="liu_full_back" href="login.html" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></a><button class="liu_help" type="button" id="liu_reg_help">遇到问题?</button>
+    </div>
+    <section class="liu_login_body">
+      <h1>注册账号</h1>
+      <p class="liu_login_hint">注册即刻享受低价</p>
+
+      <div class="liu_account_card">
+        <h2>账号信息</h2>
+        <div class="liu_account_row">
+          <input type="text" id="liu_reg_user" maxlength="20" placeholder="用户名（3-20位字母/数字/下划线）">
+        </div>
+        <div class="liu_account_row">
+          <input type="password" id="liu_reg_pass" placeholder="密码（不少于6位）">
+        </div>
+        <div class="liu_account_row">
+          <input type="password" id="liu_reg_pass2" placeholder="确认密码">
+        </div>
+        <div class="liu_account_row">
+          <input type="tel" id="liu_reg_phone" maxlength="11" placeholder="手机号（选填，用于订单联系）">
+        </div>
+        <div class="liu_account_row liu_captcha_row">
+          <input type="text" id="liu_reg_captcha_input" maxlength="4" placeholder="图形验证码">
+          <span class="liu_captcha_img" id="liu_reg_captcha_img" title="点击刷新验证码"></span>
+        </div>
+        <div class="liu_account_btns">
+          <button type="button" class="liu_acc_login" id="liu_reg_submit">注 册</button>
+        </div>
+        <p class="liu_account_hint">已有账号？<a href="login.html">立即登录</a><br>密码采用加密存储，注册成功后自动登录</p>
+      </div>
+
+      <label class="liu_agreement"><input type="checkbox" id="liu_reg_agree"><span class="liu_agreement_text"><span class="liu_agree_l1">已阅读并同意<a href="#">《用户服务协议》</a>、<a href="#">《隐私政策》</a></span></span></label>
+    </section>
+  </main>
+
+</div>
+<script src="js/fallback-data.js"></script>
+<script src="js/api.js"></script>
+<script src="js/common.js"></script>
+<script src="js/app.js"></script>
+
+<script src="js/forms.js"></script>
+</body>
+</html>

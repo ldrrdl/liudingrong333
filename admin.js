@@ -3,7 +3,9 @@
  * 作者：刘丁荣  学号：24002120516  时间：2026-12-09
  *
  * 提供：
- *   1. 账号体系：POST /api/user/login（登录返回 token）、POST /api/user/register（注册）
+ *   1. 账号体系：POST /api/login 与 /api/user/login（登录返回 token，别名同效）
+ *              POST /api/register 与 /api/user/register（注册，需图形验证码，注册即登录）
+ *              GET  /api/captcha（获取 SVG 图形验证码，一次性校验，5 分钟有效）
  *              POST /api/user/logout（退出）、GET /api/user/me（登录态校验）
  *   2. 后台接口（全部需要 Authorization: Bearer <token>，未登录返回 401）：
  *              GET    /api/admin/overview            仪表盘统计数据
@@ -111,46 +113,121 @@ function publicUser(user) {
   return { username: user.username, name: user.name, role: user.role || 'user' };
 }
 
+/* ---------------- 图形验证码（高阶功能：后端生成 SVG + 一次性校验） ---------------- */
+const captchaStore = new Map(); // captchaId -> { code, expires }
+const CAPTCHA_TTL = 5 * 60 * 1000; // 有效期 5 分钟
+
+function issueCaptcha() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let code = '';
+  for (let i = 0; i < 4; i++) code += chars[Math.floor(Math.random() * chars.length)];
+  const id = crypto.randomBytes(12).toString('hex');
+  captchaStore.set(id, { code: code, expires: Date.now() + CAPTCHA_TTL });
+  // 清理过期验证码，防止内存膨胀
+  captchaStore.forEach((record, key) => { if (record.expires < Date.now()) captchaStore.delete(key); });
+  return { id: id, code: code };
+}
+
+function svgCaptcha(code) {
+  // 生成带干扰线的 SVG 验证码图片，字符随机旋转与配色
+  const colors = ['#1677ff', '#18b566', '#ff9a2e', '#7b5cff', '#e0533d'];
+  let texts = '';
+  code.split('').forEach((char, index) => {
+    const rotate = Math.floor(Math.random() * 44) - 22;
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    texts += '<text x="' + (16 + index * 26) + '" y="30" font-size="26" font-weight="700" fill="' + color +
+      '" font-family="Georgia, serif" text-anchor="middle" transform="rotate(' + rotate + ' ' + (16 + index * 26) + ' 26)">' +
+      char + '</text>';
+  });
+  let lines = '';
+  for (let i = 0; i < 3; i++) {
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    lines += '<path d="M0 ' + (8 + Math.random() * 28) + ' Q 40 ' + (Math.random() * 40) + ' 120 ' + (6 + Math.random() * 32) +
+      '" stroke="' + color + '" stroke-width="1" fill="none" opacity="0.45"/>';
+  }
+  let dots = '';
+  for (let i = 0; i < 24; i++) {
+    dots += '<circle cx="' + (Math.random() * 120).toFixed(1) + '" cy="' + (Math.random() * 44).toFixed(1) +
+      '" r="1" fill="#8a97ad" opacity="0.5"/>';
+  }
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="44" viewBox="0 0 120 44">' +
+    '<rect width="120" height="44" rx="6" fill="#f6f8fb"/>' + lines + dots + texts + '</svg>';
+}
+
+function verifyCaptcha(id, input) {
+  const record = captchaStore.get(String(id || ''));
+  captchaStore.delete(String(id || '')); // 验证码一次性使用
+  return Boolean(record && record.expires > Date.now() &&
+    String(input || '').trim().toUpperCase() === record.code);
+}
+
 /* ---------------- 认证接口 ---------------- */
+/* 注册处理（/api/register 与 /api/user/register 共用）：需图形验证码，注册成功即返回 token */
+function registerHandler(req, res) {
+  return deps.readBody(req).then((body) => {
+    const username = String(body.username || '').trim();
+    const password = String(body.password || '');
+    const name = String(body.name || '').trim() || username;
+    const phone = String(body.phone || '').trim();
+    if (!verifyCaptcha(body.captchaId, body.captchaCode || body.captcha)) {
+      return reply(res, 200, 1, '图形验证码错误或已过期，请点击图片刷新后重试');
+    }
+    if (!/^[A-Za-z0-9_]{3,20}$/.test(username)) return reply(res, 200, 1, '用户名需为 3-20 位字母、数字或下划线');
+    if (password.length < 6) return reply(res, 200, 1, '密码长度不能少于 6 位');
+    if (phone && !/^1\d{10}$/.test(phone)) return reply(res, 200, 1, '手机号格式不正确');
+    const users = loadUsers();
+    if (users.some((item) => item.username === username)) return reply(res, 200, 1, '用户名已存在，请直接登录');
+    const user = {
+      id: 'u' + Date.now().toString().slice(-8),
+      username: username,
+      password: hashPassword(password),   // 密码加密存储，不保存明文
+      name: name,
+      phone: phone,
+      role: 'user',
+      createdAt: new Date().toISOString().slice(0, 10)
+    };
+    users.push(user);
+    deps.writeJson('users.json', users);
+    // 注册即登录：直接签发 token，保持登录态
+    const token = crypto.randomBytes(24).toString('hex');
+    const tokens = loadTokens();
+    tokens[token] = { username: username, expires: Date.now() + TOKEN_TTL };
+    saveTokens(tokens);
+    return reply(res, 200, 0, '注册成功', { token: token, user: publicUser(user) });
+  });
+}
+
+/* 登录处理（/api/login 与 /api/user/login 共用） */
+function loginHandler(req, res) {
+  return deps.readBody(req).then((body) => {
+    const username = String(body.username || '').trim();
+    const password = String(body.password || '');
+    const user = loadUsers().find((item) => item.username === username);
+    if (!user || user.password !== hashPassword(password)) return reply(res, 200, 1, '用户名或密码错误');
+    const token = crypto.randomBytes(24).toString('hex');
+    const tokens = loadTokens();
+    tokens[token] = { username: username, expires: Date.now() + TOKEN_TTL };
+    saveTokens(tokens);
+    return reply(res, 200, 0, 'ok', { token: token, user: publicUser(user) });
+  });
+}
+
 function handleAuthApi(req, res, pathname, method, url) {
-  if (pathname === '/api/user/register' && method === 'POST') {
-    return deps.readBody(req).then((body) => {
-      const username = String(body.username || '').trim();
-      const password = String(body.password || '');
-      const name = String(body.name || '').trim() || username;
-      const phone = String(body.phone || '').trim();
-      if (!/^[A-Za-z0-9_]{3,20}$/.test(username)) return reply(res, 200, 1, '用户名需为 3-20 位字母、数字或下划线');
-      if (password.length < 6) return reply(res, 200, 1, '密码长度不能少于 6 位');
-      if (phone && !/^1\d{10}$/.test(phone)) return reply(res, 200, 1, '手机号格式不正确');
-      const users = loadUsers();
-      if (users.some((item) => item.username === username)) return reply(res, 200, 1, '用户名已存在，请直接登录');
-      const user = {
-        id: 'u' + Date.now().toString().slice(-8),
-        username: username,
-        password: hashPassword(password),   // 密码加密存储，不保存明文
-        name: name,
-        phone: phone,
-        role: 'user',
-        createdAt: new Date().toISOString().slice(0, 10)
-      };
-      users.push(user);
-      deps.writeJson('users.json', users);
-      return reply(res, 200, 0, 'ok', publicUser(user));
-    });
+  // 图形验证码获取：返回验证码 id 与 SVG 图片（前端点击可刷新）
+  if (pathname === '/api/captcha' && method === 'GET') {
+    const captcha = issueCaptcha();
+    return Promise.resolve(deps.sendJson(res, 200, {
+      code: 0, msg: 'ok',
+      data: { captchaId: captcha.id, svg: svgCaptcha(captcha.code) }
+    }));
   }
 
-  if (pathname === '/api/user/login' && method === 'POST') {
-    return deps.readBody(req).then((body) => {
-      const username = String(body.username || '').trim();
-      const password = String(body.password || '');
-      const user = loadUsers().find((item) => item.username === username);
-      if (!user || user.password !== hashPassword(password)) return reply(res, 200, 1, '用户名或密码错误');
-      const token = crypto.randomBytes(24).toString('hex');
-      const tokens = loadTokens();
-      tokens[token] = { username: username, expires: Date.now() + TOKEN_TTL };
-      saveTokens(tokens);
-      return reply(res, 200, 0, 'ok', { token: token, user: publicUser(user) });
-    });
+  // 路由别名：/api/login、/api/register（同时保留 /api/user/login、/api/user/register）
+  if ((pathname === '/api/register' || pathname === '/api/user/register') && method === 'POST') {
+    return registerHandler(req, res);
+  }
+  if ((pathname === '/api/login' || pathname === '/api/user/login') && method === 'POST') {
+    return loginHandler(req, res);
   }
 
   if (pathname === '/api/user/logout' && method === 'POST') {

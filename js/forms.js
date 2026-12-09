@@ -266,11 +266,10 @@
     var help = document.getElementById('liu_login_help');
     if (help) help.addEventListener('click', function () { toast('如遇登录问题，请联系在线客服'); });
 
-    /* ---------------- 账号密码登录 / 注册（真实后端接口） ---------------- */
+    /* ---------------- 账号密码登录（真实后端接口） ---------------- */
     var accUser = document.getElementById('liu_acc_user');
     var accPass = document.getElementById('liu_acc_pass');
     var accLogin = document.getElementById('liu_acc_login');
-    var accRegister = document.getElementById('liu_acc_register');
 
     /* 登录成功后按 ?redirect= 参数跳转（如后台 admin.html），默认回到个人中心 */
     function loginRedirect() {
@@ -293,6 +292,14 @@
       });
     }
 
+    /* 登录态保持：token 与用户信息写入 localStorage，由 /api/user/me 校验 */
+    function saveLoginState(data) {
+      try {
+        localStorage.setItem('liu_token', data.token);
+        localStorage.setItem('liu_user', JSON.stringify(data.user));
+      } catch (error) { /* 隐私模式下忽略 */ }
+    }
+
     function validAccount() {
       var username = accUser ? accUser.value.trim() : '';
       var password = accPass ? accPass.value : '';
@@ -306,35 +313,11 @@
         var account = validAccount();
         if (!account) return;
         accLogin.disabled = true;
-        accountRequest('/api/user/login', account, '登录成功').then(function (data) {
+        accountRequest('/api/login', account, '登录成功').then(function (data) {
           accLogin.disabled = false;
           if (!data) return;
-          try {
-            localStorage.setItem('liu_token', data.token);          // 登录态保持：保存 token
-            localStorage.setItem('liu_user', JSON.stringify(data.user));
-          } catch (error) { /* 隐私模式下忽略 */ }
+          saveLoginState(data);
           loginRedirect();
-        });
-      });
-    }
-
-    if (accRegister) {
-      accRegister.addEventListener('click', function () {
-        var account = validAccount();
-        if (!account) return;
-        accRegister.disabled = true;
-        accountRequest('/api/user/register', account, '注册成功，已自动登录').then(function (data) {
-          accRegister.disabled = false;
-          if (!data) return;
-          /* 注册即登录：注册接口返回后自动获取 token */
-          accountRequest('/api/user/login', account, '登录成功').then(function (loginData) {
-            if (!loginData) return;
-            try {
-              localStorage.setItem('liu_token', loginData.token);
-              localStorage.setItem('liu_user', JSON.stringify(loginData.user));
-            } catch (error) { /* 隐私模式下忽略 */ }
-            loginRedirect();
-          });
         });
       });
     }
@@ -344,6 +327,70 @@
       accPass.addEventListener('keydown', function (event) {
         if (event.key === 'Enter' && accLogin) accLogin.click();
       });
+    }
+
+    /* ---------------- 注册页（register.html：图形验证码 + 表单校验） ---------------- */
+    var regUser = document.getElementById('liu_reg_user');
+    if (regUser) {
+      var regPass = document.getElementById('liu_reg_pass');
+      var regPass2 = document.getElementById('liu_reg_pass2');
+      var regPhone = document.getElementById('liu_reg_phone');
+      var regCaptchaInput = document.getElementById('liu_reg_captcha_input');
+      var regCaptchaImg = document.getElementById('liu_reg_captcha_img');
+      var regAgree = document.getElementById('liu_reg_agree');
+      var regSubmit = document.getElementById('liu_reg_submit');
+      var regHelp = document.getElementById('liu_reg_help');
+      var regCaptchaId = '';
+
+      /* 获取并展示后端生成的 SVG 图形验证码，点击图片可刷新 */
+      function loadCaptcha() {
+        fetch('/api/captcha').then(function (response) { return response.json(); }).then(function (result) {
+          if (result.code !== 0 || !result.data) return;
+          regCaptchaId = result.data.captchaId;
+          regCaptchaImg.innerHTML = result.data.svg;
+        }).catch(function () {
+          regCaptchaImg.textContent = '加载失败';
+        });
+      }
+      loadCaptcha();
+      if (regCaptchaImg) regCaptchaImg.addEventListener('click', loadCaptcha);
+      if (regHelp) regHelp.addEventListener('click', function () { toast('如遇注册问题，请联系在线客服'); });
+
+      if (regSubmit) {
+        regSubmit.addEventListener('click', function () {
+          var username = regUser.value.trim();
+          var password = regPass.value;
+          var phone = regPhone.value.trim();
+          var captchaCode = regCaptchaInput.value.trim();
+          if (!/^[A-Za-z0-9_]{3,20}$/.test(username)) { toast('用户名需为 3-20 位字母、数字或下划线'); return; }
+          if (password.length < 6) { toast('密码长度不能少于 6 位'); return; }
+          if (password !== regPass2.value) { toast('两次输入的密码不一致'); return; }
+          if (phone && !/^1\d{10}$/.test(phone)) { toast('手机号格式不正确'); return; }
+          if (captchaCode.length !== 4) { toast('请输入图形验证码'); return; }
+          if (!regAgree.checked) { toast('请先阅读并同意用户服务协议'); return; }
+          regSubmit.disabled = true;
+          accountRequest('/api/register', {
+            username: username,
+            password: password,
+            phone: phone,
+            captchaId: regCaptchaId,
+            captchaCode: captchaCode
+          }, '注册成功，已自动登录').then(function (data) {
+            regSubmit.disabled = false;
+            regCaptchaInput.value = '';
+            if (!data) { loadCaptcha(); return; }   // 失败后刷新验证码（验证码一次性）
+            saveLoginState(data);                    // 注册即登录，保持登录态
+            loginRedirect();
+          });
+        });
+      }
+
+      /* 验证码输入框回车直接注册 */
+      if (regAgree) {
+        regAgree.addEventListener('keydown', function (event) {
+          if (event.key === 'Enter' && regSubmit) regSubmit.click();
+        });
+      }
     }
 
 

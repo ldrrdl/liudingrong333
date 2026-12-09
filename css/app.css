@@ -1576,11 +1576,18 @@ body.liu_guide_open .liu_world_fab_wrap { display: flex; }
   flex: 1; height: 42px; border: none; border-radius: 10px;
   font-size: 15px; font-weight: 600; transition: all 0.25s ease;
 }
+.liu_account_btns .liu_acc_register { flex: 1; height: 42px; border-radius: 10px; font-size: 15px; font-weight: 600; transition: all 0.25s ease; }
 .liu_acc_login { background: #1677ff; color: #ffffff; }
 .liu_acc_login:hover { background: #0e5fd8; }
 .liu_acc_login:disabled { opacity: 0.6; }
-.liu_acc_register { background: #ffffff; color: #1677ff; border: 1px solid #1677ff !important; }
+.liu_acc_register { background: #ffffff; color: #1677ff; border: 1px solid #1677ff !important; display: flex; align-items: center; justify-content: center; text-decoration: none; }
 .liu_acc_register:hover { background: #f0f5ff; }
-.liu_acc_register:disabled { opacity: 0.6; }
 .liu_account_hint { margin-top: 10px; font-size: 12px; color: #8a97ad; line-height: 1.6; }
 .liu_account_hint a { color: #1677ff; text-decoration: none; font-weight: 600; }
+
+/* ---------- 注册页图形验证码 ---------- */
+.liu_captcha_row { display: flex; gap: 8px; }
+.liu_captcha_row input { flex: 1; }
+.liu_captcha_img { width: 120px; height: 44px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 8px; cursor: pointer; overflow: hidden; font-size: 12px; color: #8a97ad; background: #f6f8fb; }
+.liu_captcha_img svg { width: 120px; height: 44px; display: block; }
+.liu_captcha_img:hover { box-shadow: 0 0 0 1px #1677ff inset; }

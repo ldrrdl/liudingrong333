@@ -102,14 +102,40 @@
       if (link.getAttribute('href') === current) link.classList.add('liu_active');
     });
 
-    // 登录状态显示：登录成功后会在本地保存当前用户
+    // 登录状态显示：真实账号登录后保存于 liu_user（含 token），模拟登录保存于 liu_current_user
     try {
-      const session = JSON.parse(localStorage.getItem('liu_current_user') || 'null');
-      if (session && session.name) {
+      const session = JSON.parse(localStorage.getItem('liu_user') || localStorage.getItem('liu_current_user') || 'null');
+      if (session && (session.name || session.username)) {
+        const displayName = session.name || session.username;
         const badge = document.getElementById('liu_header_user');
         const link = document.getElementById('liu_login_link');
-        if (badge) badge.textContent = '你好，' + session.name;
-        if (link) { link.textContent = '退出登录'; link.href = 'user.html'; }
+        const mineUser = document.querySelector('.liu_mine_user');
+        if (badge) badge.textContent = '你好，' + displayName;
+        if (link) {
+          link.textContent = '退出登录';
+          link.href = 'javascript:void(0)';
+          link.addEventListener('click', function () {
+            localStorage.removeItem('liu_token');
+            localStorage.removeItem('liu_user');
+            localStorage.removeItem('liu_current_user');
+            toast('已退出登录');
+            setTimeout(function () { location.reload(); }, 600);
+          });
+        }
+        // 个人中心页的用户卡片同步显示登录态
+        if (mineUser) {
+          const nameEl = mineUser.querySelector('b');
+          const tipEl = mineUser.querySelector('small');
+          if (nameEl) nameEl.textContent = displayName;
+          if (tipEl) tipEl.textContent = '欢迎回来，点击退出登录';
+          mineUser.href = 'javascript:void(0)';
+          mineUser.addEventListener('click', function () {
+            localStorage.removeItem('liu_token');
+            localStorage.removeItem('liu_user');
+            toast('已退出登录');
+            setTimeout(function () { location.reload(); }, 600);
+          });
+        }
       }
     } catch (error) { /* 忽略损坏的本地数据 */ }
 
