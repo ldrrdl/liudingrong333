@@ -15,7 +15,8 @@ const path = require('path');
 const zlib = require('zlib');
 
 const ROOT = path.join(__dirname);
-const KB_FILE = path.join(ROOT, 'data', 'kb.json');
+// 路径 A：知识库文档等业务数据存 SQLite（data/qunar.db）
+const liuStore = require('./db');
 const UPLOAD_DIR = path.join(ROOT, 'uploads');
 const SUPPORTED_EXT = ['.txt', '.md', '.pdf'];
 const MAX_UPLOAD_SIZE = 10 * 1024 * 1024; // 10MB
@@ -39,16 +40,12 @@ function fail(res, code, msg) {
 }
 
 function readKb() {
-  try {
-    return JSON.parse(fs.readFileSync(KB_FILE, 'utf8'));
-  } catch (e) {
-    return { files: [] };
-  }
+  // 知识库文档存 SQLite（db.js 托管 kb.json 的读写）
+  return liuStore.readJson('kb.json');
 }
 
 function writeKb(kb) {
-  fs.mkdirSync(path.dirname(KB_FILE), { recursive: true });
-  fs.writeFileSync(KB_FILE, JSON.stringify(kb, null, 2), 'utf8');
+  liuStore.writeJson('kb.json', kb);
 }
 
 /* --------------------------- 文本提取与切分 --------------------------- */
@@ -228,9 +225,14 @@ async function callLlm(messages) {
       body: JSON.stringify({ model: LLM_MODEL, messages: messages, stream: false, temperature: 0.4 }),
       signal: controller.signal
     });
-    const data = await resp.json();
+    const raw = await resp.text();
+    let data;
+    try { data = JSON.parse(raw); } catch (e) {
+      throw new Error('HTTP ' + resp.status + '，接口返回非 JSON：' + raw.slice(0, 120));
+    }
     if (!resp.ok || data.error) {
-      throw new Error(data.error && data.error.message ? data.error.message : 'HTTP ' + resp.status);
+      const msg = data.error && data.error.message ? data.error.message : raw.slice(0, 120);
+      throw new Error('HTTP ' + resp.status + ' ' + msg);
     }
     return (data.choices && data.choices[0] && data.choices[0].message.content || '').trim();
   } finally {

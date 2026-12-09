@@ -8,6 +8,8 @@ const fs = require('fs');
 const path = require('path');
 const ai = require('./ai');
 const initAdminModule = require('./admin');
+// 路径 A：业务数据存 SQLite（data/qunar.db），静态内容仍为 JSON 文件
+const liuStore = require('./db');
 
 const ROOT = __dirname;
 const PORT = Number(process.env.PORT) || 8080;
@@ -22,13 +24,12 @@ const MIME = {
 };
 
 function readJson(name) {
-  const filePath = path.join(ROOT, 'data', name);
-  return JSON.parse(fs.readFileSync(filePath, 'utf8'));
+  // 数据层统一走 db.js：业务数据读 SQLite，静态内容读 JSON 文件
+  return liuStore.readJson(name);
 }
 
 function writeJson(name, value) {
-  const filePath = path.join(ROOT, 'data', name);
-  fs.writeFileSync(filePath, JSON.stringify(value, null, 2), 'utf8');
+  return liuStore.writeJson(name, value);
 }
 
 function sendJson(res, status, body) {

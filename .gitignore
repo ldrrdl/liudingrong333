@@ -3,6 +3,10 @@ node_modules/
 .env
 uploads/
 data/tokens.json
+data/qunar.db
+data/qunar.db-*
+data/qunar.db-shm
+data/qunar.db-wal
 .uploads/
 .screenshots/
 .trae-html-share-packages/

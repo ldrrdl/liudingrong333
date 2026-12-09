@@ -60,11 +60,12 @@
   3. 需要鉴权的接口走 `checkAdminAuth()` / `getUserByToken()`。
 - 敏感操作（注册）必须校验图形验证码（一次性、5 分钟过期）。
 
-## 五、数据存储约定
+## 五、数据存储约定（路径 A：Node + SQLite）
 
-- 数据一律写入 `data/*.json`，通过 server.js 注入的 `readJson()/writeJson()` 读写，禁止绕过封装直接 `fs.writeFile` 写业务数据。
-- `users.json` 密码字段只存 `sha256(盐+明文)` 摘要；`tokens.json` 为运行时数据（已 gitignore，不入库）。
-- 修改数据结构时同步更新 [24002120516-刘丁荣-database.md](24002120516-刘丁荣-database.md) 与 [24002120516-刘丁荣-database.sql](24002120516-刘丁荣-database.sql)。
+- 业务数据（用户/凭证/机票/酒店/门票/火车票/订单/知识库）存 SQLite：`data/qunar.db`，由 [db.js](db.js) 统一管理（Node 24 内置 node:sqlite，零第三方依赖）；上层通过 `readJson(name)/writeJson(name, value)` 读写，**不要**绕过 db.js 直接 fs 写业务数据。
+- `data/qunar.db*` 已 gitignore（二进制运行时产物）；数据库导出以 `24002120516-刘丁荣-database.sql`（SQLite 语法）为准，改表结构时必须同步更新它与 [24002120516-刘丁荣-database.md](24002120516-刘丁荣-database.md)。
+- 页面静态内容（`home.json / detail.json / user.json`）仍为 JSON 文件，由 db.js 兜底读写。
+- `users` 表密码字段只存 `sha256(盐+明文)` 摘要；`tokens` 表为运行时凭证（已 gitignore）。
 
 ## 六、前端交互约定
 
