@@ -1,0 +1,13 @@
+{
+  "name": "qunar-travel-page",
+  "version": "1.0.0",
+  "private": true,
+  "description": "去哪儿旅行网页仿制项目 + LLM 知识库问答（RAG）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "pdf-parse": "^1.1.4"
+  }
+}

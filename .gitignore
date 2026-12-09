@@ -1,5 +1,11 @@
 node_modules/
 *.log
+.env
+uploads/
+data/tokens.json
+.uploads/
+.screenshots/
+.trae-html-share-packages/
 .DS_Store
 Thumbs.db
 .idea/

@@ -6,6 +6,8 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const ai = require('./ai');
+const initAdminModule = require('./admin');
 
 const ROOT = __dirname;
 const PORT = Number(process.env.PORT) || 8080;
@@ -35,7 +37,7 @@ function sendJson(res, status, body) {
     'Cache-Control': 'no-store',
     'Access-Control-Allow-Origin': '*',
     'Access-Control-Allow-Methods': 'GET,POST,PATCH,DELETE,OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type'
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization'
   });
   res.end(JSON.stringify(body));
 }
@@ -51,11 +53,25 @@ function readBody(req) {
   });
 }
 
+/* 后台管理模块（登录认证 + 三实体 CRUD），注入公共读写工具 */
+const admin = initAdminModule({ readJson: readJson, writeJson: writeJson, sendJson: sendJson, readBody: readBody });
+
 function handleApi(req, res, url) {
   const pathname = url.pathname;
   const method = req.method;
 
   if (method === 'OPTIONS') return sendJson(res, 200, { ok: true });
+
+  // 后台认证接口：/api/user/login、/api/user/register、/api/user/logout、/api/user/me
+  admin.handleAuthApi(req, res, pathname, method, url).then(function (handled) {
+    if (handled) return;
+    // 后台管理接口：/api/admin/*（三实体 CRUD + 统计，需登录）
+    return admin.handleAdminApi(req, res, pathname, method, url).then(function (handled2) {
+      if (handled2) return;
+      // AI 模块接口：/api/ai/chat、/api/kb/*（异步处理，返回 null 表示非本模块接口）
+      return ai.handleAiApi(req, res, pathname, method).then(function (handled3) {
+        if (handled3) return;
+        if (res.writableEnded) return;
 
   // 接口一：首页聚合数据
   if (pathname === '/api/home' && method === 'GET') {
@@ -142,6 +158,9 @@ function handleApi(req, res, url) {
     }
   }
   return sendJson(res, 404, { error: '接口不存在：' + pathname });
+        });
+      });
+  });
 }
 
 function serveStatic(req, res, url) {

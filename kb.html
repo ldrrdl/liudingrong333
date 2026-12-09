@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="去哪儿旅行移动端仿制作品 - 24002120516 刘丁荣">
+  <title>AI 知识库管理 - 24002120516 刘丁荣</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/app.css">
+  <style>
+    .kkb_body{padding:14px 14px 40px;}
+    .kkb_intro{background:linear-gradient(120deg,#2f8bff,#67b8ff);border-radius:16px;color:#fff;padding:16px;margin-bottom:14px;}
+    .kkb_intro b{font-size:16px;display:block;margin-bottom:6px;}
+    .kkb_intro small{font-size:12px;opacity:.9;line-height:1.7;display:block;}
+    .kkb_upload{border:2px dashed #9cc4f5;border-radius:14px;background:#f2f8ff;padding:26px 14px;text-align:center;cursor:pointer;transition:all .18s;display:block;}
+    .kkb_upload:hover,.kkb_upload.kkb_drag{border-color:#2f8bff;background:#e8f2ff;}
+    .kkb_upload_icon{font-size:30px;display:block;margin-bottom:6px;}
+    .kkb_upload b{font-size:14px;color:#2a6fd6;display:block;}
+    .kkb_upload small{font-size:11px;color:#7e9dc4;display:block;margin-top:4px;}
+    .kkb_actions{display:flex;gap:10px;margin:12px 0 6px;}
+    .kkb_actions button{flex:1;border:none;border-radius:12px;padding:10px;font-size:13px;cursor:pointer;}
+    .kkb_sample{background:#fff;color:#2f8bff;border:1px solid #bcd7ff;}
+    .kkb_refresh{background:#f2f8ff;color:#5c82b0;border:1px solid #d9e6f5;}
+    .kkb_list{margin-top:14px;display:flex;flex-direction:column;gap:10px;}
+    .kkb_item{background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 2px 8px rgba(40,80,140,.08);display:flex;gap:10px;align-items:center;}
+    .kkb_item_icon{width:40px;height:40px;border-radius:10px;background:#e6f1ff;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+    .kkb_item_info{flex:1;min-width:0;}
+    .kkb_item_info b{font-size:13px;color:#2c3e57;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+    .kkb_item_info small{font-size:11px;color:#8aa3c0;display:block;margin-top:3px;}
+    .kkb_del{border:none;background:#fff0ee;color:#e2604d;border-radius:10px;padding:7px 12px;font-size:12px;cursor:pointer;flex-shrink:0;}
+    .kkb_empty{text-align:center;color:#8aa3c0;font-size:13px;padding:30px 0;}
+    .kkb_status{font-size:12px;color:#2f8bff;padding:8px 4px;min-height:18px;}
+  </style>
+</head>
+<body>
+<!-- 学号：24002120516  姓名：刘丁荣 -->
+<div class="liu_app liu_app_full">
+
+  <main class="liu_main">
+<div class="liu_full_header liu_full_header_white">
+  <a class="liu_full_back" href="index.html" aria-label="返回">‹</a><strong>AI 知识库管理</strong><a class="liu_history" href="service.html" style="text-decoration:none">💬<small>客服</small></a>
+</div>
+<section class="kkb_body">
+  <div class="kkb_intro">
+    <b>🌏 构建专属智能客服问答</b>
+    <small>上传 TXT / MD / PDF 文档（≤10MB），系统会自动解析文本并切分为知识片段。悬浮客服「kk」回答问题时会先检索最相关的片段，再生成带引用来源的回答。</small>
+  </div>
+  <label class="kkb_upload" id="kkb_upload">
+    <input type="file" id="kkb_file" accept=".txt,.md,.pdf" hidden>
+    <span class="kkb_upload_icon">📄</span>
+    <b>点击选择或拖拽文件到此处上传</b>
+    <small>支持 .txt / .md / .pdf，单文件不超过 10MB</small>
+  </label>
+  <div class="kkb_status" id="kkb_status"></div>
+  <div class="kkb_actions">
+    <button type="button" class="kkb_sample" id="kkb_sample_btn">⚡ 添加示例政策文档</button>
+    <button type="button" class="kkb_refresh" id="kkb_refresh_btn">🔄 刷新列表</button>
+  </div>
+  <div class="kkb_list" id="kkb_list"><div class="kkb_empty">知识库还是空的，先上传一个文件试试吧～</div></div>
+</section>
+  </main>
+
+</div>
+<script src="js/fallback-data.js"></script>
+<script src="js/api.js"></script>
+<script src="js/common.js"></script>
+<script src="js/app.js"></script>
+<script src="js/kk.js"></script>
+<script>
+(function () {
+  'use strict';
+  var listEl = document.getElementById('kkb_list');
+  var statusEl = document.getElementById('kkb_status');
+  var fileInput = document.getElementById('kkb_file');
+  var uploadBox = document.getElementById('kkb_upload');
+
+  function toast(msg) {
+    if (window.LiuCommon && LiuCommon.toast) return LiuCommon.toast(msg);
+    statusEl.textContent = msg;
+  }
+
+  function extIcon(name) {
+    if (/\.pdf$/i.test(name)) return '📕';
+    if (/\.md$/i.test(name)) return '📘';
+    return '📄';
+  }
+
+  function fmtSize(size) {
+    return size >= 1024 * 1024 ? (size / 1024 / 1024).toFixed(1) + 'MB' : Math.max(1, Math.round(size / 1024)) + 'KB';
+  }
+
+  function loadList() {
+    fetch('/api/kb/files').then(function (r) { return r.json(); }).then(function (result) {
+      console.log('[KB] 知识库列表：', result);
+      var files = (result && result.code === 0 && result.data) || [];
+      if (!files.length) {
+        listEl.innerHTML = '<div class="kkb_empty">知识库还是空的，先上传一个文件试试吧～</div>';
+        return;
+      }
+      listEl.innerHTML = files.map(function (f) {
+        return '<div class="kkb_item" data-id="' + f.id + '">' +
+          '<span class="kkb_item_icon">' + extIcon(f.name) + '</span>' +
+          '<div class="kkb_item_info"><b>' + f.name + '</b>' +
+          '<small>' + fmtSize(f.size) + ' · 解析 ' + f.chars + ' 字 · ' + f.chunks + ' 个知识片段 · ' + f.uploadedAt + '</small></div>' +
+          '<button type="button" class="kkb_del">删除</button></div>';
+      }).join('');
+    }).catch(function (e) {
+      console.error('[KB] 列表加载失败：', e);
+      toast('知识库列表加载失败，请确认服务已启动');
+    });
+  }
+
+  listEl.addEventListener('click', function (e) {
+    var btn = e.target.closest('.kkb_del');
+    if (!btn) return;
+    var item = btn.closest('.kkb_item');
+    var id = item.getAttribute('data-id');
+    if (!confirm('确定要删除这个知识库文件吗？')) return;
+    fetch('/api/kb/files/' + encodeURIComponent(id), { method: 'DELETE' })
+      .then(function (r) { return r.json(); })
+      .then(function (result) {
+        console.log('[KB] 删除结果：', result);
+        if (result && result.code === 0) { toast('删除成功'); loadList(); }
+        else toast((result && result.msg) || '删除失败');
+      });
+  });
+
+  function uploadFile(file) {
+    if (!file) return;
+    var status = '正在上传并解析「' + file.name + '」…';
+    statusEl.textContent = status;
+    console.log('[KB] 开始上传：', file.name, file.size + 'B');
+    var form = new FormData();
+    form.append('file', file);
+    fetch('/api/kb/upload', { method: 'POST', body: form })
+      .then(function (r) { return r.json(); })
+      .then(function (result) {
+        console.log('[KB] 上传结果：', result);
+        if (result && result.code === 0) {
+          statusEl.textContent = '✅ 解析成功：' + result.data.name + '（' + result.data.chars + ' 字 → ' + result.data.chunks + ' 个片段）';
+          toast('上传并解析成功');
+          loadList();
+        } else {
+          statusEl.textContent = '❌ ' + ((result && result.msg) || '上传失败');
+        }
+      })
+      .catch(function (e) {
+        console.error('[KB] 上传异常：', e);
+        statusEl.textContent = '❌ 上传失败，请确认服务已启动';
+      });
+  }
+
+  fileInput.addEventListener('change', function () {
+    uploadFile(fileInput.files[0]);
+    fileInput.value = '';
+  });
+  uploadBox.addEventListener('dragover', function (e) { e.preventDefault(); uploadBox.classList.add('kkb_drag'); });
+  uploadBox.addEventListener('dragleave', function () { uploadBox.classList.remove('kkb_drag'); });
+  uploadBox.addEventListener('drop', function (e) {
+    e.preventDefault();
+    uploadBox.classList.remove('kkb_drag');
+    uploadFile(e.dataTransfer.files[0]);
+  });
+
+  document.getElementById('kkb_sample_btn').addEventListener('click', function () {
+    fetch('/api/kb/sample', { method: 'POST' }).then(function (r) { return r.json(); })
+      .then(function (result) {
+        console.log('[KB] 示例文档：', result);
+        toast(result.msg || '操作完成');
+        loadList();
+      });
+  });
+  document.getElementById('kkb_refresh_btn').addEventListener('click', loadList);
+
+  loadList();
+})();
+</script>
+</body>
+</html>

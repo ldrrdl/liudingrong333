@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="去哪儿旅行后台管理系统 - 24002120516 刘丁荣">
+  <title>后台管理 - 24002120516 刘丁荣</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<!-- 姓名：刘丁荣  学号：24002120516  时间：2026-12-09 -->
+<div class="liu_admin">
+
+  <header class="liu_ad_topbar">
+    <div class="liu_ad_brand">
+      <img src="images/logo.svg" alt="去哪儿旅行logo">
+      去哪儿旅行 · 后台管理系统 <small>24002120516 刘丁荣</small>
+    </div>
+    <div class="liu_ad_user">
+      <span id="liu_ad_welcome">未登录</span>
+      <button type="button" class="liu_ad_logout" id="liu_ad_logout">退出登录</button>
+    </div>
+  </header>
+
+  <aside class="liu_ad_side">
+    <nav>
+      <button type="button" class="liu_ad_nav liu_active" data-view="overview">数据概览</button>
+      <button type="button" class="liu_ad_nav" data-view="flights">机票管理</button>
+      <button type="button" class="liu_ad_nav" data-view="hotels">酒店管理</button>
+      <button type="button" class="liu_ad_nav" data-view="orders">订单管理</button>
+    </nav>
+    <p class="liu_ad_side_tip">
+      提示：后台所有接口均需登录后携带 token 访问，<br>
+      未登录访问会被拦截并跳转登录页。<br>
+      演示账号：liu / 123456
+    </p>
+  </aside>
+
+  <main class="liu_ad_main">
+
+    <!-- 数据概览 -->
+    <section class="liu_ad_view liu_active" id="liu_ad_view_overview">
+      <h2>数据概览</h2>
+      <p class="liu_ad_sub">统计数据来自后台统计接口 /api/admin/overview，真实数据驱动</p>
+      <div class="liu_ad_cards">
+        <div class="liu_ad_card">
+          <div class="liu_ad_card_label">机票商品数</div>
+          <div class="liu_ad_card_value" id="liu_ad_stat_flights">--</div>
+        </div>
+        <div class="liu_ad_card liu_card_green">
+          <div class="liu_ad_card_label">酒店商品数</div>
+          <div class="liu_ad_card_value" id="liu_ad_stat_hotels">--</div>
+        </div>
+        <div class="liu_ad_card liu_card_orange">
+          <div class="liu_ad_card_label">订单总数</div>
+          <div class="liu_ad_card_value" id="liu_ad_stat_orders">--</div>
+        </div>
+        <div class="liu_ad_card liu_card_purple">
+          <div class="liu_ad_card_label">订单总金额（¥）</div>
+          <div class="liu_ad_card_value" id="liu_ad_stat_revenue">--</div>
+        </div>
+      </div>
+      <div class="liu_ad_card" style="margin-top:16px">
+        <div class="liu_ad_card_label">待出行订单</div>
+        <div class="liu_ad_card_value" id="liu_ad_stat_pending" style="font-size:22px">--</div>
+      </div>
+
+      <!-- 图表区（ECharts 本地引入，数据全部来自 /api/admin/overview 统计接口） -->
+      <div class="liu_ad_charts">
+        <div class="liu_ad_chart_card">
+          <h3>订单类型分布</h3>
+          <div class="liu_ad_chart" id="liu_ad_chart_types"></div>
+        </div>
+        <div class="liu_ad_chart_card">
+          <h3>各城市酒店数量与平均价格</h3>
+          <div class="liu_ad_chart" id="liu_ad_chart_cities"></div>
+        </div>
+      </div>
+      <div class="liu_ad_chart_card liu_ad_chart_wide">
+        <h3>近 7 天订单量趋势</h3>
+        <div class="liu_ad_chart" id="liu_ad_chart_trend"></div>
+      </div>
+    </section>
+
+    <!-- 三个实体管理视图（表格由 JS 渲染） -->
+    <section class="liu_ad_view" id="liu_ad_view_flights">
+      <h2>机票管理</h2>
+      <p class="liu_ad_sub">管理前台首页机票列表与订单内容</p>
+      <div class="liu_ad_toolbar">
+        <input type="search" class="liu_ad_search" id="liu_ad_search_flights" placeholder="搜索航班号 / 航司 / 出发到达城市">
+        <button type="button" class="liu_ad_btn" data-search="flights">搜索</button>
+        <button type="button" class="liu_ad_btn_ghost liu_ad_btn" data-reset="flights">重置</button>
+        <button type="button" class="liu_ad_btn liu_ad_btn_primary" data-add="flights">+ 新增机票</button>
+        <span class="liu_ad_toolbar_info" id="liu_ad_info_flights"></span>
+      </div>
+      <div class="liu_ad_table_wrap">
+        <table class="liu_ad_table">
+          <thead><tr id="liu_ad_thead_flights"></tr></thead>
+          <tbody id="liu_ad_tbody_flights"></tbody>
+        </table>
+      </div>
+      <div class="liu_ad_pager" id="liu_ad_pager_flights"></div>
+    </section>
+
+    <section class="liu_ad_view" id="liu_ad_view_hotels">
+      <h2>酒店管理</h2>
+      <p class="liu_ad_sub">管理前台酒店列表与详情内容</p>
+      <div class="liu_ad_toolbar">
+        <input type="search" class="liu_ad_search" id="liu_ad_search_hotels" placeholder="搜索酒店名 / 城市 / 地址">
+        <button type="button" class="liu_ad_btn" data-search="hotels">搜索</button>
+        <button type="button" class="liu_ad_btn_ghost liu_ad_btn" data-reset="hotels">重置</button>
+        <button type="button" class="liu_ad_btn liu_ad_btn_primary" data-add="hotels">+ 新增酒店</button>
+        <span class="liu_ad_toolbar_info" id="liu_ad_info_hotels"></span>
+      </div>
+      <div class="liu_ad_table_wrap">
+        <table class="liu_ad_table">
+          <thead><tr id="liu_ad_thead_hotels"></tr></thead>
+          <tbody id="liu_ad_tbody_hotels"></tbody>
+        </table>
+      </div>
+      <div class="liu_ad_pager" id="liu_ad_pager_hotels"></div>
+    </section>
+
+    <section class="liu_ad_view" id="liu_ad_view_orders">
+      <h2>订单管理</h2>
+      <p class="liu_ad_sub">管理前台「我的行程」中的订单数据</p>
+      <div class="liu_ad_toolbar">
+        <input type="search" class="liu_ad_search" id="liu_ad_search_orders" placeholder="搜索订单号 / 标题 / 联系人 / 状态">
+        <button type="button" class="liu_ad_btn" data-search="orders">搜索</button>
+        <button type="button" class="liu_ad_btn_ghost liu_ad_btn" data-reset="orders">重置</button>
+        <button type="button" class="liu_ad_btn liu_ad_btn_primary" data-add="orders">+ 新增订单</button>
+        <span class="liu_ad_toolbar_info" id="liu_ad_info_orders"></span>
+      </div>
+      <div class="liu_ad_table_wrap">
+        <table class="liu_ad_table">
+          <thead><tr id="liu_ad_thead_orders"></tr></thead>
+          <tbody id="liu_ad_tbody_orders"></tbody>
+        </table>
+      </div>
+      <div class="liu_ad_pager" id="liu_ad_pager_orders"></div>
+    </section>
+
+  </main>
+
+  <!-- 新增 / 编辑弹窗 -->
+  <div class="liu_ad_mask" id="liu_ad_mask">
+    <div class="liu_ad_modal">
+      <h3 id="liu_ad_modal_title">新增</h3>
+      <form id="liu_ad_form" autocomplete="off"></form>
+      <div class="liu_ad_modal_foot">
+        <button type="button" class="liu_ad_btn liu_ad_btn_ghost" id="liu_ad_cancel">取消</button>
+        <button type="button" class="liu_ad_btn" id="liu_ad_save">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="liu_ad_toast" id="liu_ad_toast"></div>
+</div>
+
+<script src="js/echarts.min.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

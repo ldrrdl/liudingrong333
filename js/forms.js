@@ -266,6 +266,87 @@
     var help = document.getElementById('liu_login_help');
     if (help) help.addEventListener('click', function () { toast('如遇登录问题，请联系在线客服'); });
 
+    /* ---------------- 账号密码登录 / 注册（真实后端接口） ---------------- */
+    var accUser = document.getElementById('liu_acc_user');
+    var accPass = document.getElementById('liu_acc_pass');
+    var accLogin = document.getElementById('liu_acc_login');
+    var accRegister = document.getElementById('liu_acc_register');
+
+    /* 登录成功后按 ?redirect= 参数跳转（如后台 admin.html），默认回到个人中心 */
+    function loginRedirect() {
+      var target = new URLSearchParams(location.search).get('redirect');
+      window.location.href = target ? decodeURIComponent(target) : 'user.html';
+    }
+
+    function accountRequest(path, body, doneText) {
+      return fetch(path, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      }).then(function (response) { return response.json(); }).then(function (result) {
+        if (result.code !== 0) { toast(result.msg || '操作失败'); return null; }
+        toast(doneText);
+        return result.data;
+      }).catch(function () {
+        toast('连接不上服务，请先启动 node server.js');
+        return null;
+      });
+    }
+
+    function validAccount() {
+      var username = accUser ? accUser.value.trim() : '';
+      var password = accPass ? accPass.value : '';
+      if (!/^[A-Za-z0-9_]{3,20}$/.test(username)) { toast('用户名需为 3-20 位字母、数字或下划线'); return null; }
+      if (password.length < 6) { toast('密码长度不能少于 6 位'); return null; }
+      return { username: username, password: password };
+    }
+
+    if (accLogin) {
+      accLogin.addEventListener('click', function () {
+        var account = validAccount();
+        if (!account) return;
+        accLogin.disabled = true;
+        accountRequest('/api/user/login', account, '登录成功').then(function (data) {
+          accLogin.disabled = false;
+          if (!data) return;
+          try {
+            localStorage.setItem('liu_token', data.token);          // 登录态保持：保存 token
+            localStorage.setItem('liu_user', JSON.stringify(data.user));
+          } catch (error) { /* 隐私模式下忽略 */ }
+          loginRedirect();
+        });
+      });
+    }
+
+    if (accRegister) {
+      accRegister.addEventListener('click', function () {
+        var account = validAccount();
+        if (!account) return;
+        accRegister.disabled = true;
+        accountRequest('/api/user/register', account, '注册成功，已自动登录').then(function (data) {
+          accRegister.disabled = false;
+          if (!data) return;
+          /* 注册即登录：注册接口返回后自动获取 token */
+          accountRequest('/api/user/login', account, '登录成功').then(function (loginData) {
+            if (!loginData) return;
+            try {
+              localStorage.setItem('liu_token', loginData.token);
+              localStorage.setItem('liu_user', JSON.stringify(loginData.user));
+            } catch (error) { /* 隐私模式下忽略 */ }
+            loginRedirect();
+          });
+        });
+      });
+    }
+
+    /* 账号输入框回车直接登录 */
+    if (accPass) {
+      accPass.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' && accLogin) accLogin.click();
+      });
+    }
+
+
     /* ---------------- 发笔记 ---------------- */
     var noteTitle = document.getElementById('liu_note_title');
     var noteContent = document.getElementById('liu_note_content');

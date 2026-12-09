@@ -28,6 +28,23 @@
     <button type="button" class="liu_third_item liu_third_alipay" data-name="支付宝" aria-label="支付宝登录"><svg viewBox="0 0 40 40" aria-hidden="true"><text x="20" y="25" text-anchor="middle" font-size="23" font-weight="700" fill="#ffffff" font-family="PingFang SC, Microsoft YaHei, sans-serif">支</text><path d="M5.5 26.5c7.5 5.5 19 4.5 27-3" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/></svg></button>
     <button type="button" class="liu_third_item liu_third_apple" data-name="Apple" aria-label="Apple 登录"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.2 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.7-1.9-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.3-.9-1.7 0-3.2 1-4.1 2.5-1.7 3-.4 7.5 1.2 9.9.8 1.2 1.8 2.5 3.1 2.4 1.2-.1 1.7-.8 3.2-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.1-.8-2.1-4Z"/><path d="M14.1 5.2c.7-.8 1.1-2 1-3.2-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3.1 1.1.1 2.2-.6 2.9-1.4Z"/></svg></button>
   </div>
+
+  <!-- 账号密码登录 / 注册（调用真实后端接口，支持后台管理登录） -->
+  <section class="liu_account_card">
+    <h2>账号密码登录</h2>
+    <div class="liu_account_row">
+      <input type="text" id="liu_acc_user" maxlength="20" placeholder="用户名（3-20位字母/数字/下划线）">
+    </div>
+    <div class="liu_account_row">
+      <input type="password" id="liu_acc_pass" placeholder="密码（不少于6位）">
+    </div>
+    <div class="liu_account_btns">
+      <button type="button" class="liu_acc_login" id="liu_acc_login">登 录</button>
+      <button type="button" class="liu_acc_register" id="liu_acc_register">注册新账号</button>
+    </div>
+    <p class="liu_account_hint">演示管理员账号：liu / 123456，登录后可进入 <a href="admin.html">后台管理</a></p>
+  </section>
+
   <label class="liu_agreement"><input type="checkbox" id="liu_agree"><span class="liu_agreement_text"><span class="liu_agree_l1">已阅读并同意<a href="#">《用户服务协议》</a>、<a href="#">《隐私政策》</a>及</span><span class="liu_agree_l2"><a href="#">《内容平台协议》</a></span></span></label>
 </section>
   </main>

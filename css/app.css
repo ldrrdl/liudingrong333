@@ -1553,3 +1553,34 @@ body.liu_guide_open .liu_world_fab_wrap { display: flex; }
 }
 .liu_app .liu_custom_form + .liu_full_footer .liu_big_submit { height: 42px; font-size: 14px; }
 .liu_app.liu_app_full { padding-bottom: 0; }
+
+/* 账号密码登录卡片（login.html，对接 /api/user/login 与 /api/user/register） */
+.liu_account_card {
+  margin: 14px 15px 24px;
+  padding: 16px 14px;
+  background: #f7faff;
+  border: 1px solid #dfe9f7;
+  border-radius: 14px;
+}
+.liu_account_card h2 { font-size: 15px; color: #26334d; margin-bottom: 12px; }
+.liu_account_row { margin-bottom: 10px; }
+.liu_account_row input {
+  width: 100%; height: 42px; padding: 0 12px;
+  border: 1px solid #dfe5eb; border-radius: 10px;
+  background: #ffffff; font-size: 14px; color: #26334d;
+  transition: border-color 0.25s ease;
+}
+.liu_account_row input:focus { border-color: #1677ff; }
+.liu_account_btns { display: flex; gap: 10px; margin-top: 4px; }
+.liu_account_btns button {
+  flex: 1; height: 42px; border: none; border-radius: 10px;
+  font-size: 15px; font-weight: 600; transition: all 0.25s ease;
+}
+.liu_acc_login { background: #1677ff; color: #ffffff; }
+.liu_acc_login:hover { background: #0e5fd8; }
+.liu_acc_login:disabled { opacity: 0.6; }
+.liu_acc_register { background: #ffffff; color: #1677ff; border: 1px solid #1677ff !important; }
+.liu_acc_register:hover { background: #f0f5ff; }
+.liu_acc_register:disabled { opacity: 0.6; }
+.liu_account_hint { margin-top: 10px; font-size: 12px; color: #8a97ad; line-height: 1.6; }
+.liu_account_hint a { color: #1677ff; text-decoration: none; font-weight: 600; }

@@ -1,0 +1,328 @@
+/**
+ * 去哪儿旅行网页仿制项目 - 后台管理模块（账号认证 + 三实体后台 CRUD）
+ * 作者：刘丁荣  学号：24002120516  时间：2026-12-09
+ *
+ * 提供：
+ *   1. 账号体系：POST /api/user/login（登录返回 token）、POST /api/user/register（注册）
+ *              POST /api/user/logout（退出）、GET /api/user/me（登录态校验）
+ *   2. 后台接口（全部需要 Authorization: Bearer <token>，未登录返回 401）：
+ *              GET    /api/admin/overview            仪表盘统计数据
+ *              GET    /api/admin/:entity             分页列表（page/size/kw 搜索）
+ *              POST   /api/admin/:entity             新增
+ *              PUT    /api/admin/:entity/:id         修改
+ *              DELETE /api/admin/:entity/:id         删除
+ *   3. 三个实体：flights（机票）、hotels（酒店）、orders（订单），覆盖前台列表与详情内容
+ *
+ * 响应统一为 { code, msg, data }；密码使用 sha256 加盐加密存储；token 持久化于 data/tokens.json。
+ */
+const crypto = require('crypto');
+
+const SALT = 'liu_salt_2026';                    // 密码加盐
+const TOKEN_TTL = 7 * 24 * 60 * 60 * 1000;       // token 有效期：7 天
+
+/* 三实体的字段配置：搜索字段、可写字段白名单、数值字段、主键前缀 */
+const ENTITIES = {
+  flights: {
+    file: 'flights.json',
+    idPrefix: 'f',
+    searchFields: ['code', 'airline', 'from', 'to', 'plane', 'tag'],
+    fields: ['code', 'airline', 'from', 'to', 'depart', 'arrive', 'duration', 'price', 'original', 'plane', 'tag', 'seats'],
+    numberFields: ['price', 'original', 'seats']
+  },
+  hotels: {
+    file: 'hotels.json',
+    idPrefix: 'h',
+    searchFields: ['name', 'city', 'address', 'desc'],
+    fields: ['name', 'city', 'image', 'star', 'price', 'score', 'comments', 'tags', 'address', 'desc'],
+    numberFields: ['star', 'price', 'score', 'comments']
+  },
+  orders: {
+    file: 'orders.json',
+    idPrefix: 'Q',
+    searchFields: ['id', 'type', 'title', 'contact', 'phone', 'status'],
+    fields: ['type', 'title', 'date', 'count', 'price', 'status', 'contact', 'phone'],
+    numberFields: ['count', 'price']
+  }
+};
+
+let deps = null; // 由 server.js 注入 readJson / writeJson / sendJson / readBody
+
+function hashPassword(password) {
+  return crypto.createHash('sha256').update(SALT + String(password)).digest('hex');
+}
+
+/* 首次启动时初始化管理员账号（用户名 liu / 密码 123456，密码加密存储） */
+function ensureSeed() {
+  try {
+    deps.readJson('users.json');
+  } catch (error) {
+    deps.writeJson('users.json', [{
+      id: 'u1',
+      username: 'liu',
+      password: hashPassword('123456'),
+      name: '刘丁荣',
+      role: 'admin',
+      createdAt: '2026-11-01'
+    }]);
+    console.log('已初始化后台管理员账号：liu / 123456');
+  }
+}
+
+function loadUsers() {
+  return deps.readJson('users.json');
+}
+
+function loadTokens() {
+  try { return deps.readJson('tokens.json'); } catch (error) { return {}; }
+}
+
+function saveTokens(tokens) {
+  const now = Date.now();
+  Object.keys(tokens).forEach((token) => {
+    if (!tokens[token] || tokens[token].expires < now) delete tokens[token];
+  });
+  deps.writeJson('tokens.json', tokens);
+}
+
+/* 从请求头 Authorization: Bearer xxx 或查询参数 ?token= 中解析 token */
+function parseToken(req, url) {
+  const header = req.headers['authorization'] || '';
+  if (header.indexOf('Bearer ') === 0) return header.slice(7).trim();
+  return url.searchParams.get('token') || '';
+}
+
+/* 根据 token 取当前登录用户；无效/过期返回 null */
+function getUserByToken(token) {
+  if (!token) return null;
+  const tokens = loadTokens();
+  const record = tokens[token];
+  if (!record || record.expires < Date.now()) return null;
+  const user = loadUsers().find((item) => item.username === record.username);
+  return user || null;
+}
+
+/* 统一响应封装（始终返回 Promise，避免调用链上出现 undefined） */
+function reply(res, status, code, msg, data) {
+  deps.sendJson(res, status, { code: code, msg: msg, data: data === undefined ? null : data });
+  return Promise.resolve(true);
+}
+
+function publicUser(user) {
+  return { username: user.username, name: user.name, role: user.role || 'user' };
+}
+
+/* ---------------- 认证接口 ---------------- */
+function handleAuthApi(req, res, pathname, method, url) {
+  if (pathname === '/api/user/register' && method === 'POST') {
+    return deps.readBody(req).then((body) => {
+      const username = String(body.username || '').trim();
+      const password = String(body.password || '');
+      const name = String(body.name || '').trim() || username;
+      const phone = String(body.phone || '').trim();
+      if (!/^[A-Za-z0-9_]{3,20}$/.test(username)) return reply(res, 200, 1, '用户名需为 3-20 位字母、数字或下划线');
+      if (password.length < 6) return reply(res, 200, 1, '密码长度不能少于 6 位');
+      if (phone && !/^1\d{10}$/.test(phone)) return reply(res, 200, 1, '手机号格式不正确');
+      const users = loadUsers();
+      if (users.some((item) => item.username === username)) return reply(res, 200, 1, '用户名已存在，请直接登录');
+      const user = {
+        id: 'u' + Date.now().toString().slice(-8),
+        username: username,
+        password: hashPassword(password),   // 密码加密存储，不保存明文
+        name: name,
+        phone: phone,
+        role: 'user',
+        createdAt: new Date().toISOString().slice(0, 10)
+      };
+      users.push(user);
+      deps.writeJson('users.json', users);
+      return reply(res, 200, 0, 'ok', publicUser(user));
+    });
+  }
+
+  if (pathname === '/api/user/login' && method === 'POST') {
+    return deps.readBody(req).then((body) => {
+      const username = String(body.username || '').trim();
+      const password = String(body.password || '');
+      const user = loadUsers().find((item) => item.username === username);
+      if (!user || user.password !== hashPassword(password)) return reply(res, 200, 1, '用户名或密码错误');
+      const token = crypto.randomBytes(24).toString('hex');
+      const tokens = loadTokens();
+      tokens[token] = { username: username, expires: Date.now() + TOKEN_TTL };
+      saveTokens(tokens);
+      return reply(res, 200, 0, 'ok', { token: token, user: publicUser(user) });
+    });
+  }
+
+  if (pathname === '/api/user/logout' && method === 'POST') {
+    const token = parseToken(req, url);
+    const tokens = loadTokens();
+    if (tokens[token]) { delete tokens[token]; saveTokens(tokens); }
+    return reply(res, 200, 0, '已退出登录');
+  }
+
+  if (pathname === '/api/user/me' && method === 'GET') {
+    const user = getUserByToken(parseToken(req, url));
+    if (!user) return reply(res, 401, 401, '未登录或登录已过期');
+    return reply(res, 200, 0, 'ok', publicUser(user));
+  }
+
+  return Promise.resolve(false);
+}
+
+/* ---------------- 后台管理接口（需登录） ---------------- */
+function checkAdminAuth(req, res, url) {
+  const user = getUserByToken(parseToken(req, url));
+  if (!user) {
+    reply(res, 401, 401, '未登录或登录已过期，请先登录');
+    return null;
+  }
+  return user;
+}
+
+/* 数值字段转换 */
+function normalize(entityName, body) {
+  const config = ENTITIES[entityName];
+  const item = {};
+  config.fields.forEach((field) => {
+    if (body[field] === undefined || body[field] === null || body[field] === '') return;
+    if (config.numberFields.indexOf(field) >= 0) {
+      item[field] = Number(body[field]) || 0;
+    } else if (field === 'tags') {
+      // 标签支持 "a,b,c" 字符串或数组，统一存为数组
+      item[field] = Array.isArray(body[field]) ? body[field] : String(body[field]).split(/[,，、/\s]+/).filter(Boolean);
+    } else {
+      item[field] = String(body[field]).trim();
+    }
+  });
+  return item;
+}
+
+function handleAdminApi(req, res, pathname, method, url) {
+  // 仪表盘统计数据（真实数据驱动：统计卡片 + 三张图表的数据）
+  if (pathname === '/api/admin/overview' && method === 'GET') {
+    if (!checkAdminAuth(req, res, url)) return Promise.resolve(true);
+    const flights = deps.readJson('flights.json');
+    const hotels = deps.readJson('hotels.json');
+    const orders = deps.readJson('orders.json');
+    const revenue = orders.reduce((sum, item) => sum + (Number(item.price) || 0), 0);
+    const pending = orders.filter((item) => item.status === '待出行').length;
+
+    // 图表一：订单类型分布（饼图）
+    const typeCount = {};
+    orders.forEach((item) => { typeCount[item.type] = (typeCount[item.type] || 0) + 1; });
+    const orderTypes = Object.keys(typeCount).map((name) => ({ name: name, value: typeCount[name] }));
+
+    // 图表二：各城市酒店数量与平均价格（柱状 + 折线）
+    const cityMap = {};
+    hotels.forEach((item) => {
+      if (!cityMap[item.city]) cityMap[item.city] = { count: 0, priceSum: 0 };
+      cityMap[item.city].count += 1;
+      cityMap[item.city].priceSum += Number(item.price) || 0;
+    });
+    const hotelCities = Object.keys(cityMap).map((city) => ({
+      city: city,
+      count: cityMap[city].count,
+      avgPrice: Math.round(cityMap[city].priceSum / cityMap[city].count)
+    }));
+
+    // 图表三：近 7 天订单数量（折线，按订单日期统计）
+    const dayMap = {};
+    for (let i = 6; i >= 0; i--) {
+      const day = new Date(Date.now() - i * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+      dayMap[day] = 0;
+    }
+    orders.forEach((item) => {
+      if (dayMap[item.date] !== undefined) dayMap[item.date] += 1;
+    });
+    const recentDays = Object.keys(dayMap).map((day) => ({
+      date: day.slice(5).replace('-', '/'),
+      count: dayMap[day]
+    }));
+
+    return Promise.resolve(deps.sendJson(res, 200, {
+      code: 0, msg: 'ok',
+      data: {
+        flights: flights.length,
+        hotels: hotels.length,
+        orders: orders.length,
+        revenue: revenue,
+        pending: pending,
+        orderTypes: orderTypes,
+        hotelCities: hotelCities,
+        recentDays: recentDays
+      }
+    }));
+  }
+
+  // /api/admin/:entity 及 /api/admin/:entity/:id
+  const match = pathname.match(/^\/api\/admin\/(flights|hotels|orders)(?:\/([^/]+))?$/);
+  if (!match) return Promise.resolve(false);
+  if (!checkAdminAuth(req, res, url)) return Promise.resolve(true);
+
+  const entityName = match[1];
+  const config = ENTITIES[entityName];
+  const targetId = match[2] ? decodeURIComponent(match[2]) : '';
+
+  // 后台列表：分页 + 关键词搜索
+  if (method === 'GET') {
+    const all = deps.readJson(config.file);
+    const kw = (url.searchParams.get('kw') || '').trim().toLowerCase();
+    const page = Math.max(1, parseInt(url.searchParams.get('page'), 10) || 1);
+    const size = Math.min(50, Math.max(1, parseInt(url.searchParams.get('size'), 10) || 8));
+    const filtered = kw
+      ? all.filter((item) => config.searchFields.some((field) => String(item[field] || '').toLowerCase().indexOf(kw) >= 0))
+      : all;
+    const total = filtered.length;
+    const pages = Math.max(1, Math.ceil(total / size));
+    const start = (page - 1) * size;
+    return Promise.resolve(deps.sendJson(res, 200, {
+      code: 0, msg: 'ok',
+      data: { list: filtered.slice(start, start + size), total: total, page: page, size: size, pages: pages }
+    }));
+  }
+
+  // 新增
+  if (method === 'POST') {
+    return deps.readBody(req).then((body) => {
+      const item = normalize(entityName, body);
+      const required = entityName === 'flights' ? 'code' : entityName === 'hotels' ? 'name' : 'title';
+      if (!item[required]) return reply(res, 200, 1, (entityName === 'flights' ? '航班号' : entityName === 'hotels' ? '酒店名称' : '订单标题') + '不能为空');
+      const all = deps.readJson(config.file);
+      item.id = config.idPrefix + Date.now().toString().slice(-9);
+      all.unshift(item);
+      deps.writeJson(config.file, all);
+      return reply(res, 200, 0, '新增成功', item);
+    });
+  }
+
+  // 修改 / 删除
+  const all = deps.readJson(config.file);
+  const index = all.findIndex((item) => String(item.id) === targetId);
+  if (index < 0) return Promise.resolve(reply(res, 200, 1, '数据不存在：' + targetId));
+
+  if (method === 'PUT') {
+    return deps.readBody(req).then((body) => {
+      const changes = normalize(entityName, body);
+      all[index] = Object.assign({}, all[index], changes);
+      deps.writeJson(config.file, all);
+      return reply(res, 200, 0, '修改成功', all[index]);
+    });
+  }
+  if (method === 'DELETE') {
+    const removed = all.splice(index, 1)[0];
+    deps.writeJson(config.file, all);
+    return reply(res, 200, 0, '删除成功', removed);
+  }
+
+  return Promise.resolve(false);
+}
+
+/* 模块入口：由 server.js 注入依赖 */
+module.exports = function initAdminModule(helpers) {
+  deps = helpers;
+  ensureSeed();
+  return {
+    handleAuthApi: handleAuthApi,
+    handleAdminApi: handleAdminApi
+  };
+};
