@@ -18,9 +18,7 @@
 
 ```
 ├── *.html                 页面（10+ 个，均含页头/主体/页脚结构）
-├── css/style.css          公共基础样式（所有页面必须引用）
-├── css/app.css            移动端页面样式
-├── css/admin.css          后台管理样式
+├── css/liudingrong.css    全站唯一外部样式表（姓名全拼命名；基础样式+移动端页面+后台管理合并，所有页面仅引用这一个文件）
 ├── js/fallback-data.js    离线兜底数据
 ├── js/api.js              接口封装
 ├── js/common.js           公共交互（导航高亮、登录态显示、返回顶部等）
@@ -46,7 +44,7 @@
 1. **文件头注释**：每个源文件首行注释注明 `姓名：刘丁荣　学号：24002120516　时间：YYYY-MM-DD`，新文件必带，改动旧文件时更新时间。
 2. **命名前缀**：函数、变量、CSS 类、DOM id 一律以姓名拼音 `liu` 开头（如 `liuToggleFavorite`、`liu_acc_login`、`.liu_ad_card`）；AI 生成代码时若发现无前缀命名必须改正。
 3. **注释语言**：中文注释，复杂逻辑（multipart 解析、分词检索、PDF 兜底提取）必须有实现说明注释。
-4. **CSS**：所有页面引用同一个外部 CSS 体系（style.css + app.css），禁止内联样式块和 `style` 属性堆砌（动态定位等必要场景除外）。
+4. **CSS**：所有页面引用**同一个**外部 CSS 文件 `css/liudingrong.css`（姓名全拼命名），禁止新建第二个全局样式表、禁止内联样式块和 `style` 属性堆砌（动态定位等必要场景除外）。
 5. **禁止事项**：
    - 禁止任何 CDN / 外链资源（JS 库、字体、图片全部本地化；iconfont 图标用本地 `js/iconfont.js` Symbol 方式引入，`<use href="#icon-xxx">` 引用，底部导航 5 个图标已是 iconfont 自定义图标）；
    - 禁止在前端代码出现 API Key（密钥只在服务端 `.env`，已 gitignore）；
