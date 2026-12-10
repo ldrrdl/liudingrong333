@@ -74,35 +74,36 @@ function handleApi(req, res, url) {
         if (handled3) return;
         if (res.writableEnded) return;
 
+  // 以下旧接口统一响应格式：{code:0, msg:'ok', data:...}（与搜索/认证/后台/AI 接口一致）
   // 接口一：首页聚合数据
   if (pathname === '/api/home' && method === 'GET') {
-    return sendJson(res, 200, readJson('home.json'));
+    return sendJson(res, 200, { code: 0, msg: 'ok', data: readJson('home.json') });
   }
   // 接口二：机票列表
   if (pathname === '/api/flights' && method === 'GET') {
-    return sendJson(res, 200, readJson('flights.json'));
+    return sendJson(res, 200, { code: 0, msg: 'ok', data: readJson('flights.json') });
   }
   // 接口三：酒店列表
   if (pathname === '/api/hotels' && method === 'GET') {
-    return sendJson(res, 200, readJson('hotels.json'));
+    return sendJson(res, 200, { code: 0, msg: 'ok', data: readJson('hotels.json') });
   }
   // 接口四：火车票列表
   if (pathname === '/api/trains' && method === 'GET') {
-    return sendJson(res, 200, readJson('trains.json'));
+    return sendJson(res, 200, { code: 0, msg: 'ok', data: readJson('trains.json') });
   }
   // 接口五：门票玩乐列表
   if (pathname === '/api/tickets' && method === 'GET') {
-    return sendJson(res, 200, readJson('tickets.json'));
+    return sendJson(res, 200, { code: 0, msg: 'ok', data: readJson('tickets.json') });
   }
   // 接口六：内容详情，支持 ?id= 与 ?type=
   if (pathname === '/api/detail' && method === 'GET') {
     const details = readJson('detail.json');
     const id = url.searchParams.get('id');
     const type = url.searchParams.get('type');
-    if (id && details[id]) return sendJson(res, 200, details[id]);
-    if (id) return sendJson(res, 404, { error: '未找到对应的内容详情' });
-    if (type) return sendJson(res, 200, Object.values(details).filter((item) => item.type === type));
-    return sendJson(res, 200, details);
+    if (id && details[id]) return sendJson(res, 200, { code: 0, msg: 'ok', data: details[id] });
+    if (id) return sendJson(res, 404, { code: 1, msg: '未找到对应的内容详情', data: null });
+    if (type) return sendJson(res, 200, { code: 0, msg: 'ok', data: Object.values(details).filter((item) => item.type === type) });
+    return sendJson(res, 200, { code: 0, msg: 'ok', data: details });
   }
   // 接口十：全站搜索（跨机票/酒店/门票/火车票的统一模糊检索）
   // 用法：GET /api/search?kw=三亚 ；关键词为空时返回 code=1
@@ -124,7 +125,7 @@ function handleApi(req, res, url) {
   // 接口七：订单列表 / 新增订单
   if (pathname === '/api/orders') {
     const orders = readJson('orders.json');
-    if (method === 'GET') return sendJson(res, 200, orders);
+    if (method === 'GET') return sendJson(res, 200, { code: 0, msg: 'ok', data: orders });
     if (method === 'POST') {
       return readBody(req).then((body) => {
         const order = {
@@ -140,7 +141,7 @@ function handleApi(req, res, url) {
         };
         orders.unshift(order);
         writeJson('orders.json', orders);
-        return sendJson(res, 201, order);
+        return sendJson(res, 201, { code: 0, msg: 'ok', data: order });
       });
     }
   }
@@ -149,33 +150,33 @@ function handleApi(req, res, url) {
     const id = decodeURIComponent(pathname.replace('/api/orders/', ''));
     const orders = readJson('orders.json');
     const index = orders.findIndex((item) => item.id === id);
-    if (index < 0) return sendJson(res, 404, { error: '订单不存在' });
+    if (index < 0) return sendJson(res, 404, { code: 1, msg: '订单不存在', data: null });
     if (method === 'PATCH') {
       return readBody(req).then((body) => {
         orders[index] = Object.assign({}, orders[index], body);
         writeJson('orders.json', orders);
-        return sendJson(res, 200, orders[index]);
+        return sendJson(res, 200, { code: 0, msg: 'ok', data: orders[index] });
       });
     }
     if (method === 'DELETE') {
       const removed = orders.splice(index, 1)[0];
       writeJson('orders.json', orders);
-      return sendJson(res, 200, removed);
+      return sendJson(res, 200, { code: 0, msg: 'ok', data: removed });
     }
   }
   // 接口九：用户资料读取 / 更新
   if (pathname === '/api/user') {
     const user = readJson('user.json');
-    if (method === 'GET') return sendJson(res, 200, user);
+    if (method === 'GET') return sendJson(res, 200, { code: 0, msg: 'ok', data: user });
     if (method === 'PATCH') {
       return readBody(req).then((body) => {
         const updated = Object.assign({}, user, body);
         writeJson('user.json', updated);
-        return sendJson(res, 200, updated);
+        return sendJson(res, 200, { code: 0, msg: 'ok', data: updated });
       });
     }
   }
-  return sendJson(res, 404, { error: '接口不存在：' + pathname });
+  return sendJson(res, 404, { code: 1, msg: '接口不存在：' + pathname, data: null });
         });
       });
   });

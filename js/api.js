@@ -26,7 +26,13 @@
     try {
       const response = await fetch(url, options);
       if (!response.ok) throw new Error('HTTP ' + response.status);
-      return await response.json();
+      const result = await response.json();
+      /* 统一响应格式：{code, msg, data}，code=0 时解包返回 data；非该格式原样返回（兼容兜底数据） */
+      if (result && typeof result === 'object' && 'code' in result && 'msg' in result) {
+        if (result.code !== 0) throw new Error(result.msg || '请求失败');
+        return result.data;
+      }
+      return result;
     } catch (error) {
       return fallbackRequest(url, options);
     }

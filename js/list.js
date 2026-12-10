@@ -58,7 +58,9 @@
   function liuLoad() {
     var conf = LIU_TABS[liuTab];
     liuBody.innerHTML = '<div class="liu_detail_loading">加载中…</div>';
-    fetch(conf.api).then(function (response) { return response.json(); }).then(function (list) {
+    fetch(conf.api).then(function (response) { return response.json(); }).then(function (result) {
+      /* 统一响应格式：{code, msg, data}，取 data 渲染 */
+      var list = (result && result.code === 0 && result.data) ? result.data : [];
       liuRender(Array.isArray(list) ? list : [], conf);
     }).catch(function () {
       liuBody.innerHTML = '<div class="liu_detail_loading">加载失败，请先启动 node server.js</div>';

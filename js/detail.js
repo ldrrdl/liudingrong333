@@ -23,8 +23,10 @@
   function liuLoadFallback() {
     var listFile = liuType === '机票' ? '/api/flights' : (liuType === '火车票' ? '/api/trains' : null);
     if (!listFile) return Promise.reject(new Error('未找到详情'));
-    return fetch(listFile).then(function (r) { return r.json(); }).then(function (list) {
-      var item = (Array.isArray(list) ? list : []).filter(function (i) { return i.id === liuId; })[0];
+    return fetch(listFile).then(function (r) { return r.json(); }).then(function (result) {
+      /* 统一响应格式：{code, msg, data}，取 data 数组按 id 查找 */
+      var list = (result && result.code === 0 && Array.isArray(result.data)) ? result.data : [];
+      var item = list.filter(function (i) { return i.id === liuId; })[0];
       if (!item) throw new Error('未找到详情');
       return {
         id: item.id,
@@ -60,7 +62,12 @@
     }
     fetch('/api/detail?id=' + encodeURIComponent(liuId))
       .then(function (r) { return r.ok && r.status !== 404 ? r.json() : Promise.reject(new Error('fallback')); })
-      .then(function (d) { if (d && d.id) return d; throw new Error('fallback'); })
+      .then(function (result) {
+        /* 统一响应格式：{code, msg, data}；code!==0（未找到）走列表回退 */
+        var d = (result && result.code === 0) ? result.data : null;
+        if (d && d.id) return d;
+        throw new Error('fallback');
+      })
       .catch(function () { return liuLoadFallback(); })
       .then(function (d) { liuRender(d); })
       .catch(function () {
@@ -86,7 +93,9 @@
           contact: '刘丁荣',
           phone: '138****5166'
         })
-      }).then(function (r) { return r.json(); }).then(function (order) {
+      }).then(function (r) { return r.json(); }).then(function (result) {
+        /* 统一响应格式：{code, msg, data}，data 为新订单对象 */
+        var order = (result && result.code === 0) ? result.data : null;
         common.toast(order && order.id ? '下单成功，已加入我的行程' : '下单失败，请重试');
         setTimeout(function () { window.location.href = 'trip.html'; }, 800);
       }).catch(function () { common.toast('连接不上服务，请先启动 node server.js'); });
