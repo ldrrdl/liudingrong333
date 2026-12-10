@@ -1167,6 +1167,9 @@ body.liu_guide_open .liu_world_fab_wrap { display: flex; }
 .liu_app .liu_tab_item.liu_active { color: #3ec8cc; font-weight: 600; }
 .liu_app .liu_tab_icon svg { width: 24px; height: 24px; }
 
+/* iconfont 自定义字体图标（本地 Symbol：js/iconfont.js，fill 型路径，需覆盖线条型默认样式） */
+.liu_tab_icon svg.liu_iconfont, svg.liu_iconfont { fill: currentColor; stroke: none; stroke-width: 0; }
+
 /* 第九轮补充：垂直位置精确对齐参考（白卡 154/324/420）+ 图标线条细化 */
 .liu_app .liu_mine_head { height: 57px; }
 .liu_app .liu_vip {

@@ -32,6 +32,7 @@
 ├── js/kk.js               AI 悬浮球客服组件
 ├── js/admin.js            后台管理前端逻辑
 ├── js/echarts.min.js      ECharts 本地库（禁止 CDN）
+├── js/iconfont.js         iconfont 自定义图标 Symbol 脚本（本地文件，禁止在线引用）
 ├── ai.js / admin.js       RAG 管道 / 认证与后台接口（Node 服务端模块）
 ├── server.js              HTTP 服务入口（静态文件 + 路由分发）
 ├── data/*.json            JSON 数据存储（users/tokens/flights/hotels/orders/kb 等）
@@ -47,7 +48,7 @@
 3. **注释语言**：中文注释，复杂逻辑（multipart 解析、分词检索、PDF 兜底提取）必须有实现说明注释。
 4. **CSS**：所有页面引用同一个外部 CSS 体系（style.css + app.css），禁止内联样式块和 `style` 属性堆砌（动态定位等必要场景除外）。
 5. **禁止事项**：
-   - 禁止任何 CDN / 外链资源（JS 库、字体、图片全部本地化，图标用内联 SVG 或图片文件）；
+   - 禁止任何 CDN / 外链资源（JS 库、字体、图片全部本地化；iconfont 图标用本地 `js/iconfont.js` Symbol 方式引入，`<use href="#icon-xxx">` 引用，底部导航 5 个图标已是 iconfont 自定义图标）；
    - 禁止在前端代码出现 API Key（密钥只在服务端 `.env`，已 gitignore）；
    - 禁止引入第三方框架/依赖包（pdf-parse 除外），保持原生实现。
 
