@@ -13,15 +13,15 @@
         if (homeInput.value === '附近的景点') homeInput.value = '';
       });
     }
-    // 首页搜索按钮：跳转到搜索结果页（通过 URL 传参 kw）
+    // 首页搜索按钮：按关键词跳转到看世界页（搜索结果页已移除，商品数据在后台管理维护）
     const homeSearch = document.getElementById('liu_home_search_btn');
     if (homeSearch) {
       homeSearch.addEventListener('click', function () {
         const keyword = homeInput ? homeInput.value.trim() : '';
         if (!keyword) { common.toast('请输入想搜索的景点或城市'); return; }
-        window.location.href = 'search.html?kw=' + encodeURIComponent(keyword);
+        window.location.href = 'world.html';
       });
-      // 输入框回车同样触发搜索跳转
+      // 输入框回车同样触发跳转
       homeInput.addEventListener('keydown', function (event) {
         if (event.key === 'Enter') homeSearch.click();
       });

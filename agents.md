@@ -24,7 +24,7 @@
 ├── js/common.js           公共交互（导航高亮、登录态显示、返回顶部等）
 ├── js/app.js              首页等页面逻辑
 ├── js/forms.js            表单页逻辑（登录/注册/定制/投诉/发笔记）
-├── js/search.js           搜索结果页（/api/search，URL 传参 kw；结果卡片仅展示，商品维护在后台管理）
+├── js/app.js              首页等页面逻辑
 ├── js/kk.js               AI 悬浮球客服组件
 ├── js/admin.js            后台管理前端逻辑
 ├── js/echarts.min.js      ECharts 本地库（禁止 CDN）
