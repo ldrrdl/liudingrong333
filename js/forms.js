@@ -274,10 +274,17 @@
     var accPass = document.getElementById('liu_acc_pass');
     var accLogin = document.getElementById('liu_acc_login');
 
-    /* 登录成功后按 ?redirect= 参数跳转（如后台 admin.html），默认回到个人中心 */
-    function loginRedirect() {
+    /* 登录成功后按角色分流：管理员只能进入后台管理页；普通用户按 ?redirect= 参数跳转
+       （redirect 指向 admin.html 时对普通用户无效），默认回到个人中心 */
+    function loginRedirect(data) {
+      var role = data && data.user ? data.user.role : 'user';
+      if (role === 'admin') { window.location.href = 'admin.html'; return; }
       var target = new URLSearchParams(location.search).get('redirect');
-      window.location.href = target ? decodeURIComponent(target) : 'user.html';
+      if (target && decodeURIComponent(target) !== 'admin.html') {
+        window.location.href = decodeURIComponent(target);
+        return;
+      }
+      window.location.href = 'user.html';
     }
 
     function accountRequest(path, body, doneText) {
@@ -320,7 +327,7 @@
           accLogin.disabled = false;
           if (!data) return;
           saveLoginState(data);
-          loginRedirect();
+          loginRedirect(data);
         });
       });
     }
@@ -383,7 +390,7 @@
             regCaptchaInput.value = '';
             if (!data) { loadCaptcha(); return; }   // 失败后刷新验证码（验证码一次性）
             saveLoginState(data);                    // 注册即登录，保持登录态
-            loginRedirect();
+            loginRedirect(data);
           });
         });
       }

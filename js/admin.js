@@ -467,6 +467,11 @@
     liuRequest('/api/user/me').then(function (result) {
       if (!result || result.blocked) return;
       if (result.code !== 0) return;
+      // 角色校验：普通用户不能进入后台管理页面，重定向回前台个人中心
+      if (result.data.role !== 'admin') {
+        window.location.replace('index.html');
+        return;
+      }
       document.getElementById('liu_ad_welcome').textContent = '欢迎，' + result.data.name + '（' + result.data.username + '）';
     });
 

@@ -83,6 +83,16 @@
   }
 
   function initGlobal() {
+    // 页面访问权限：管理员登录后只能停留在后台管理页面（admin.html），不能进入前台任何页面
+    try {
+      const session = JSON.parse(localStorage.getItem('liu_user') || 'null');
+      const page = location.pathname.split('/').pop() || 'index.html';
+      if (session && session.role === 'admin' && page !== 'admin.html') {
+        window.location.replace('admin.html');
+        return;   // 跳转后不再执行前台页面初始化
+      }
+    } catch (error) { /* 忽略损坏的本地数据 */ }
+
     const header = document.querySelector('.liu_header');
     const backTop = document.querySelector('.liu_back_top');
     function onScroll() {

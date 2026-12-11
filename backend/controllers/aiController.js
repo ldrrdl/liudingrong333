@@ -311,10 +311,36 @@ const SAMPLE_TEXT = [
   '订单问题请在出行后 30 天内提出，超期将无法受理退款申请。'
 ].join('\n');
 
+/* --------------------------- 管理员鉴权（知识库管理接口） --------------------------- */
+
+/* 从请求头解析 token 并校验管理员角色；无效/过期/非管理员返回 null */
+function getAdminFromReq(req) {
+  const header = req.headers['authorization'] || '';
+  const token = header.indexOf('Bearer ') === 0 ? header.slice(7).trim() : '';
+  if (!token) return null;
+  try {
+    const record = liuStore.readJson('tokens.json')[token];
+    if (!record || record.expires < Date.now()) return null;
+    const user = liuStore.readJson('users.json').find(function (item) { return item.username === record.username; });
+    return user && user.role === 'admin' ? user : null;
+  } catch (error) { return null; }
+}
+
+/* 知识库管理接口的 401 响应（与后台管理接口保持一致的未授权语义） */
+function denyKb(res) {
+  return res.writeHead(401, { 'Content-Type': 'application/json; charset=utf-8' })
+    .end(JSON.stringify({ code: 401, msg: '仅管理员可访问知识库管理接口', data: null }));
+}
+
 /* ------------------------------ 路由入口 ------------------------------ */
 
 async function handleAiApi(req, res, pathname, method) {
   try {
+    // 权限控制：知识库管理接口（上传/列表/示例/删除）仅管理员可用；AI 问答 /api/ai/chat 对所有用户公开
+    if (pathname.indexOf('/api/kb') === 0) {
+      if (!getAdminFromReq(req)) return denyKb(res);
+    }
+
     // 接口一：AI 问答（RAG 检索增强）
     if (pathname === '/api/ai/chat' && method === 'POST') {
       const body = JSON.parse((await readRawBody(req, 1024 * 1024)).toString('utf8') || '{}');

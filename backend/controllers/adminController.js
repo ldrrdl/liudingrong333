@@ -253,6 +253,11 @@ function checkAdminAuth(req, res, url) {
     reply(res, 401, 401, '未登录或登录已过期，请先登录');
     return null;
   }
+  // 角色校验：普通用户不能进入后台管理（接口层拦截，前端页面同步限制）
+  if (user.role !== 'admin') {
+    reply(res, 403, 403, '仅管理员可访问后台管理接口');
+    return null;
+  }
   return user;
 }
 
