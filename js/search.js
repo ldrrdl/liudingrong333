@@ -2,7 +2,7 @@
  * 搜索结果页逻辑（search.html）
  * 作者：刘丁荣 24002120516　时间：2026-12-09
  * 功能：读取 URL ?kw= 参数 → 调用统一搜索接口 /api/search → 按类型分组渲染结果；
- *       搜索历史写入 localStorage；点击结果跳转详情页 detail.html?id=xx&type=xx（URL 传参）。
+ *       搜索历史写入 localStorage；搜索结果卡片仅作展示（列表/详情页面已移除，商品数据在后台管理维护）。
  * 命名规范：函数与变量以姓名拼音 liu 开头。
  */
 (function () {
@@ -49,11 +49,6 @@
     });
   }
 
-  /* 跳转详情页：通过 URL 传参（?id= &type=） */
-  function liuGoDetail(id, type) {
-    window.location.href = 'detail.html?id=' + encodeURIComponent(id) + '&type=' + encodeURIComponent(type);
-  }
-
   /* 分组配置：标题 / 主标题字段 / 副标题字段 / 价格字段 */
   var LIU_GROUPS = [
     { key: 'hotels', label: '酒店住宿', type: '酒店', title: 'name', sub: 'city', price: 'price', unit: '起/晚', extra: 'score' },
@@ -85,9 +80,6 @@
       html += '</div>';
     });
     liuGroups.innerHTML = html;
-    Array.prototype.forEach.call(liuGroups.querySelectorAll('.liu_search_item'), function (card) {
-      card.addEventListener('click', function () { liuGoDetail(card.dataset.id, card.dataset.type); });
-    });
   }
 
   /* 执行搜索：更新 URL 参数并请求接口 */

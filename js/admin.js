@@ -1,13 +1,15 @@
 /**
  * 去哪儿旅行网页仿制项目 - 后台管理页面交互脚本
- * 作者：刘丁荣  学号：24002120516  时间：2026-12-09
+ * 作者：刘丁荣  学号：24002120516  时间：2026-12-11
  *
  * 功能：
  *   1. 登录态校验：页面加载时通过 GET /api/user/me 校验 token，未登录跳转 login.html
  *   2. 数据概览：调用 GET /api/admin/overview 渲染统计卡片
  *   3. 三实体（机票 flights / 酒店 hotels / 订单 orders）的分页列表、关键词搜索、
  *      新增、编辑、删除，统一调用 /api/admin/:entity 系列接口
- *   4. 所有请求自动携带 Authorization: Bearer <token>，遇到 401 统一拦截跳转登录页
+ *   4. AI 知识库管理（原 kb.html 页面功能整合）：文件上传解析、示例文档、列表与删除，
+ *      调用 /api/kb/upload|files|sample|files/:id 接口
+ *   5. 所有请求自动携带 Authorization: Bearer <token>，遇到 401 统一拦截跳转登录页
  */
 (function () {
   'use strict';
@@ -116,11 +118,11 @@
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
-  /* 统一请求封装：自动携带 token；401 统一拦截跳转登录页 */
+  /* 统一请求封装：自动携带 token；401 统一拦截跳转登录页；FormData 交给浏览器自动设置 multipart 头 */
   function liuRequest(url, options) {
     options = options || {};
     options.headers = { Authorization: 'Bearer ' + (localStorage.getItem(TOKEN_KEY) || '') };
-    if (options.body) {
+    if (options.body && !(options.body instanceof FormData)) {
       options.headers['Content-Type'] = 'application/json';
       options.body = JSON.stringify(options.body);
     }
@@ -356,6 +358,104 @@
     });
   }
 
+  /* ---------------- AI 知识库管理（原 kb.html 页面功能整合） ---------------- */
+
+  /* 按扩展名取图标 */
+  function liuKbExtIcon(name) {
+    if (/\.pdf$/i.test(name)) return '📕';
+    if (/\.md$/i.test(name)) return '📘';
+    return '📄';
+  }
+
+  /* 文件大小格式化 */
+  function liuKbFmtSize(size) {
+    return size >= 1024 * 1024 ? (size / 1024 / 1024).toFixed(1) + 'MB' : Math.max(1, Math.round(size / 1024)) + 'KB';
+  }
+
+  /* 加载知识库文件列表 */
+  function liuKbLoadList() {
+    var listEl = document.getElementById('liu_ad_kb_list');
+    liuRequest('/api/kb/files').then(function (result) {
+      if (!result || result.blocked || result.code !== 0) return;
+      console.log('[KB] 知识库列表：', result);
+      var files = result.data || [];
+      if (!files.length) {
+        listEl.innerHTML = '<div class="liu_ad_kb_empty">知识库还是空的，先上传一个文件试试吧～</div>';
+        return;
+      }
+      listEl.innerHTML = files.map(function (f) {
+        return '<div class="liu_ad_kb_item" data-id="' + liuEscape(f.id) + '">' +
+          '<span class="liu_ad_kb_item_icon">' + liuKbExtIcon(f.name) + '</span>' +
+          '<div class="liu_ad_kb_item_info"><b>' + liuEscape(f.name) + '</b>' +
+          '<small>' + liuKbFmtSize(f.size) + ' · 解析 ' + f.chars + ' 字 · ' + f.chunks + ' 个知识片段 · ' + liuEscape(f.uploadedAt) + '</small></div>' +
+          '<button type="button" class="liu_ad_kb_del">删除</button></div>';
+      }).join('');
+    });
+  }
+
+  /* 上传并解析知识库文件（multipart，字段名 file） */
+  function liuKbUpload(file) {
+    if (!file) return;
+    var statusEl = document.getElementById('liu_ad_kb_status');
+    statusEl.textContent = '正在上传并解析「' + file.name + '」…';
+    console.log('[KB] 开始上传：', file.name, file.size + 'B');
+    var form = new FormData();
+    form.append('file', file);
+    liuRequest('/api/kb/upload', { method: 'POST', body: form }).then(function (result) {
+      if (!result || result.blocked) return;
+      console.log('[KB] 上传结果：', result);
+      if (result.code === 0) {
+        statusEl.textContent = '✅ 解析成功：' + result.data.name + '（' + result.data.chars + ' 字 → ' + result.data.chunks + ' 个片段）';
+        liuToast('上传并解析成功');
+        liuKbLoadList();
+      } else {
+        statusEl.textContent = '❌ ' + (result.msg || '上传失败');
+      }
+    });
+  }
+
+  /* 知识库区块事件绑定（上传 / 拖拽 / 示例 / 刷新 / 删除） */
+  function liuBindKb() {
+    var fileInput = document.getElementById('liu_ad_kb_file');
+    var uploadBox = document.getElementById('liu_ad_kb_upload');
+    var listEl = document.getElementById('liu_ad_kb_list');
+
+    fileInput.addEventListener('change', function () {
+      liuKbUpload(fileInput.files[0]);
+      fileInput.value = '';
+    });
+    uploadBox.addEventListener('dragover', function (e) { e.preventDefault(); uploadBox.classList.add('liu_drag'); });
+    uploadBox.addEventListener('dragleave', function () { uploadBox.classList.remove('liu_drag'); });
+    uploadBox.addEventListener('drop', function (e) {
+      e.preventDefault();
+      uploadBox.classList.remove('liu_drag');
+      liuKbUpload(e.dataTransfer.files[0]);
+    });
+
+    listEl.addEventListener('click', function (e) {
+      var delButton = e.target.closest('.liu_ad_kb_del');
+      if (!delButton) return;
+      var id = delButton.closest('.liu_ad_kb_item').getAttribute('data-id');
+      if (!window.confirm('确定要删除这个知识库文件吗？')) return;
+      liuRequest('/api/kb/files/' + encodeURIComponent(id), { method: 'DELETE' }).then(function (result) {
+        if (!result || result.blocked) return;
+        console.log('[KB] 删除结果：', result);
+        if (result.code === 0) { liuToast('删除成功'); liuKbLoadList(); }
+        else liuToast(result.msg || '删除失败');
+      });
+    });
+
+    document.getElementById('liu_ad_kb_sample_btn').addEventListener('click', function () {
+      liuRequest('/api/kb/sample', { method: 'POST' }).then(function (result) {
+        if (!result || result.blocked) return;
+        console.log('[KB] 示例文档：', result);
+        liuToast(result.msg || '操作完成');
+        liuKbLoadList();
+      });
+    });
+    document.getElementById('liu_ad_kb_refresh_btn').addEventListener('click', liuKbLoadList);
+  }
+
   /* ---------------- 事件绑定 ---------------- */
   document.addEventListener('DOMContentLoaded', function () {
     /* 1. 登录态校验：未登录直接跳转登录页（后台拦截） */
@@ -372,6 +472,8 @@
 
     liuLoadOverview();
     Object.keys(LIU_ENTITIES).forEach(liuLoadEntity);
+    liuBindKb();
+    liuKbLoadList();   // 知识库列表初始加载（视图隐藏时预取，切换即显示）
 
     /* 2. 侧边导航切换 */
     document.querySelectorAll('.liu_ad_nav').forEach(function (button) {
@@ -388,6 +490,7 @@
             Object.keys(liuCharts).forEach(function (key) { liuCharts[key].resize(); });
           }, 50);
         }
+        if (liuActiveView === 'kb') liuKbLoadList();   // 切换到知识库管理时刷新列表
       });
     });
 

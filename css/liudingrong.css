@@ -2395,3 +2395,27 @@ input, select, textarea { font-family: inherit; outline: none; }
 }
 
 .liu_ad_toast.liu_show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ============ 后台管理 · AI 知识库管理（原 kb.html 页面样式并入，作者：刘丁荣 24002120516 时间：2026-12-11） ============ */
+.liu_ad_kb_body { padding: 4px 0 20px; }
+.liu_ad_kb_intro { background: linear-gradient(120deg, #2f8bff, #67b8ff); border-radius: 16px; color: #fff; padding: 16px; margin-bottom: 14px; }
+.liu_ad_kb_intro b { font-size: 16px; display: block; margin-bottom: 6px; }
+.liu_ad_kb_intro small { font-size: 12px; opacity: .9; line-height: 1.7; display: block; }
+.liu_ad_kb_upload { border: 2px dashed #9cc4f5; border-radius: 14px; background: #f2f8ff; padding: 26px 14px; text-align: center; cursor: pointer; transition: all .18s; display: block; }
+.liu_ad_kb_upload:hover, .liu_ad_kb_upload.liu_drag { border-color: #2f8bff; background: #e8f2ff; }
+.liu_ad_kb_upload_icon { font-size: 30px; display: block; margin-bottom: 6px; }
+.liu_ad_kb_upload b { font-size: 14px; color: #2a6fd6; display: block; }
+.liu_ad_kb_upload small { font-size: 11px; color: #7e9dc4; display: block; margin-top: 4px; }
+.liu_ad_kb_actions { display: flex; gap: 10px; margin: 12px 0 6px; }
+.liu_ad_kb_actions button { flex: 1; border: none; border-radius: 12px; padding: 10px; font-size: 13px; cursor: pointer; }
+.liu_ad_kb_sample { background: #fff; color: #2f8bff; border: 1px solid #bcd7ff; }
+.liu_ad_kb_refresh { background: #f2f8ff; color: #5c82b0; border: 1px solid #d9e6f5; }
+.liu_ad_kb_list { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+.liu_ad_kb_item { background: #fff; border-radius: 14px; padding: 12px 14px; box-shadow: 0 2px 8px rgba(40, 80, 140, .08); display: flex; gap: 10px; align-items: center; }
+.liu_ad_kb_item_icon { width: 40px; height: 40px; border-radius: 10px; background: #e6f1ff; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.liu_ad_kb_item_info { flex: 1; min-width: 0; }
+.liu_ad_kb_item_info b { font-size: 13px; color: #2c3e57; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.liu_ad_kb_item_info small { font-size: 11px; color: #8aa3c0; display: block; margin-top: 3px; }
+.liu_ad_kb_del { border: none; background: #fff0ee; color: #e2604d; border-radius: 10px; padding: 7px 12px; font-size: 12px; cursor: pointer; flex-shrink: 0; }
+.liu_ad_kb_empty { text-align: center; color: #8aa3c0; font-size: 13px; padding: 30px 0; }
+.liu_ad_kb_status { font-size: 12px; color: #2f8bff; padding: 8px 4px; min-height: 18px; }

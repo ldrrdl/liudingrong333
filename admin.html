@@ -29,6 +29,7 @@
       <button type="button" class="liu_ad_nav" data-view="flights">机票管理</button>
       <button type="button" class="liu_ad_nav" data-view="hotels">酒店管理</button>
       <button type="button" class="liu_ad_nav" data-view="orders">订单管理</button>
+      <button type="button" class="liu_ad_nav" data-view="kb">知识库管理</button>
     </nav>
     <p class="liu_ad_side_tip">
       提示：后台所有接口均需登录后携带 token 访问，<br>
@@ -139,6 +140,30 @@
         </table>
       </div>
       <div class="liu_ad_pager" id="liu_ad_pager_orders"></div>
+    </section>
+
+    <!-- AI 知识库管理（原独立 kb.html 页面的功能，整合进后台） -->
+    <section class="liu_ad_view" id="liu_ad_view_kb">
+      <h2>AI 知识库管理</h2>
+      <p class="liu_ad_sub">维护悬浮客服「kk」的 RAG 知识库，数据来自 /api/kb 系列接口</p>
+      <div class="liu_ad_kb_body">
+        <div class="liu_ad_kb_intro">
+          <b>🌏 构建专属智能客服问答</b>
+          <small>上传 TXT / MD / PDF 文档（≤10MB），系统会自动解析文本并切分为知识片段。悬浮客服「kk」回答问题时会先检索最相关的片段，再生成带引用来源的回答。</small>
+        </div>
+        <label class="liu_ad_kb_upload" id="liu_ad_kb_upload">
+          <input type="file" id="liu_ad_kb_file" accept=".txt,.md,.pdf" hidden>
+          <span class="liu_ad_kb_upload_icon">📄</span>
+          <b>点击选择或拖拽文件到此处上传</b>
+          <small>支持 .txt / .md / .pdf，单文件不超过 10MB</small>
+        </label>
+        <div class="liu_ad_kb_status" id="liu_ad_kb_status"></div>
+        <div class="liu_ad_kb_actions">
+          <button type="button" class="liu_ad_kb_sample" id="liu_ad_kb_sample_btn">⚡ 添加示例政策文档</button>
+          <button type="button" class="liu_ad_kb_refresh" id="liu_ad_kb_refresh_btn">🔄 刷新列表</button>
+        </div>
+        <div class="liu_ad_kb_list" id="liu_ad_kb_list"><div class="liu_ad_kb_empty">知识库还是空的，先上传一个文件试试吧～</div></div>
+      </div>
     </section>
 
   </main>
