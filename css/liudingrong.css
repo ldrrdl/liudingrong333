@@ -1099,7 +1099,7 @@ body.liu_guide_open .liu_world_fab_wrap { display: flex; }
 .liu_get_code { height: 48px; margin-top: 26px; border: 0; border-radius: 26px; background: #e6e8ea; color: #a9b1b9; font-size: 15px; font-weight: 700; }
 .liu_get_code.liu_enabled { background: #6ed4e2; color: #fff; }
 .liu_voice_hint { margin: 20px 0; text-align: center; font-size: 13px; color: #63717e; }
-.liu_third_row { display: flex; justify-content: center; gap: 34px; margin-top: auto; padding-top: 110px; }
+.liu_third_row { display: flex; justify-content: center; gap: 34px; margin-top: 26px; padding: 0; }
 .liu_third_item { width: 42px; height: 42px; padding: 9px; border: 0; border-radius: 50%; background: #09bb07; }
 .liu_third_item svg { width: 24px; height: 24px; fill: #fff; }
 .liu_third_alipay { background: #1677ff; }
@@ -1631,10 +1631,9 @@ body.liu_guide_open .liu_world_fab_wrap { display: flex; }
 }
 .liu_app .liu_voice_hint { margin: 20px 0 0; font-size: 14px; color: #6b7078; }
 
-/* 三个第三方图标：36px 圆底，贴底绝对定位 */
+/* 三个第三方图标：36px 圆底，随文档流排在账号卡片下方 */
 .liu_app .liu_third_row {
-  position: absolute; bottom: 101px; left: 0; right: 0;
-  margin: 0; padding: 0; gap: 38px;
+  margin: 26px 0 0; padding: 0; gap: 38px;
 }
 .liu_app .liu_third_item { width: 36px; height: 36px; padding: 5px; }
 .liu_app .liu_third_item svg { width: 26px; height: 26px; fill: #fff; }
@@ -1644,7 +1643,7 @@ body.liu_guide_open .liu_world_fab_wrap { display: flex; }
 
 /* 协议：圆形空心勾选框 + 两行固定换行 + 字号/颜色 */
 .liu_app .liu_agreement {
-  position: absolute; bottom: 27px; left: 0; right: 0; margin: 0;
+  margin: 24px 0 0;
   display: flex; align-items: flex-start; justify-content: center; gap: 6px;
   font-size: 13px; line-height: 1.55; color: #9aa0a8;
 }
@@ -1675,7 +1674,6 @@ body.liu_guide_open .liu_world_fab_wrap { display: flex; }
 .liu_app .liu_third_wechat { padding: 3px; }
 .liu_app .liu_third_wechat svg { width: 30px; height: 30px; }
 .liu_app .liu_third_apple svg { width: 24px; height: 24px; }
-.liu_app .liu_agreement { bottom: 30px; }
 
 /* ================================================================
    第十一轮：定制行程页按参考图逐像素精修
@@ -1926,6 +1924,11 @@ body.liu_guide_open .liu_world_fab_wrap { display: flex; }
 .liu_acc_register:hover { background: #f0f5ff; }
 .liu_account_hint { margin-top: 10px; font-size: 12px; color: #8a97ad; line-height: 1.6; }
 .liu_account_hint a { color: #1677ff; text-decoration: none; font-weight: 600; }
+
+/* 登录/注册页底部切换文字：主按钮下方居中的跳转链接 */
+.liu_auth_switch { margin-top: 14px; text-align: center; font-size: 13px; color: #8a97ad; }
+.liu_auth_switch a { color: #1677ff; font-weight: 600; text-decoration: none; }
+.liu_auth_switch a:hover { text-decoration: underline; }
 
 /* ---------- 注册页图形验证码 ---------- */
 .liu_captcha_row { display: flex; gap: 8px; }
