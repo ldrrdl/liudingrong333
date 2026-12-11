@@ -1,4 +1,4 @@
-/**
+﻿/**
  * kk 悬浮球 - 去哪儿旅行 AI 智能客服（RAG 知识库问答）
  * 作者：刘丁荣　学号：24002120516　时间：2026-12-11
  * 卡通地球形象「kk」，支持全页面任意拖动，点击展开聊天面板。
@@ -237,9 +237,9 @@
       console.error('[kk] 请求异常：', error);
       loading.remove();
       if (location.protocol === 'file:') {
-        addMsg('ai', '检测到你是双击打开的本地文件（地址栏以 file:// 开头），这种方式无法连接后端服务。\n请在项目目录执行 node server.js 启动服务，然后通过 http://localhost:8080 访问页面再找我聊天～');
+        addMsg('ai', '检测到你是双击打开的本地文件（地址栏以 file:// 开头），这种方式无法连接后端服务。\n请在项目目录执行 node backend/server.js 启动服务，然后通过 http://localhost:8516 访问页面再找我聊天～');
       } else {
-        addMsg('ai', '哎呀，连接不上服务啦（' + (error.message || '网络错误') + '）。\n请确认已在项目目录执行 node server.js，并用 http://localhost:8080 访问页面，然后再试一次～');
+        addMsg('ai', '哎呀，连接不上服务啦（' + (error.message || '网络错误') + '）。\n请确认已在项目目录执行 node backend/server.js，并用 http://localhost:8516 访问页面，然后再试一次～');
       }
     }).then(function () {
       sending = false;

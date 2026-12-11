@@ -15,9 +15,9 @@ const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
 
-const ROOT = path.join(__dirname);
+const ROOT = path.join(__dirname, '..', '..');   // 项目根目录（.env 与 uploads/ 位于根目录下）
 // 路径 A：知识库文档等业务数据存 SQLite（data/qunar.db）
-const liuStore = require('./db');
+const liuStore = require('../models/db');
 const UPLOAD_DIR = path.join(ROOT, 'uploads');
 const SUPPORTED_EXT = ['.txt', '.md', '.pdf'];
 const MAX_UPLOAD_SIZE = 10 * 1024 * 1024; // 10MB

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 列表页逻辑（list.html）
  * 作者：刘丁荣 24002120516　时间：2026-12-09
  * 功能：页签状态通过 URL 传参（?tab=hotel|flight|ticket|train）保持；
@@ -63,8 +63,8 @@
       var list = (result && result.code === 0 && result.data) ? result.data : [];
       liuRender(Array.isArray(list) ? list : [], conf);
     }).catch(function () {
-      liuBody.innerHTML = '<div class="liu_detail_loading">加载失败，请先启动 node server.js</div>';
-      common.toast('连接不上服务，请先启动 node server.js');
+      liuBody.innerHTML = '<div class="liu_detail_loading">加载失败，请先启动 node backend/server.js</div>';
+      common.toast('连接不上服务，请先启动 node backend/server.js');
     });
   }
 

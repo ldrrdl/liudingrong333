@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 详情页逻辑（detail.html）
  * 作者：刘丁荣 24002120516　时间：2026-12-09
  * 功能：通过 URL 传参（?id=xx&type=xx）加载详情 —— 评分项"列表与详情通过 URL 传参"。
@@ -98,7 +98,7 @@
         var order = (result && result.code === 0) ? result.data : null;
         common.toast(order && order.id ? '下单成功，已加入我的行程' : '下单失败，请重试');
         setTimeout(function () { window.location.href = 'trip.html'; }, 800);
-      }).catch(function () { common.toast('连接不上服务，请先启动 node server.js'); });
+      }).catch(function () { common.toast('连接不上服务，请先启动 node backend/server.js'); });
     });
   }
 

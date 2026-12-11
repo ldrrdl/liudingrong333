@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 搜索结果页逻辑（search.html）
  * 作者：刘丁荣 24002120516　时间：2026-12-09
  * 功能：读取 URL ?kw= 参数 → 调用统一搜索接口 /api/search → 按类型分组渲染结果；
@@ -110,7 +110,7 @@
         common.toast('搜索完成，共 ' + data.total + ' 条结果');
       })
       .catch(function () {
-        common.toast('连接不上搜索服务，请先启动 node server.js');
+        common.toast('连接不上搜索服务，请先启动 node backend/server.js');
       });
   }
 

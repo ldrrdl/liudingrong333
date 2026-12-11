@@ -2,7 +2,7 @@
 
 > 项目：去哪儿旅行移动端仿制网页 + RAG 知识库智能客服（三级项目）
 > 作者：刘丁荣　学号：24002120516
-> 更新日期：2026-12-09
+> 更新日期：2026-12-11
 > 本文件用于约束任何人（含 AI 编程助手）在本项目中生成代码的方式。修改代码前请先阅读本文件。
 
 ## 一、项目概述
@@ -10,9 +10,9 @@
 在"去哪儿旅行"APP 移动端仿制网页基础上，实现 LLM 应用设计的知识库管理（RAG）方向：
 本地文件上传解析 → 切分入库 → 关键词检索 → 大模型生成回答，以可拖动的卡通地球悬浮球"kk"作为问答入口；另含后台管理系统（登录鉴权、三实体增删改查、ECharts 仪表盘）。
 
-- 运行方式：`node server.js`，访问 `http://localhost:8080`（不要双击 HTML 文件打开）
+- 运行方式：`node backend/server.js`，访问 `http://localhost:8516`（不要双击 HTML 文件打开）
 - 后台演示账号：`liu / 123456`（管理员）；前台演示账号：`user1 / 123456`（普通用户）
-- 技术栈：原生 HTML/CSS/JavaScript + Node.js 原生 http 模块（无 Express、无前端框架）
+- 技术栈：前端原生 HTML/CSS/JavaScript（无前端框架）；后端 Node.js + Express（RESTful + MVC，所有接口以 `/api/` 为前缀，端口固定 8516）
 
 ## 二、目录结构
 
@@ -31,8 +31,12 @@
 ├── js/admin.js            后台管理前端逻辑
 ├── js/echarts.min.js      ECharts 本地库（禁止 CDN）
 ├── js/iconfont.js         iconfont 自定义图标 Symbol 脚本（本地文件，禁止在线引用）
-├── ai.js / admin.js       RAG 管道 / 认证与后台接口（Node 服务端模块）
-├── server.js              HTTP 服务入口（静态文件 + 路由分发）
+├── backend/               后端（Node.js + Express，RESTful + MVC）
+│   ├── server.js          后端入口（挂载 /api 路由 + 静态托管前端页面，端口 8516）
+│   ├── routes/            路由层：content.js / auth.js / admin.js / ai.js（/api 前缀映射）
+│   ├── controllers/       控制器层：contentController.js / adminController.js / aiController.js
+│   ├── models/db.js       数据层（SQLite + JSON 文件统一读写）
+│   └── middleware/        中间件：logger.js（请求日志）/ notFound.js（404 兜底）
 ├── data/*.json            JSON 数据存储（users/tokens/flights/hotels/orders/kb 等）
 ├── uploads/               知识库上传文件（gitignore）
 ├── images/                全部图片资源（本地化，禁止外链）
@@ -48,7 +52,7 @@
 5. **禁止事项**：
    - 禁止任何 CDN / 外链资源（JS 库、字体、图片全部本地化；iconfont 图标用本地 `js/iconfont.js` Symbol 方式引入，`<use href="#icon-xxx">` 引用，底部导航 5 个图标已是 iconfont 自定义图标）；
    - 禁止在前端代码出现 API Key（密钥只在服务端 `.env`，已 gitignore）；
-   - 禁止引入第三方框架/依赖包（pdf-parse 除外），保持原生实现。
+   - 后端仅允许 `express` 与 `pdf-parse` 两个依赖包（见 package.json）；前端保持原生实现，禁止引入前端框架。
 
 ## 四、接口与响应格式
 
@@ -61,7 +65,7 @@
 
 ## 五、数据存储约定（路径 A：Node + SQLite）
 
-- 业务数据（用户/凭证/机票/酒店/门票/火车票/订单/知识库）存 SQLite：`data/qunar.db`，由 [db.js](db.js) 统一管理（Node 24 内置 node:sqlite，零第三方依赖）；上层通过 `readJson(name)/writeJson(name, value)` 读写，**不要**绕过 db.js 直接 fs 写业务数据。
+- 业务数据（用户/凭证/机票/酒店/门票/火车票/订单/知识库）存 SQLite：`data/qunar.db`，由 [backend/models/db.js](backend/models/db.js) 统一管理（Node 24 内置 node:sqlite，零第三方依赖）；上层通过 `readJson(name)/writeJson(name, value)` 读写，**不要**绕过 db.js 直接 fs 写业务数据。
 - `data/qunar.db*` 已 gitignore（二进制运行时产物）；数据库导出以 `24002120516-刘丁荣-database.sql`（SQLite 语法）为准，改表结构时必须同步更新它与 [24002120516-刘丁荣-database.md](24002120516-刘丁荣-database.md)。
 - 页面静态内容（`home.json / detail.json / user.json`）仍为 JSON 文件，由 db.js 兜底读写。
 - `users` 表密码字段只存 `sha256(盐+明文)` 摘要；`tokens` 表为运行时凭证（已 gitignore）。

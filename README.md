@@ -26,7 +26,7 @@
 - **结构**：HTML5 语义化标签，目录与文件全部使用英文命名，首页为 `index.html`，图片统一放在 `images/`。
 - **样式**：`css/style.css` 为基础样式，`css/app.css` 为移动端 App 仿制布局，使用 CSS 变量、Flexbox、Grid 与媒体查询，375px 画布居中显示。
 - **脚本**：原生 JavaScript（ES6+），共 5 个脚本；`js/api.js` 封装数据请求，`js/common.js` 封装公共交互，`js/app.js` 负责五个主页面事件，`js/forms.js` 负责四个功能页表单交互，`js/fallback-data.js` 提供本地兜底数据。
-- **数据**：本地 JSON 文件 + Node.js 内置 `http` 模块搭建的 Mock 接口；直接打开 HTML 时自动切换到 `js/fallback-data.js` 本地兜底数据。
+- **数据**：本地 JSON 文件 + Node.js + Express 后端（`backend/` 目录，RESTful + MVC 风格，所有接口以 `/api/` 为前缀，端口 8516）；直接打开 HTML 时自动切换到 `js/fallback-data.js` 本地兜底数据。
 - **本地存储**：`localStorage` 保存收藏、登录状态与个人设置。
 - **素材**：`images/` 下 46 张 SVG 插画，由 `tools/generate_images.py` 本地生成，含游视界横幅、秋日露营、山水营地、北京民宿、客服头图、雪山、烟花、滑雪、海岛渔村等，无网络图片、无带文字截图。
 - **命名规范**：所有页面布局选择器（id / class）均以姓的拼音 `liu_` 开头，例如 `liu_header`、`liu_nav`、`liu_main`、`liu_footer`；每个页面的 `<title>` 与头部注释都包含学号和姓名。
@@ -37,14 +37,15 @@
 
 双击 `index.html` 即可浏览五个主页面，点击行程页「专业定制师」、客服页「投诉建议」、我的页「登录/注册」可进入四个功能页，看世界悬浮球点击后可进入发笔记页。此时数据来自 `js/fallback-data.js`，收藏等操作保存在浏览器本地。
 
-### 方式二：启动本地 Mock 服务（推荐，可体验完整接口）
+### 方式二：启动本地后端服务（推荐，可体验完整接口）
 
 ```bash
 cd D:\去哪儿旅行网页
-node server.js
+npm install        # 首次运行安装依赖（express + pdf-parse）
+node backend/server.js
 ```
 
-浏览器访问 <http://localhost:8080>。AI 知识库问答功能依赖 `pdf-parse` 解析 PDF（`npm install` 一次即可），其余功能无需任何第三方依赖。
+浏览器访问 <http://localhost:8516>。后端为 Node.js + Express（RESTful + MVC），代码位于 `backend/` 目录（models 数据层 / controllers 控制器 / routes 路由 / middleware 中间件），同时静态托管根目录下的前端页面，前后端同源。
 
 ## 四、AI 智能客服「kk」（LLM 应用设计实验 · RAG 知识库问答）
 

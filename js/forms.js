@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 定制行程 / 投诉建议 / 登录注册 三个页面的交互
  * 作者：刘丁荣　学号：24002120516　时间：2026-12-11
  */
@@ -290,7 +290,7 @@
         toast(doneText);
         return result.data;
       }).catch(function () {
-        toast('连接不上服务，请先启动 node server.js');
+        toast('连接不上服务，请先启动 node backend/server.js');
         return null;
       });
     }

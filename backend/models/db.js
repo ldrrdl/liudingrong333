@@ -13,7 +13,7 @@ const path = require('path');
 const fs = require('fs');
 const { DatabaseSync } = require('node:sqlite');
 
-const ROOT = __dirname;
+const ROOT = path.join(__dirname, '..', '..');   // 项目根目录（data/ 位于根目录下）
 const DB_FILE = path.join(ROOT, 'data', 'qunar.db');
 const DATA_DIR = path.join(ROOT, 'data');
 

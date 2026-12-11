@@ -3,11 +3,12 @@
   "version": "1.0.0",
   "private": true,
   "description": "去哪儿旅行网页仿制项目 + LLM 知识库问答（RAG）",
-  "main": "server.js",
+  "main": "backend/server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node backend/server.js"
   },
   "dependencies": {
+    "express": "^5.3.0",
     "pdf-parse": "^1.1.4"
   }
 }
