@@ -1664,6 +1664,40 @@ body.liu_guide_open .liu_world_fab_wrap { display: flex; }
 .liu_app .liu_third_apple svg { width: 24px; height: 24px; }
 
 /* ================================================================
+   登录/注册页排版精修：标题与提示左对齐、字号层级统一、
+   输入行标签定宽使各行竖分隔线垂直对齐、按钮与输入行等宽
+   ================================================================ */
+/* 标题与提示：与下方输入行同一起点左对齐，层级分明 */
+.liu_app .liu_login_body h1 {
+  margin: 30px 0 0; font-size: 26px; font-weight: 700;
+  color: #1a1a1a; text-align: left; letter-spacing: 0;
+}
+.liu_app .liu_login_hint { margin: 10px 0 30px; font-size: 14px; color: #9aa0a8; text-align: left; }
+
+/* 输入行：统一 52px 行高；标签定宽 80px，保证用户名/密码/确认密码/手机号/验证码各行分隔线垂直对齐 */
+.liu_app .liu_phone_row { height: 52px; }
+.liu_app .liu_field_row .liu_field_label {
+  width: 80px; height: auto; flex: none;
+  padding-right: 12px; margin-right: 12px;
+  font-size: 15px; color: #1f1f1f; font-weight: 400;
+}
+.liu_app .liu_field_row input { font-size: 16px; }
+.liu_app .liu_field_row .liu_captcha_img { width: 96px; height: 32px; border-radius: 6px; }
+
+/* 主按钮：与输入行等宽（去掉额外边距），字号 16px 适中 */
+/* 主按钮：与输入行等宽（去掉额外边距），字号 16px 适中 */
+.liu_app .liu_form_btn { width: 100%; margin: 30px 0 0; height: 48px; border-radius: 24px; font-size: 16px; font-weight: 500; }
+
+/* 切换链接与账号提示：统一居中、字号与配色与主题一致 */
+.liu_app .liu_auth_switch { margin-top: 16px; font-size: 14px; color: #6b7078; text-align: center; }
+.liu_app .liu_auth_switch a { color: #4fc3d3; font-weight: 500; }
+.liu_app .liu_account_hint { margin-top: 8px; font-size: 12px; color: #a2a9b2; text-align: center; }
+.liu_app .liu_account_hint a { color: #4fc3d3; font-weight: 500; }
+
+/* 协议文字：12px 与整体字号层级协调 */
+.liu_app .liu_agreement { font-size: 12px; }
+
+/* ================================================================
    第十一轮：定制行程页按参考图逐像素精修
    顶部青色区 144px、步骤条白色圆角面板、表单 48px 行高
    ================================================================ */
@@ -1895,10 +1929,9 @@ body.liu_guide_open .liu_world_fab_wrap { display: flex; }
 .liu_field_row .liu_captcha_img svg { width: 104px; height: 34px; }
 
 /* 登录/注册主按钮：与获取验证码按钮同款胶囊形，启用态青色 */
-.liu_form_btn { height: 48px; margin-top: 26px; border: 0; border-radius: 26px; background: #6ed4e2; color: #ffffff; font-size: 15px; font-weight: 700; transition: all 0.25s ease; }
+.liu_form_btn { width: 100%; height: 48px; margin-top: 26px; border: 0; border-radius: 26px; background: #6ed4e2; color: #ffffff; font-size: 15px; font-weight: 700; transition: all 0.25s ease; }
 .liu_form_btn:hover { background: #55c8d8; }
 .liu_form_btn:disabled { background: #e9e9e9; color: #b3b3b3; cursor: not-allowed; }
-.liu_app .liu_form_btn { margin: 24px 12px 0; height: 50px; border-radius: 25px; font-size: 17px; font-weight: 400; }
 
 /* 账号提示行（登录/注册页主按钮下方的小字说明） */
 .liu_account_hint { margin-top: 10px; font-size: 12px; color: #8a97ad; line-height: 1.6; text-align: center; }
