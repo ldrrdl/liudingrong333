@@ -354,6 +354,10 @@ function handleAdminApi(req, res, pathname, method, url) {
     const filtered = kw
       ? all.filter((item) => config.searchFields.some((field) => String(item[field] || '').toLowerCase().indexOf(kw) >= 0))
       : all;
+    // 订单按日期倒序（新的在前），其余实体保持原有顺序
+    if (entityName === 'orders') {
+      filtered.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+    }
     const total = filtered.length;
     const pages = Math.max(1, Math.ceil(total / size));
     const start = (page - 1) * size;
