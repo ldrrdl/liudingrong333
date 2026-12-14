@@ -128,8 +128,10 @@
     }
     return fetch(url, options).then(function (response) {
       if (response.status === 401) {
+        // 登录态失效：清除全部登录相关键（含旧的用户信息缓存），避免角色分流与登录页互相重定向造成闪屏
         localStorage.removeItem(TOKEN_KEY);
-        window.location.href = 'login.html?redirect=admin.html';
+        localStorage.removeItem('liu_user');
+        window.location.replace('login.html');
         return { blocked: true };
       }
       return response.json().then(function (result) {
@@ -458,10 +460,11 @@
 
   /* ---------------- 事件绑定 ---------------- */
   document.addEventListener('DOMContentLoaded', function () {
-    /* 1. 登录态校验：未登录直接跳转登录页（后台拦截） */
+    /* 1. 登录态校验：无 token 时清理残留用户缓存并跳转登录页 */
     var token = localStorage.getItem(TOKEN_KEY);
     if (!token) {
-      window.location.href = 'login.html?redirect=admin.html';
+      localStorage.removeItem('liu_user');
+      window.location.replace('login.html');
       return;
     }
     liuRequest('/api/user/me').then(function (result) {
@@ -580,11 +583,12 @@
       if (event.target === this) liuCloseModal();
     });
 
-    /* 7. 退出登录 */
+    /* 7. 退出登录：清除全部登录相关键后回登录页 */
     document.getElementById('liu_ad_logout').addEventListener('click', function () {
       liuRequest('/api/user/logout', { method: 'POST' }).then(function () {
         localStorage.removeItem(TOKEN_KEY);
-        window.location.href = 'login.html?redirect=admin.html';
+        localStorage.removeItem('liu_user');
+        window.location.replace('login.html');
       });
     });
   });
