@@ -1720,6 +1720,18 @@ body.liu_guide_open .liu_world_fab_wrap { display: flex; }
 .liu_note_body p { margin: 0 0 10px; font-size: 15px; line-height: 1.75; color: #3c4450; }
 .liu_note_tags { margin-top: 18px; color: #4fc3d3; font-weight: 500; }
 
+/* 详情页通用内容区块（指南/酒店/门票类型与笔记类型共用） */
+.liu_note_meta { color: #6b7684; font-size: 14px; }
+.liu_note_author { margin-top: 16px; color: #6b7684; font-size: 14px; font-weight: 500; }
+.liu_note_section { margin: 20px 0 10px; font-size: 17px; color: #262b33; }
+.liu_note_list { margin: 0 0 10px; padding-left: 20px; font-size: 15px; line-height: 1.75; color: #3c4450; }
+.liu_note_list li { margin-bottom: 6px; }
+.liu_note_review { margin: 0 0 12px; padding: 12px 14px; background: #f7faff; border-radius: 12px; }
+.liu_note_review b { margin-right: 8px; font-size: 14px; color: #262b33; }
+.liu_note_review span { color: #ffb02e; font-size: 13px; letter-spacing: 2px; }
+.liu_note_review p { margin: 6px 0 0; font-size: 14px; line-height: 1.6; color: #3c4450; }
+.liu_note_link { color: #4fc3d3; font-weight: 500; text-decoration: none; }
+
 /* ================================================================
    第十一轮：定制行程页按参考图逐像素精修
    顶部青色区 144px、步骤条白色圆角面板、表单 48px 行高

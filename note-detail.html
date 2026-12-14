@@ -13,28 +13,17 @@
 <div class="liu_app liu_app_full">
 
   <main class="liu_main">
-    <!-- 封面大图（小红书式图文笔记头部） -->
+    <!-- 封面大图（列表页卡片 URL 传参 ?id= 跳转至此，按 id 调详情接口渲染） -->
     <section class="liu_note_hero">
-      <img src="images/trip-lake.svg" alt="京郊小桂林山水与快艇">
+      <img src="images/trip-lake.svg" id="liu_detail_image" alt="笔记封面">
       <a class="liu_note_back" href="trip.html" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></a>
     </section>
 
-    <!-- 图文正文 -->
-    <section class="liu_note_body">
-      <h1>京郊小桂林｜带小狗游山玩水 ⛰️ 坐快艇 🚤 徒步 🐾</h1>
-      <p>在京郊一定不能错过的宝藏玩水地 🐾</p>
-      <p>峡湾画廊 · 百泉源 ⛰️</p>
-      <p>位于北京怀柔的宠物友好景区 —— 百泉山 💙</p>
-      <p>喜欢玩水的小狗千万不要错过！从市区开车 🚗 1.5h 就能到的宝藏玩水地点，✅小型犬 ✅大型犬 都可以带小狗玩水 🐾 走野生走廊 · 走吊桥。</p>
-      <p>在怀柔的山里乘凉，一路沿岸而上。水不深，喜欢玩水的小狗可以一路戏水跳水，真真享受玩水小狗的 dream place 💦</p>
-      <p>返程路上注意：一路上会遇到很多小狗 🐶（要记得牵好绳子哦）</p>
-      <p>门票：¥25.5/人 小狗免费<br>游艇单程 🛥：¥60/人 小狗免费</p>
-      <p>建议徒步上山，体验感会更好～</p>
-      <p>PS：坐快艇上去后手机就没信号了 📵 放下手机，尽情享受大自然吧 🏞 让你收获内心的宁静与力量。</p>
-      <p>在这条路上我们还发现，百泉山 10 分钟就能走到一条大山涧。在幽深的峡谷里可以遇到许多小狗：边牧、柯基、拉布拉多……记得给毛孩子们拍好照片呀 📷</p>
-      <p>带大狗狗的家人可以看看山顶田园的「北非花园」，店内的每个角落都设计感超强，超级好拍 📸 店内也有狗狗可以一起玩～</p>
-      <p>还能带小狗看长城的落日晚霞 🌅 附近有「长城观景民宿」，想看长城的家长可以选择住宿，从民宿出发开车十分钟就能到，非常方便 ✅</p>
-      <p class="liu_note_tags">#京郊小桂林 #宠物友好 #小狗玩水 #怀柔百泉山</p>
+    <!-- 图文正文（由 /api/detail 接口按 id 加载填充） -->
+    <section class="liu_note_body" id="liu_detail_body">
+      <h1 id="liu_detail_title">加载中…</h1>
+      <p id="liu_detail_subtitle"></p>
+      <div id="liu_detail_content"></div>
     </section>
   </main>
 
@@ -43,6 +32,69 @@
 <script src="js/api.js"></script>
 <script src="js/common.js"></script>
 <script src="js/app.js"></script>
+<script>
+/* 详情页渲染：location.search 解析 id -> GET /api/detail?id=xxx -> 按类型渲染
+   type=note    走笔记段落 + 话题标签样式（小红书式图文）
+   type=其他    走通用指南样式（简介/亮点/贴士/评价，覆盖 destination/hotel/ticket） */
+(function () {
+  'use strict';
+  var detailId = new URLSearchParams(location.search).get('id') || 'n1';   // 未带 id 时默认展示第一条笔记
+  function liuRenderError(msg) {
+    document.getElementById('liu_detail_title').textContent = '内容不存在';
+    document.getElementById('liu_detail_subtitle').textContent = '';
+    document.getElementById('liu_detail_content').innerHTML =
+      '<p>' + msg + '</p><p><a class="liu_note_link" href="trip.html">返回旅行灵感列表</a></p>';
+  }
+  function liuRender(data) {
+    document.getElementById('liu_detail_title').textContent = data.title || '旅行笔记';
+    document.getElementById('liu_detail_subtitle').textContent = data.subtitle || '';
+    var image = document.getElementById('liu_detail_image');
+    if (data.image) { image.src = data.image; image.alt = data.title || '笔记封面'; }
+    var box = document.getElementById('liu_detail_content');
+    var html = '';
+    var i;
+    if (data.type === 'note') {
+      // 笔记类型：段落正文 + 话题标签
+      (data.paragraphs || []).forEach(function (text) { html += '<p>' + text + '</p>'; });
+      if (data.author) html += '<p class="liu_note_author">' + data.author + ' ♡ ' + (data.likeCount || 0) + '</p>';
+      if (data.tags && data.tags.length) html += '<p class="liu_note_tags">' + data.tags.join(' ') + '</p>';
+    } else {
+      // 通用类型：简介 + 亮点 + 贴士 + 真实评价
+      if (data.city) html += '<p class="liu_note_meta">目的地：' + data.city + (data.price ? '　人均 ¥' + data.price + ' 起' : '') + '</p>';
+      if (data.intro) html += '<p>' + data.intro + '</p>';
+      if (data.highlights && data.highlights.length) {
+        html += '<h2 class="liu_note_section">行程亮点</h2><ul class="liu_note_list">';
+        data.highlights.forEach(function (text) { html += '<li>' + text + '</li>'; });
+        html += '</ul>';
+      }
+      if (data.features && data.features.length) {
+        html += '<h2 class="liu_note_section">实用贴士</h2><ul class="liu_note_list">';
+        data.features.forEach(function (text) { html += '<li>' + text + '</li>'; });
+        html += '</ul>';
+      }
+      if (data.reviews && data.reviews.length) {
+        html += '<h2 class="liu_note_section">游客评价</h2>';
+        data.reviews.forEach(function (review) {
+          html += '<div class="liu_note_review"><b>' + review.user + '</b><span>' +
+            '★★★★★'.slice(0, review.score || 5) + '</span><p>' + review.text + '</p></div>';
+        });
+      }
+    }
+    box.innerHTML = html;
+  }
+  fetch('/api/detail?id=' + encodeURIComponent(detailId))
+    .then(function (response) { return response.json(); })
+    .then(function (result) {
+      if (result.code !== 0 || !result.data) { liuRenderError(result.msg || '未找到对应的内容详情'); return; }
+      liuRender(result.data);
+    })
+    .catch(function () {
+      // 服务未启动时用本地兜底数据渲染，保证页面可用
+      var fallback = (window.LIU_FALLBACK_DATA && window.LIU_FALLBACK_DATA.detail && window.LIU_FALLBACK_DATA.detail[detailId]) || null;
+      if (fallback) { liuRender(fallback); } else { liuRenderError('连接不上服务，请先启动 node backend/server.js'); }
+    });
+})();
+</script>
 <script src="js/kk.js"></script>
 <script src="js/iconfont.js"></script>
 </body>
