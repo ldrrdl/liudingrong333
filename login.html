@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="css/liudingrong.css">
 </head>
 <body>
-<!-- 学号：24002120516  姓名：刘丁荣 -->
+<!-- 学号：24002120516  姓名：刘丁荣  时间：2026-12-14 -->
 <div class="liu_app liu_app_full">
 
   <main class="liu_main">
@@ -19,25 +19,12 @@
 <section class="liu_login_body">
   <h1>登录 / 注册</h1>
   <p class="liu_login_hint">登录即刻享受低价</p>
-  <div class="liu_phone_row"><span class="liu_area_code">+86 <i>&rsaquo;</i></span><input type="tel" id="liu_login_phone" maxlength="11" placeholder="请输入手机号"></div>
-  <button class="liu_get_code" type="button" id="liu_get_code" disabled>获取验证码</button>
-  <p class="liu_voice_hint">您也可以尝试接听语音验证码</p>
-
-  <!-- 账号密码登录 / 注册（调用真实后端接口，支持后台管理登录） -->
-  <section class="liu_account_card">
-    <h2>账号密码登录</h2>
-    <div class="liu_account_row">
-      <input type="text" id="liu_acc_user" maxlength="20" placeholder="用户名（3-20位字母/数字/下划线）">
-    </div>
-    <div class="liu_account_row">
-      <input type="password" id="liu_acc_pass" placeholder="密码（不少于6位）">
-    </div>
-    <div class="liu_account_btns">
-      <button type="button" class="liu_acc_login" id="liu_acc_login">登 录</button>
-    </div>
-    <p class="liu_auth_switch">没有账号？<a href="register.html">立即注册</a></p>
-    <p class="liu_account_hint">演示用户账号：user1 / 123456　·　管理员账号：liu / 123456（可进入 <a href="admin.html">后台管理</a>）<br>密码均采用加密存储</p>
-  </section>
+  <!-- 账号密码登录（下划线输入行样式，调用真实后端接口，支持后台管理登录） -->
+  <div class="liu_phone_row liu_field_row"><span class="liu_field_label">用户名</span><input type="text" id="liu_acc_user" maxlength="20" placeholder="请输入用户名"></div>
+  <div class="liu_phone_row liu_field_row"><span class="liu_field_label">密码</span><input type="password" id="liu_acc_pass" placeholder="请输入密码"></div>
+  <button class="liu_form_btn" type="button" id="liu_acc_login">登 录</button>
+  <p class="liu_auth_switch">没有账号？<a href="register.html">立即注册</a></p>
+  <p class="liu_account_hint">演示用户账号：user1 / 123456　·　管理员账号：liu / 123456（可进入 <a href="admin.html">后台管理</a>）<br>密码均采用加密存储</p>
 
   <div class="liu_third_row">
     <button type="button" class="liu_third_item liu_third_wechat" data-name="微信" aria-label="微信登录"><svg viewBox="0 0 28 28" aria-hidden="true"><g><ellipse cx="20.2" cy="19.8" rx="7" ry="6.2" fill="#ffffff" stroke="#4caf50" stroke-width="1.2"/><path d="M15.4 23.6 13.4 27l4-2" fill="#ffffff" stroke="#4caf50" stroke-width="1"/><circle cx="18.1" cy="18.9" r="1.05" fill="#4caf50"/><circle cx="22.4" cy="18.9" r="1.05" fill="#4caf50"/></g><g><ellipse cx="11.4" cy="11" rx="9.4" ry="8.3" fill="#ffffff" stroke="#4caf50" stroke-width="1.2"/><path d="M4.6 16.2 2.2 20.2l5.4-2.4" fill="#ffffff" stroke="#4caf50" stroke-width="1"/><circle cx="8.2" cy="10" r="1.35" fill="#4caf50"/><circle cx="14.6" cy="10" r="1.35" fill="#4caf50"/></g></svg></button>

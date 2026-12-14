@@ -1,6 +1,6 @@
 ﻿/**
  * 定制行程 / 投诉建议 / 登录注册 三个页面的交互
- * 作者：刘丁荣　学号：24002120516　时间：2026-12-11
+ * 作者：刘丁荣　学号：24002120516　时间：2026-12-14
  */
 (function () {
   'use strict';
@@ -242,22 +242,7 @@
     }
 
     /* ---------------- 登录注册 ---------------- */
-    var loginPhone = document.getElementById('liu_login_phone');
-    var getCode = document.getElementById('liu_get_code');
     var agree = document.getElementById('liu_agree');
-
-    if (loginPhone && getCode) {
-      loginPhone.addEventListener('input', function () {
-        var valid = /^1\d{10}$/.test(loginPhone.value.trim());
-        getCode.disabled = !valid;
-        getCode.classList.toggle('liu_enabled', valid);
-      });
-      getCode.addEventListener('click', function () {
-        if (agree && !agree.checked) { toast('请先阅读并同意协议'); return; }
-        startCountdown(getCode, 60);
-        toast('验证码已发送（演示）');
-      });
-    }
 
     document.querySelectorAll('.liu_third_item').forEach(function (button) {
       button.addEventListener('click', function () {

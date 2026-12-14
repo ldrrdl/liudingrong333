@@ -1,6 +1,6 @@
 /*
  * 去哪儿旅行网页仿制项目 - 全站统一样式表
- * 姓名：刘丁荣  学号：24002120516  时间：2026-12-10
+ * 姓名：刘丁荣  学号：24002120516  时间：2026-12-14
  * 由 style.css（基础）+ app.css（移动端页面）+ admin.css（后台管理）合并，全站唯一外部 CSS
  */
 
@@ -1096,9 +1096,6 @@ body.liu_guide_open .liu_world_fab_wrap { display: flex; }
 .liu_area_code i { margin: 0 10px 0 3px; font-style: normal; color: #98a4b0; }
 .liu_phone_row input { flex: 1; border: 0; outline: 0; font-size: 15px; }
 .liu_phone_row input::placeholder { color: #b2bbc4; }
-.liu_get_code { height: 48px; margin-top: 26px; border: 0; border-radius: 26px; background: #e6e8ea; color: #a9b1b9; font-size: 15px; font-weight: 700; }
-.liu_get_code.liu_enabled { background: #6ed4e2; color: #fff; }
-.liu_voice_hint { margin: 20px 0; text-align: center; font-size: 13px; color: #63717e; }
 .liu_third_row { display: flex; justify-content: center; gap: 34px; margin-top: 26px; padding: 0; }
 .liu_third_item { width: 42px; height: 42px; padding: 9px; border: 0; border-radius: 50%; background: #09bb07; }
 .liu_third_item svg { width: 24px; height: 24px; fill: #fff; }
@@ -1624,13 +1621,6 @@ body.liu_guide_open .liu_world_fab_wrap { display: flex; }
 .liu_app .liu_phone_row input { font-size: 17px; }
 .liu_app .liu_phone_row input::placeholder { color: #9aa0a8; }
 
-/* 获取验证码按钮：更窄、更高、文字更大更细 */
-.liu_app .liu_get_code {
-  margin: 24px 12px 0; height: 50px; border-radius: 25px;
-  background: #e9e9e9; color: #b3b3b3; font-size: 17px; font-weight: 400;
-}
-.liu_app .liu_voice_hint { margin: 20px 0 0; font-size: 14px; color: #6b7078; }
-
 /* 三个第三方图标：36px 圆底，随文档流排在账号卡片下方 */
 .liu_app .liu_third_row {
   margin: 26px 0 0; padding: 0; gap: 38px;
@@ -1662,8 +1652,6 @@ body.liu_guide_open .liu_world_fab_wrap { display: flex; }
 .liu_app .liu_login_hint { margin: 14px 0 33px; }
 .liu_app .liu_phone_row { height: 42px; }
 .liu_app .liu_area_code { padding-right: 38px; }
-.liu_app .liu_get_code { margin: 26px 12px 0; height: 52px; }
-.liu_app .liu_voice_hint { margin: 25px 0 0; }
 .liu_app .liu_agreement { font-size: 12px; }
 
 /* 第十轮收尾：协议文字更细更浅、圆圈略放大 */
@@ -1895,34 +1883,25 @@ body.liu_guide_open .liu_world_fab_wrap { display: flex; }
 .liu_app.liu_app_full { padding-bottom: 0; }
 
 /* 账号密码登录卡片（login.html，对接 /api/user/login 与 /api/user/register） */
-.liu_account_card {
-  margin: 14px 15px 24px;
-  padding: 16px 14px;
-  background: #f7faff;
-  border: 1px solid #dfe9f7;
-  border-radius: 14px;
+/* 登录/注册页下划线输入行：左侧固定标签 + 竖分隔线 + 输入框（与原手机号行同款） */
+.liu_field_row .liu_field_label { font-size: 16px; color: #2e3a45; white-space: nowrap; }
+.liu_app .liu_field_row .liu_field_label {
+  display: flex; align-items: center; height: 24px;
+  padding-right: 14px; margin-right: 14px;
+  border-right: 1px solid #e6e8eb;
+  font-size: 16px; color: #1f1f1f;
 }
-.liu_account_card h2 { font-size: 15px; color: #26334d; margin-bottom: 12px; }
-.liu_account_row { margin-bottom: 10px; }
-.liu_account_row input {
-  width: 100%; height: 42px; padding: 0 12px;
-  border: 1px solid #dfe5eb; border-radius: 10px;
-  background: #ffffff; font-size: 14px; color: #26334d;
-  transition: border-color 0.25s ease;
-}
-.liu_account_row input:focus { border-color: #1677ff; }
-.liu_account_btns { display: flex; gap: 10px; margin-top: 4px; }
-.liu_account_btns button {
-  flex: 1; height: 42px; border: none; border-radius: 10px;
-  font-size: 15px; font-weight: 600; transition: all 0.25s ease;
-}
-.liu_account_btns .liu_acc_register { flex: 1; height: 42px; border-radius: 10px; font-size: 15px; font-weight: 600; transition: all 0.25s ease; }
-.liu_acc_login { background: #1677ff; color: #ffffff; }
-.liu_acc_login:hover { background: #0e5fd8; }
-.liu_acc_login:disabled { opacity: 0.6; }
-.liu_acc_register { background: #ffffff; color: #1677ff; border: 1px solid #1677ff !important; display: flex; align-items: center; justify-content: center; text-decoration: none; }
-.liu_acc_register:hover { background: #f0f5ff; }
-.liu_account_hint { margin-top: 10px; font-size: 12px; color: #8a97ad; line-height: 1.6; }
+.liu_field_row .liu_captcha_img { width: 104px; height: 34px; flex: none; margin-left: 8px; border-radius: 6px; }
+.liu_field_row .liu_captcha_img svg { width: 104px; height: 34px; }
+
+/* 登录/注册主按钮：与获取验证码按钮同款胶囊形，启用态青色 */
+.liu_form_btn { height: 48px; margin-top: 26px; border: 0; border-radius: 26px; background: #6ed4e2; color: #ffffff; font-size: 15px; font-weight: 700; transition: all 0.25s ease; }
+.liu_form_btn:hover { background: #55c8d8; }
+.liu_form_btn:disabled { background: #e9e9e9; color: #b3b3b3; cursor: not-allowed; }
+.liu_app .liu_form_btn { margin: 24px 12px 0; height: 50px; border-radius: 25px; font-size: 17px; font-weight: 400; }
+
+/* 账号提示行（登录/注册页主按钮下方的小字说明） */
+.liu_account_hint { margin-top: 10px; font-size: 12px; color: #8a97ad; line-height: 1.6; text-align: center; }
 .liu_account_hint a { color: #1677ff; text-decoration: none; font-weight: 600; }
 
 /* 登录/注册页底部切换文字：主按钮下方居中的跳转链接 */
@@ -1931,8 +1910,6 @@ body.liu_guide_open .liu_world_fab_wrap { display: flex; }
 .liu_auth_switch a:hover { text-decoration: underline; }
 
 /* ---------- 注册页图形验证码 ---------- */
-.liu_captcha_row { display: flex; gap: 8px; }
-.liu_captcha_row input { flex: 1; }
 .liu_captcha_img { width: 120px; height: 44px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 8px; cursor: pointer; overflow: hidden; font-size: 12px; color: #8a97ad; background: #f6f8fb; }
 .liu_captcha_img svg { width: 120px; height: 44px; display: block; }
 .liu_captcha_img:hover { box-shadow: 0 0 0 1px #1677ff inset; }
