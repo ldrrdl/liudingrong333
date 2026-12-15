@@ -40,7 +40,7 @@ const ENTITIES = {
     file: 'users.json',
     idPrefix: 'u',
     searchFields: ['username', 'name', 'phone', 'role'],
-    fields: ['username', 'name', 'phone', 'role'],   // 密码不走白名单，由下方专用逻辑加密处理
+    fields: ['username', 'name', 'phone', 'role', 'createdAt'],   // 密码不走白名单，由下方专用逻辑加密处理；createdAt 允许后台补录
     numberFields: [],
     protectedUsername: 'liu'                         // 内置管理员账号禁止删除
   }
@@ -295,41 +295,31 @@ function handleAdminApi(req, res, pathname, method, url) {
     if (!checkAdminAuth(req, res, url)) return Promise.resolve(true);
     const notes = loadEntity(ENTITIES.notes);
     const users = deps.readJson('users.json');
-    const orders = deps.readJson('orders.json');
-    const revenue = orders.reduce((sum, item) => sum + (Number(item.price) || 0), 0);
-    const pending = orders.filter((item) => item.status === '待出行').length;
+    let kb = { files: [] };
+    try { kb = deps.readJson('kb.json'); } catch (e) { /* 知识库为空时忽略 */ }
+    const kbFiles = kb.files || [];
 
-    // 图表一：订单类型分布（饼图）
-    const typeCount = {};
-    orders.forEach((item) => { typeCount[item.type] = (typeCount[item.type] || 0) + 1; });
-    const orderTypes = Object.keys(typeCount).map((name) => ({ name: name, value: typeCount[name] }));
+    // 统计卡：全部对齐后台实际管理的内容（笔记 / 用户 / 知识库），不再包含订单维度
+    const admins = users.filter((item) => item.role === 'admin').length;
+    const kbChunks = kbFiles.reduce((sum, file) => sum + ((file.chunksData || []).length), 0);
 
-    // 图表二：各状态订单金额与数量（柱状 + 折线）
-    const statusMap = {};
-    orders.forEach((item) => {
-      const status = item.status || '待出行';
-      if (!statusMap[status]) statusMap[status] = { count: 0, sum: 0 };
-      statusMap[status].count += 1;
-      statusMap[status].sum += Number(item.price) || 0;
-    });
-    const orderStatus = Object.keys(statusMap).map((status) => ({
-      status: status,
-      count: statusMap[status].count,
-      sum: statusMap[status].sum
+    // 图表一：用户角色分布（环形饼图）
+    const roleStats = [
+      { name: '管理员', value: admins },
+      { name: '普通用户', value: users.length - admins }
+    ];
+
+    // 图表二：旅行笔记点赞数（柱）与段落数（折线，双轴）
+    const noteStats = notes.slice(0, 8).map((note) => ({
+      title: String(note.title || '').slice(0, 8),
+      likeCount: Number(note.likeCount) || 0,
+      paragraphs: (note.paragraphs || []).length
     }));
 
-    // 图表三：近 7 天订单数量（折线，按订单日期统计）
-    const dayMap = {};
-    for (let i = 6; i >= 0; i--) {
-      const day = new Date(Date.now() - i * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
-      dayMap[day] = 0;
-    }
-    orders.forEach((item) => {
-      if (dayMap[item.date] !== undefined) dayMap[item.date] += 1;
-    });
-    const recentDays = Object.keys(dayMap).map((day) => ({
-      date: day.slice(5).replace('-', '/'),
-      count: dayMap[day]
+    // 图表三：知识库文档片段分布（柱状）
+    const kbStats = kbFiles.slice(0, 8).map((file) => ({
+      name: String(file.name || '未命名文档').slice(0, 10),
+      chunks: (file.chunksData || []).length
     }));
 
     return Promise.resolve(deps.sendJson(res, 200, {
@@ -337,12 +327,12 @@ function handleAdminApi(req, res, pathname, method, url) {
       data: {
         notes: notes.length,
         users: users.length,
-        orders: orders.length,
-        revenue: revenue,
-        pending: pending,
-        orderTypes: orderTypes,
-        orderStatus: orderStatus,
-        recentDays: recentDays
+        admins: admins,
+        kbFiles: kbFiles.length,
+        kbChunks: kbChunks,
+        roleStats: roleStats,
+        noteStats: noteStats,
+        kbStats: kbStats
       }
     }));
   }

@@ -54,7 +54,8 @@
         { key: 'password', label: '密码', placeholder: '新增默认 123456；修改留空表示不更改' },
         { key: 'name', label: '姓名/昵称' },
         { key: 'phone', label: '手机号', placeholder: '11 位手机号' },
-        { key: 'role', label: '角色', type: 'select', options: ['user', 'admin'] }
+        { key: 'role', label: '角色', type: 'select', options: ['user', 'admin'] },
+        { key: 'createdAt', label: '注册日期', placeholder: '如 2026-12-05，留空默认今天' }
       ]
     }
   };
@@ -119,74 +120,66 @@
   function liuRenderCharts(data) {
     if (typeof echarts === 'undefined') return;
 
-    /* 图表一：订单类型分布（环形饼图） */
+    /* 图表一：用户角色分布（环形饼图） */
     var typesEl = document.getElementById('liu_ad_chart_types');
     if (typesEl) {
       liuCharts.types = liuCharts.types || echarts.init(typesEl);
       liuCharts.types.setOption({
-        tooltip: { trigger: 'item', formatter: '{b}: {c} 单（{d}%）' },
+        tooltip: { trigger: 'item', formatter: '{b}: {c} 人（{d}%）' },
         legend: { bottom: 0, itemWidth: 12, itemHeight: 12 },
-        color: ['#1677ff', '#18b566', '#ff9a2e', '#7b5cff'],
+        color: ['#1677ff', '#18b566'],
         series: [{
-          name: '订单类型',
+          name: '用户角色',
           type: 'pie',
           radius: ['42%', '66%'],
           center: ['50%', '44%'],
-          label: { formatter: '{b}\n{c} 单' },
+          label: { formatter: '{b}\n{c} 人' },
           itemStyle: { borderRadius: 6, borderColor: '#fff', borderWidth: 2 },
-          data: data.orderTypes && data.orderTypes.length ? data.orderTypes : [{ name: '暂无订单', value: 1 }]
+          data: data.roleStats && data.roleStats.length ? data.roleStats : [{ name: '暂无用户', value: 1 }]
         }]
       });
     }
 
-    /* 图表二：各状态订单金额（柱）与订单数量（折线，双轴） */
+    /* 图表二：旅行笔记点赞数（柱）与段落数（折线，双轴） */
     var citiesEl = document.getElementById('liu_ad_chart_cities');
     if (citiesEl) {
-      var cities = data.orderStatus || [];
+      var cities = data.noteStats || [];
       liuCharts.cities = liuCharts.cities || echarts.init(citiesEl);
       liuCharts.cities.setOption({
         tooltip: { trigger: 'axis' },
         legend: { bottom: 0 },
         grid: { left: 46, right: 52, top: 30, bottom: 40 },
-        xAxis: { type: 'category', data: cities.map(function (item) { return item.status; }) },
+        xAxis: { type: 'category', data: cities.map(function (item) { return item.title; }), axisLabel: { interval: 0 } },
         yAxis: [
-          { type: 'value', name: '金额(¥)' },
-          { type: 'value', name: '单数', minInterval: 1, splitLine: { show: false } }
+          { type: 'value', name: '点赞数', minInterval: 1 },
+          { type: 'value', name: '段落数', minInterval: 1, splitLine: { show: false } }
         ],
         series: [
-          { name: '订单金额', type: 'bar', barWidth: 34, itemStyle: { color: '#1677ff', borderRadius: [4, 4, 0, 0] },
-            data: cities.map(function (item) { return item.sum; }) },
-          { name: '订单数量', type: 'line', yAxisIndex: 1, smooth: true, itemStyle: { color: '#ff9a2e' },
+          { name: '点赞数', type: 'bar', barWidth: 34, itemStyle: { color: '#1677ff', borderRadius: [4, 4, 0, 0] },
+            data: cities.map(function (item) { return item.likeCount; }) },
+          { name: '段落数', type: 'line', yAxisIndex: 1, smooth: true, itemStyle: { color: '#ff9a2e' },
             lineStyle: { width: 3 },
-            data: cities.map(function (item) { return item.avgPrice; }) }
+            data: cities.map(function (item) { return item.paragraphs; }) }
         ]
       });
     }
 
-    /* 图表三：近 7 天订单量趋势（面积折线图） */
+    /* 图表三：知识库文档片段分布（柱状图） */
     var trendEl = document.getElementById('liu_ad_chart_trend');
     if (trendEl) {
-      var days = data.recentDays || [];
+      var docs = data.kbStats || [];
       liuCharts.trend = liuCharts.trend || echarts.init(trendEl);
       liuCharts.trend.setOption({
-        tooltip: { trigger: 'axis' },
-        grid: { left: 46, right: 30, top: 30, bottom: 34 },
-        xAxis: { type: 'category', boundaryGap: false, data: days.map(function (item) { return item.date; }) },
-        yAxis: { type: 'value', minInterval: 1 },
+        tooltip: { trigger: 'axis', formatter: '{b}: {c} 个片段' },
+        grid: { left: 56, right: 30, top: 30, bottom: 34 },
+        xAxis: { type: 'category', data: docs.map(function (item) { return item.name; }), axisLabel: { interval: 0 } },
+        yAxis: { type: 'value', name: '片段数', minInterval: 1 },
         series: [{
-          name: '订单量',
-          type: 'line',
-          smooth: true,
-          symbolSize: 8,
-          itemStyle: { color: '#18b566' },
-          lineStyle: { width: 3, color: '#18b566' },
-          areaStyle: {
-            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-              { offset: 0, color: 'rgba(24,181,102,0.28)' },
-              { offset: 1, color: 'rgba(24,181,102,0.02)' }
-            ])
-          },
-          data: days.map(function (item) { return item.count; })
+          name: '片段数',
+          type: 'bar',
+          barWidth: 60,
+          itemStyle: { color: '#18b566', borderRadius: [4, 4, 0, 0] },
+          data: docs.map(function (item) { return item.chunks; })
         }]
       });
     }
@@ -198,9 +191,9 @@
       var data = result.data || {};
       document.getElementById('liu_ad_stat_notes').textContent = data.notes || 0;
       document.getElementById('liu_ad_stat_users').textContent = data.users || 0;
-      document.getElementById('liu_ad_stat_orders').textContent = data.orders || 0;
-      document.getElementById('liu_ad_stat_revenue').textContent = data.revenue || 0;
-      document.getElementById('liu_ad_stat_pending').textContent = data.pending || 0;
+      document.getElementById('liu_ad_stat_admins').textContent = data.admins || 0;
+      document.getElementById('liu_ad_stat_kbfiles').textContent = data.kbFiles || 0;
+      document.getElementById('liu_ad_stat_kbchunks').textContent = data.kbChunks || 0;
       liuRenderCharts(data);   // 图表由统计接口真实数据驱动
     });
   }
