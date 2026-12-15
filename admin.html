@@ -28,7 +28,6 @@
       <button type="button" class="liu_ad_nav liu_active" data-view="overview">数据概览</button>
       <button type="button" class="liu_ad_nav" data-view="notes">笔记管理</button>
       <button type="button" class="liu_ad_nav" data-view="users">用户管理</button>
-      <button type="button" class="liu_ad_nav" data-view="orders">订单管理</button>
       <button type="button" class="liu_ad_nav" data-view="kb">知识库管理</button>
     </nav>
     <p class="liu_ad_side_tip">
@@ -84,7 +83,7 @@
       </div>
     </section>
 
-    <!-- 三个实体管理视图（表格由 JS 渲染） -->
+    <!-- 实体管理视图（表格由 JS 渲染）：笔记 / 用户，订单数据由前台「我的行程」消费 -->
     <section class="liu_ad_view" id="liu_ad_view_notes">
       <h2>笔记管理</h2>
       <p class="liu_ad_sub">管理前台「行程」页旅行灵感列表与笔记详情内容</p>
@@ -121,25 +120,6 @@
         </table>
       </div>
       <div class="liu_ad_pager" id="liu_ad_pager_users"></div>
-    </section>
-
-    <section class="liu_ad_view" id="liu_ad_view_orders">
-      <h2>订单管理</h2>
-      <p class="liu_ad_sub">管理前台「我的行程」中的订单数据</p>
-      <div class="liu_ad_toolbar">
-        <input type="search" class="liu_ad_search" id="liu_ad_search_orders" placeholder="搜索订单号 / 标题 / 联系人 / 状态">
-        <button type="button" class="liu_ad_btn" data-search="orders">搜索</button>
-        <button type="button" class="liu_ad_btn_ghost liu_ad_btn" data-reset="orders">重置</button>
-        <button type="button" class="liu_ad_btn liu_ad_btn_primary" data-add="orders">+ 新增订单</button>
-        <span class="liu_ad_toolbar_info" id="liu_ad_info_orders"></span>
-      </div>
-      <div class="liu_ad_table_wrap">
-        <table class="liu_ad_table">
-          <thead><tr id="liu_ad_thead_orders"></tr></thead>
-          <tbody id="liu_ad_tbody_orders"></tbody>
-        </table>
-      </div>
-      <div class="liu_ad_pager" id="liu_ad_pager_orders"></div>
     </section>
 
     <!-- AI 知识库管理（原独立 kb.html 页面的功能，整合进后台） -->

@@ -13,8 +13,8 @@
  *              POST   /api/admin/:entity             新增
  *              PUT    /api/admin/:entity/:id         修改
  *              DELETE /api/admin/:entity/:id         删除
- *   3. 三个实体：notes（旅行笔记，trip 灵感列表）、users（注册账号）、orders（订单），
- *      notes 存于 detail.json（对象型，按 type 过滤），users/orders 为数组型，全部对齐前台真实内容
+ *   3. 双实体：notes（旅行笔记，trip 灵感列表）、users（注册账号），
+ *      notes 存于 detail.json（对象型，按 type 过滤），users 为数组型；订单数据仅由前台接口消费
  *
  * 响应统一为 { code, msg, data }；密码使用 sha256 加盐加密存储；token 持久化于 data/tokens.json。
  */
@@ -43,13 +43,6 @@ const ENTITIES = {
     fields: ['username', 'name', 'phone', 'role'],   // 密码不走白名单，由下方专用逻辑加密处理
     numberFields: [],
     protectedUsername: 'liu'                         // 内置管理员账号禁止删除
-  },
-  orders: {
-    file: 'orders.json',
-    idPrefix: 'Q',
-    searchFields: ['id', 'type', 'title', 'contact', 'phone', 'status'],
-    fields: ['type', 'title', 'date', 'count', 'price', 'status', 'contact', 'phone'],
-    numberFields: ['count', 'price']
   }
 };
 
@@ -355,7 +348,7 @@ function handleAdminApi(req, res, pathname, method, url) {
   }
 
   // /api/admin/:entity 及 /api/admin/:entity/:id
-  const match = pathname.match(/^\/api\/admin\/(notes|users|orders)(?:\/([^/]+))?$/);
+  const match = pathname.match(/^\/api\/admin\/(notes|users)(?:\/([^/]+))?$/);
   if (!match) return Promise.resolve(false);
   if (!checkAdminAuth(req, res, url)) return Promise.resolve(true);
 
@@ -372,10 +365,6 @@ function handleAdminApi(req, res, pathname, method, url) {
     const filtered = kw
       ? all.filter((item) => config.searchFields.some((field) => String(item[field] || '').toLowerCase().indexOf(kw) >= 0))
       : all;
-    // 订单按日期倒序（新的在前），其余实体保持原有顺序
-    if (entityName === 'orders') {
-      filtered.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
-    }
     const total = filtered.length;
     const pages = Math.max(1, Math.ceil(total / size));
     const start = (page - 1) * size;
@@ -419,7 +408,7 @@ function handleAdminApi(req, res, pathname, method, url) {
         raw[item.id] = item;
         deps.writeJson(config.file, raw);
       } else {
-        // 数组型存储（orders.json）：头插保持最新在前
+        // 数组型存储（users.json）：头插保持最新在前
         const all = deps.readJson(config.file);
         all.unshift(item);
         deps.writeJson(config.file, all);

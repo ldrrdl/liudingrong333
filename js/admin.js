@@ -5,7 +5,7 @@
  * 功能：
  *   1. 登录态校验：页面加载时通过 GET /api/user/me 校验 token，未登录跳转 login.html
  *   2. 数据概览：调用 GET /api/admin/overview 渲染统计卡片
- *   3. 三实体（旅行笔记 notes / 注册用户 users / 订单 orders）的分页列表、关键词搜索、
+ *   3. 双实体（旅行笔记 notes / 注册用户 users）的分页列表、关键词搜索、
  *      新增、编辑、删除，统一调用 /api/admin/:entity 系列接口
  *   4. AI 知识库管理（原 kb.html 页面功能整合）：文件上传解析、示例文档、列表与删除，
  *      调用 /api/kb/upload|files|sample|files/:id 接口
@@ -16,7 +16,7 @@
 
   var TOKEN_KEY = 'liu_token';
 
-  /* ---------------- 实体配置：表格列与表单字段（与前台内容对齐：笔记 / 用户 / 订单） ---------------- */
+  /* ---------------- 实体配置：表格列与表单字段（与前台内容对齐：笔记 / 用户） ---------------- */
   var LIU_ENTITIES = {
     notes: {
       title: '笔记',
@@ -55,29 +55,6 @@
         { key: 'name', label: '姓名/昵称' },
         { key: 'phone', label: '手机号', placeholder: '11 位手机号' },
         { key: 'role', label: '角色', type: 'select', options: ['user', 'admin'] }
-      ]
-    },
-    orders: {
-      title: '订单',
-      columns: [
-        { key: 'id', label: '订单号' },
-        { key: 'type', label: '类型', tag: true },
-        { key: 'title', label: '订单标题', wrap: true },
-        { key: 'date', label: '出行日期' },
-        { key: 'count', label: '人数/间数' },
-        { key: 'price', label: '金额(¥)' },
-        { key: 'contact', label: '联系人' },
-        { key: 'status', label: '状态', tag: true }
-      ],
-      form: [
-        { key: 'type', label: '订单类型', type: 'select', options: ['机票', '酒店', '火车票', '门票'], required: true },
-        { key: 'title', label: '订单标题', required: true },
-        { key: 'date', label: '出行日期', type: 'date' },
-        { key: 'count', label: '人数/间数', type: 'number' },
-        { key: 'price', label: '金额(¥)', type: 'number', required: true },
-        { key: 'status', label: '订单状态', type: 'select', options: ['待出行', '已完成', '已取消'] },
-        { key: 'contact', label: '联系人' },
-        { key: 'phone', label: '联系电话' }
       ]
     }
   };
