@@ -9,6 +9,7 @@
  *   GET    /api/trains               火车票列表
  *   GET    /api/tickets              门票玩乐列表
  *   GET    /api/detail?id=&type=     内容详情
+ *   GET    /api/site                 站点页面配置（宫格/节日横幅/看世界灵感卡）
  *   GET    /api/search?kw=           全站搜索
  *   GET    /api/orders               订单列表        POST /api/orders 新增订单
  *   PATCH  /api/orders/:id           修改订单状态    DELETE /api/orders/:id 删除订单
@@ -120,6 +121,13 @@ exports.deleteOrder = function (req, res) {
   const removed = orders.splice(index, 1)[0];
   store.writeJson('orders.json', orders);
   sendJson(res, 200, { code: 0, msg: 'ok', data: removed });
+};
+
+/* ----------------------------- 站点页面配置（公开读） ----------------------------- */
+
+/* 前台页面可变内容：宫格入口文字 / 节日优惠横幅 / 看世界灵感卡，后台「页面配置」维护 */
+exports.getSite = function (req, res) {
+  sendJson(res, 200, { code: 0, msg: 'ok', data: store.readJson('site.json') });
 };
 
 /* ----------------------------- 用户资料接口 ----------------------------- */

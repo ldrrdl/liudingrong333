@@ -34,7 +34,7 @@ const adminController = require('./controllers/adminController')({
     let chunks = '';
     req.on('data', (chunk) => { chunks += chunk; });
     req.on('end', () => {
-      try { resolve(chunks ? JSON.parse(chunks) : {}); }
+      try { resolve(chunks ? JSON.parse(chunks.replace(/^\uFEFF/, '')) : {}); }  // 兼容 UTF-8 BOM
       catch (error) { resolve({}); }
     });
   })

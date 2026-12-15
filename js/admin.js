@@ -381,6 +381,62 @@
     });
   }
 
+  /* ---------------- 页面配置（首页宫格文字 / 节日优惠横幅 / 看世界灵感卡） ---------------- */
+  function liuBindSite() {
+    var gridEl = document.getElementById('liu_ad_site_grid');
+    var promoEl = document.getElementById('liu_ad_site_promo');
+    var worldEl = document.getElementById('liu_ad_site_world');
+    var infoEl = document.getElementById('liu_ad_site_info');
+    if (!gridEl || !promoEl || !worldEl || !infoEl) return;
+    function liuSiteField(label, value, key, idx) {
+      var safe = String(value === undefined || value === null ? '' : value).replace(/"/g, '&quot;');
+      return '<div class="liu_ad_form_row"><label>' + label + '</label>' +
+        '<input type="text" data-key="' + key + '" data-idx="' + idx + '" value="' + safe + '"></div>';
+    }
+    liuRequest('/api/admin/site').then(function (result) {
+      if (!result || result.code !== 0) {
+        infoEl.textContent = '页面配置加载失败';
+        return;
+      }
+      var site = result.data;
+      // ① 宫格：12 个入口文字，主入口（含 liu_entry_main）附带副标题输入框
+      gridEl.innerHTML = site.grid.map(function (item, i) {
+        var html = liuSiteField('入口' + (i + 1) + '　文字', item.name, 'name', i);
+        if (String(item.cls || '').indexOf('liu_entry_main') >= 0) html += liuSiteField('　└ 副标题', item.sub, 'sub', i);
+        return html;
+      }).join('');
+      // ② 节日优惠横幅：节日名 / 文案 / 插画路径 / 图片描述
+      promoEl.innerHTML =
+        liuSiteField('节日名称', site.promo.name, 'name', 'promo') +
+        liuSiteField('优惠文案', site.promo.text, 'text', 'promo') +
+        liuSiteField('插画路径', site.promo.image, 'image', 'promo') +
+        liuSiteField('图片描述', site.promo.alt, 'alt', 'promo');
+      // ③ 看世界灵感卡：第一张为大卡，其余为缩略图卡
+      worldEl.innerHTML = site.worldCards.map(function (card, i) {
+        var label = card.big ? '灵感大卡' : '灵感卡' + (i + 1);
+        return liuSiteField(label + '　标题', card.title, 'title', i) +
+          liuSiteField('　└ 描述', card.desc, 'desc', i) +
+          liuSiteField('　└ 图片路径', card.image, 'image', i);
+      }).join('');
+
+      // 保存：收集输入框回填后全量 PUT（前台 /api/site 立即生效）
+      document.getElementById('liu_ad_site_save').addEventListener('click', function () {
+        document.querySelectorAll('#liu_ad_view_site input').forEach(function (input) {
+          var key = input.dataset.key;
+          var idx = input.dataset.idx;
+          var value = input.value.trim();
+          if (idx === 'promo') site.promo[key] = value;
+          else if (site.worldCards[idx] && ['title', 'desc', 'image'].indexOf(key) >= 0) site.worldCards[idx][key] = value;
+          else if (site.grid[idx] && ['name', 'sub'].indexOf(key) >= 0) site.grid[idx][key] = value;
+        });
+        infoEl.textContent = '保存中…';
+        liuRequest('/api/admin/site', { method: 'PUT', body: site }).then(function (saveResult) {
+          infoEl.textContent = saveResult && saveResult.code === 0 ? '✅ 保存成功，前台刷新即可看到' : '❌ ' + ((saveResult && saveResult.msg) || '保存失败');
+        });
+      });
+    });
+  }
+
   /* 知识库区块事件绑定（上传 / 拖拽 / 示例 / 刷新 / 删除） */
   function liuBindKb() {
     var fileInput = document.getElementById('liu_ad_kb_file');
@@ -447,6 +503,7 @@
     Object.keys(LIU_ENTITIES).forEach(liuLoadEntity);
     liuBindKb();
     liuKbLoadList();   // 知识库列表初始加载（视图隐藏时预取，切换即显示）
+    liuBindSite();     // 页面配置：加载宫格/横幅/灵感卡表单并绑定保存
 
     /* 2. 侧边导航切换 */
     document.querySelectorAll('.liu_ad_nav').forEach(function (button) {

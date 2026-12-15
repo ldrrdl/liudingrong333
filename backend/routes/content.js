@@ -20,6 +20,7 @@ router.get('/hotels', ctrl.listHotels);
 router.get('/trains', ctrl.listTrains);
 router.get('/tickets', ctrl.listTickets);
 router.get('/detail', ctrl.getDetail);
+router.get('/site', ctrl.getSite);
 
 /* 全站搜索 */
 router.get('/search', ctrl.search);

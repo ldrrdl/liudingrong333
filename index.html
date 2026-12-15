@@ -67,6 +67,40 @@
 <script src="js/api.js"></script>
 <script src="js/common.js"></script>
 <script src="js/app.js"></script>
+<script>
+/* 首页可变内容：宫格入口文字与节日优惠横幅，由后台「页面配置」维护（GET /api/site）
+   渲染失败或服务未启动时保留下方静态默认内容 */
+(function () {
+  'use strict';
+  fetch('/api/site')
+    .then(function (response) { return response.json(); })
+    .then(function (result) {
+      if (result.code !== 0 || !result.data) return;
+      var site = result.data;
+      // 宫格入口：数据含样式类/角标/图标，只可改文字（name/sub/badge）
+      var grid = document.querySelector('.liu_entry_grid');
+      if (grid && Array.isArray(site.grid) && site.grid.length) {
+        grid.innerHTML = site.grid.map(function (item) {
+          return '<a class="liu_entry ' + (item.cls || '') + '">' +
+            (item.badge ? '<span class="liu_badge">' + item.badge + '</span>' : '') +
+            '<b class="liu_entry_art">' + (item.art || '') + '</b>' +
+            (item.sub ? '<strong>' + item.name + '</strong><small>' + item.sub + '</small>' : '<span>' + item.name + '</span>') +
+            '</a>';
+        }).join('');
+      }
+      // 节日优惠横幅：节日名 / 文案 / 插画均可替换
+      var promo = site.promo;
+      var promoEl = document.querySelector('.liu_promo');
+      if (promoEl && promo && promo.name) {
+        var img = promoEl.querySelector('img');
+        if (img && promo.image) { img.src = promo.image; img.alt = promo.alt || promo.name + '活动插画'; }
+        var text = promoEl.querySelector('.liu_promo_text');
+        if (text) text.innerHTML = '<strong>' + promo.name + '</strong><span>' + (promo.text || '') + '</span>';
+      }
+    })
+    .catch(function () { /* 服务不可用时保持静态默认内容 */ });
+})();
+</script>
 <script src="js/kk.js"></script>
 
 

@@ -56,6 +56,31 @@
 <script src="js/api.js"></script>
 <script src="js/common.js"></script>
 <script src="js/app.js"></script>
+<script>
+/* 看世界灵感板块：圣诞元旦大卡 + 出行推荐卡，由后台「页面配置」维护（GET /api/site）
+   渲染失败或服务未启动时保留静态默认卡片 */
+(function () {
+  'use strict';
+  fetch('/api/site')
+    .then(function (response) { return response.json(); })
+    .then(function (result) {
+      if (result.code !== 0 || !result.data || !Array.isArray(result.data.worldCards) || !result.data.worldCards.length) return;
+      var grid = document.querySelector('.liu_world_grid');
+      if (!grid) return;
+      grid.innerHTML = result.data.worldCards.map(function (card) {
+        if (card.big) {
+          // 大卡：整图 + 左下角标签
+          return '<a class="liu_world_card liu_big"><img src="' + card.image + '" alt="' + card.title + '">' +
+            '<span class="liu_world_card_label">' + card.title + '</span></a>';
+        }
+        // 小卡：缩略图 + 标题 + 描述
+        return '<a class="liu_world_card"><div class="liu_world_thumb"><img src="' + card.image + '" alt="' + card.title + '"></div>' +
+          '<div class="liu_world_info"><b>' + card.title + '</b><small>' + (card.desc || '') + '</small></div></a>';
+      }).join('');
+    })
+    .catch(function () { /* 服务不可用时保持静态默认内容 */ });
+})();
+</script>
 <script src="js/kk.js"></script>
 
 

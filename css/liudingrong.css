@@ -2415,6 +2415,15 @@ input, select, textarea { font-family: inherit; outline: none; }
   column-gap: 12px;
 }
 
+/* 页面配置页签：分组标题 */
+.liu_ad_group_title {
+  font-size: 14px;
+  color: #2a3550;
+  margin: 18px 0 10px;
+  padding-left: 8px;
+  border-left: 3px solid #1677ff;
+}
+
 .liu_ad_modal_foot {
   display: flex;
   justify-content: flex-end;

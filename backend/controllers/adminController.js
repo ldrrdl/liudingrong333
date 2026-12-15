@@ -347,6 +347,42 @@ function handleAdminApi(req, res, pathname, method, url) {
     }));
   }
 
+  // /api/admin/site 页面配置：宫格文字 / 节日优惠横幅 / 看世界灵感卡（GET 读取，PUT 全量保存）
+  if (pathname === '/api/admin/site' && (method === 'GET' || method === 'PUT')) {
+    if (!checkAdminAuth(req, res, url)) return Promise.resolve(true);
+    if (method === 'GET') {
+      return Promise.resolve(deps.sendJson(res, 200, { code: 0, msg: 'ok', data: deps.readJson('site.json') }));
+    }
+    return deps.readBody(req).then((body) => {
+      const site = body || {};
+      // 基础结构校验：宫格与灵感卡为数组，横幅为对象；文字字段统一为字符串
+      if (!Array.isArray(site.grid) || !Array.isArray(site.worldCards) || typeof site.promo !== 'object') {
+        return Promise.resolve(reply(res, 200, 1, '配置结构不正确：grid 与 worldCards 需为数组，promo 需为对象'));
+      }
+      site.grid = site.grid.slice(0, 12).map((item) => ({
+        name: String(item.name || '').trim() || '入口',
+        sub: String(item.sub || '').trim(),
+        badge: String(item.badge || '').trim(),
+        cls: String(item.cls || '').trim(),
+        art: String(item.art || '').trim()
+      }));
+      site.promo = {
+        name: String(site.promo.name || '').trim() || '节日大促',
+        text: String(site.promo.text || '').trim(),
+        image: String(site.promo.image || '').trim() || 'images/home-promo.svg',
+        alt: String(site.promo.alt || '').trim() || '节日大促活动插画'
+      };
+      site.worldCards = site.worldCards.slice(0, 8).map((item) => ({
+        title: String(item.title || '').trim() || '推荐',
+        desc: String(item.desc || '').trim(),
+        image: String(item.image || '').trim(),
+        big: Boolean(item.big)
+      }));
+      deps.writeJson('site.json', site);
+      return Promise.resolve(reply(res, 200, 0, '保存成功', site));
+    });
+  }
+
   // /api/admin/:entity 及 /api/admin/:entity/:id
   const match = pathname.match(/^\/api\/admin\/(notes|users)(?:\/([^/]+))?$/);
   if (!match) return Promise.resolve(false);

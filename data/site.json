@@ -1,0 +1,29 @@
+{
+  "grid": [
+    { "name": "酒店", "sub": "特价酒店", "badge": "", "cls": "liu_entry_main liu_entry_orange", "art": "🏨" },
+    { "name": "民宿·客栈", "sub": "", "badge": "有补贴", "cls": "liu_entry_peach", "art": "🏠" },
+    { "name": "海外酒店", "sub": "", "badge": "", "cls": "liu_entry_peach", "art": "🌍" },
+    { "name": "特价酒店", "sub": "", "badge": "", "cls": "liu_entry_peach", "art": "🏨" },
+    { "name": "机票", "sub": "低价机票", "badge": "", "cls": "liu_entry_main liu_entry_blue", "art": "✈️" },
+    { "name": "火车·高铁", "sub": "", "badge": "", "cls": "liu_entry_sky", "art": "🚆" },
+    { "name": "租车自驾", "sub": "", "badge": "有补贴", "cls": "liu_entry_sky", "art": "🚗" },
+    { "name": "接送/送机", "sub": "", "badge": "", "cls": "liu_entry_sky", "art": "🚐" },
+    { "name": "旅游", "sub": "出境/国内游", "badge": "", "cls": "liu_entry_main liu_entry_green", "art": "🌴" },
+    { "name": "门票·日游", "sub": "", "badge": "", "cls": "liu_entry_mint", "art": "🎫" },
+    { "name": "跟团游", "sub": "", "badge": "", "cls": "liu_entry_mint", "art": "🚌" },
+    { "name": "借钱/分期", "sub": "", "badge": "", "cls": "liu_entry_mint", "art": "💰" }
+  ],
+  "promo": {
+    "name": "春节大促",
+    "text": "团圆游世界·至高直减¥2000",
+    "image": "images/home-promo.svg",
+    "alt": "春节大促活动插画"
+  },
+  "worldCards": [
+    { "title": "圣诞元旦推荐地", "desc": "", "image": "images/world-fireworks.svg", "big": true },
+    { "title": "12月去哪儿玩", "desc": "38121人推荐", "image": "images/world-snow2.svg", "big": false },
+    { "title": "张家界", "desc": "银装素裹，绝美雾凇", "image": "images/world-snow1.svg", "big": false },
+    { "title": "黄山", "desc": "登山赏雪泡温泉", "image": "images/world-dec.svg", "big": false },
+    { "title": "长春", "desc": "仙境漂流新玩法", "image": "images/world-snow3.svg", "big": false }
+  ]
+}
