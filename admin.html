@@ -26,8 +26,8 @@
   <aside class="liu_ad_side">
     <nav>
       <button type="button" class="liu_ad_nav liu_active" data-view="overview">数据概览</button>
-      <button type="button" class="liu_ad_nav" data-view="flights">机票管理</button>
-      <button type="button" class="liu_ad_nav" data-view="hotels">酒店管理</button>
+      <button type="button" class="liu_ad_nav" data-view="notes">笔记管理</button>
+      <button type="button" class="liu_ad_nav" data-view="destinations">目的地管理</button>
       <button type="button" class="liu_ad_nav" data-view="orders">订单管理</button>
       <button type="button" class="liu_ad_nav" data-view="kb">知识库管理</button>
     </nav>
@@ -46,12 +46,12 @@
       <p class="liu_ad_sub">统计数据来自后台统计接口 /api/admin/overview，真实数据驱动</p>
       <div class="liu_ad_cards">
         <div class="liu_ad_card">
-          <div class="liu_ad_card_label">机票商品数</div>
-          <div class="liu_ad_card_value" id="liu_ad_stat_flights">--</div>
+          <div class="liu_ad_card_label">旅行笔记数</div>
+          <div class="liu_ad_card_value" id="liu_ad_stat_notes">--</div>
         </div>
         <div class="liu_ad_card liu_card_green">
-          <div class="liu_ad_card_label">酒店商品数</div>
-          <div class="liu_ad_card_value" id="liu_ad_stat_hotels">--</div>
+          <div class="liu_ad_card_label">目的地城市数</div>
+          <div class="liu_ad_card_value" id="liu_ad_stat_destinations">--</div>
         </div>
         <div class="liu_ad_card liu_card_orange">
           <div class="liu_ad_card_label">订单总数</div>
@@ -74,7 +74,7 @@
           <div class="liu_ad_chart" id="liu_ad_chart_types"></div>
         </div>
         <div class="liu_ad_chart_card">
-          <h3>各城市酒店数量与平均价格</h3>
+          <h3>各城市目的地数量与人均预算</h3>
           <div class="liu_ad_chart" id="liu_ad_chart_cities"></div>
         </div>
       </div>
@@ -85,42 +85,42 @@
     </section>
 
     <!-- 三个实体管理视图（表格由 JS 渲染） -->
-    <section class="liu_ad_view" id="liu_ad_view_flights">
-      <h2>机票管理</h2>
-      <p class="liu_ad_sub">管理前台首页机票列表与订单内容</p>
+    <section class="liu_ad_view" id="liu_ad_view_notes">
+      <h2>笔记管理</h2>
+      <p class="liu_ad_sub">管理前台「行程」页旅行灵感列表与笔记详情内容</p>
       <div class="liu_ad_toolbar">
-        <input type="search" class="liu_ad_search" id="liu_ad_search_flights" placeholder="搜索航班号 / 航司 / 出发到达城市">
-        <button type="button" class="liu_ad_btn" data-search="flights">搜索</button>
-        <button type="button" class="liu_ad_btn_ghost liu_ad_btn" data-reset="flights">重置</button>
-        <button type="button" class="liu_ad_btn liu_ad_btn_primary" data-add="flights">+ 新增机票</button>
-        <span class="liu_ad_toolbar_info" id="liu_ad_info_flights"></span>
+        <input type="search" class="liu_ad_search" id="liu_ad_search_notes" placeholder="搜索笔记标题 / 副标题 / 作者">
+        <button type="button" class="liu_ad_btn" data-search="notes">搜索</button>
+        <button type="button" class="liu_ad_btn_ghost liu_ad_btn" data-reset="notes">重置</button>
+        <button type="button" class="liu_ad_btn liu_ad_btn_primary" data-add="notes">+ 新增笔记</button>
+        <span class="liu_ad_toolbar_info" id="liu_ad_info_notes"></span>
       </div>
       <div class="liu_ad_table_wrap">
         <table class="liu_ad_table">
-          <thead><tr id="liu_ad_thead_flights"></tr></thead>
-          <tbody id="liu_ad_tbody_flights"></tbody>
+          <thead><tr id="liu_ad_thead_notes"></tr></thead>
+          <tbody id="liu_ad_tbody_notes"></tbody>
         </table>
       </div>
-      <div class="liu_ad_pager" id="liu_ad_pager_flights"></div>
+      <div class="liu_ad_pager" id="liu_ad_pager_notes"></div>
     </section>
 
-    <section class="liu_ad_view" id="liu_ad_view_hotels">
-      <h2>酒店管理</h2>
-      <p class="liu_ad_sub">管理前台酒店列表与详情内容</p>
+    <section class="liu_ad_view" id="liu_ad_view_destinations">
+      <h2>目的地管理</h2>
+      <p class="liu_ad_sub">管理前台「看世界」页城市卡片与目的地指南详情</p>
       <div class="liu_ad_toolbar">
-        <input type="search" class="liu_ad_search" id="liu_ad_search_hotels" placeholder="搜索酒店名 / 城市 / 地址">
-        <button type="button" class="liu_ad_btn" data-search="hotels">搜索</button>
-        <button type="button" class="liu_ad_btn_ghost liu_ad_btn" data-reset="hotels">重置</button>
-        <button type="button" class="liu_ad_btn liu_ad_btn_primary" data-add="hotels">+ 新增酒店</button>
-        <span class="liu_ad_toolbar_info" id="liu_ad_info_hotels"></span>
+        <input type="search" class="liu_ad_search" id="liu_ad_search_destinations" placeholder="搜索目的地名称 / 城市 / 简介">
+        <button type="button" class="liu_ad_btn" data-search="destinations">搜索</button>
+        <button type="button" class="liu_ad_btn_ghost liu_ad_btn" data-reset="destinations">重置</button>
+        <button type="button" class="liu_ad_btn liu_ad_btn_primary" data-add="destinations">+ 新增目的地</button>
+        <span class="liu_ad_toolbar_info" id="liu_ad_info_destinations"></span>
       </div>
       <div class="liu_ad_table_wrap">
         <table class="liu_ad_table">
-          <thead><tr id="liu_ad_thead_hotels"></tr></thead>
-          <tbody id="liu_ad_tbody_hotels"></tbody>
+          <thead><tr id="liu_ad_thead_destinations"></tr></thead>
+          <tbody id="liu_ad_tbody_destinations"></tbody>
         </table>
       </div>
-      <div class="liu_ad_pager" id="liu_ad_pager_hotels"></div>
+      <div class="liu_ad_pager" id="liu_ad_pager_destinations"></div>
     </section>
 
     <section class="liu_ad_view" id="liu_ad_view_orders">

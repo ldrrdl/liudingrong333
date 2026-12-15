@@ -8,7 +8,7 @@
 ## 一、项目概述
 
 在"去哪儿旅行"APP 移动端仿制网页基础上，实现 LLM 应用设计的知识库管理（RAG）方向：
-本地文件上传解析 → 切分入库 → 关键词检索 → 大模型生成回答，以可拖动的卡通地球悬浮球"kk"作为问答入口；另含后台管理系统（登录鉴权、三实体增删改查、AI 知识库管理、ECharts 仪表盘）。
+本地文件上传解析 → 切分入库 → 关键词检索 → 大模型生成回答，以可拖动的卡通地球悬浮球"kk"作为问答入口；另含后台管理系统（登录鉴权、三实体增删改查——笔记/目的地/订单对齐前台内容、AI 知识库管理、ECharts 仪表盘）。
 
 - 运行方式：`node backend/server.js`，访问 `http://localhost:8516`（不要双击 HTML 文件打开）
 - 后台演示账号：`liu / 123456`（管理员，登录后只能停留在后台管理页面 admin.html，不能进入前台页面）；前台演示账号：`user1 / 123456`（普通用户，不能进入后台页面；后端 /api/admin/* 返回 403、/api/kb/* 返回 401，前端页面双重校验）
@@ -35,7 +35,7 @@
 │   ├── controllers/       控制器层：contentController.js / adminController.js / aiController.js
 │   ├── models/db.js       数据层（SQLite + JSON 文件统一读写）
 │   └── middleware/        中间件：logger.js（请求日志）/ notFound.js（404 兜底）
-├── data/*.json            JSON 数据存储（users/tokens/flights/hotels/orders/kb 等）
+├── data/*.json            JSON 数据存储（users/tokens/orders/kb 等；detail.json 为笔记与目的地内容源）
 ├── uploads/               知识库上传文件（gitignore）
 ├── images/                全部图片资源（本地化，禁止外链）
 └── 24002120516-刘丁荣-*.md/.sql   过程文档（提示词/接口/数据库）

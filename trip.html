@@ -21,14 +21,8 @@
 </section>
 <div class="liu_sheet liu_trip_sheet">
   <h2 class="liu_inspire_title">旅行灵感</h2>
-  <div class="liu_inspire_pair">
-    <a class="liu_inspire_card" href="note-detail.html?id=n1"><img src="images/trip-lake.svg" alt="山水营地"><p><span class="liu_inspire_line">京郊小桂林｜带小狗游山</span><span class="liu_inspire_line">玩水 ⛰️ 坐快艇 🚤 徒步 🐾</span></p></a>
-    <a class="liu_inspire_card" href="note-detail.html?id=n2"><img src="images/trip-beijing.svg" alt="北京民宿室内"><p><span class="liu_inspire_line">京郊宝藏度假民宿，乡野</span><span class="liu_inspire_line">生活治愈身心</span></p></a>
-  </div>
-  <div class="liu_inspire_pair liu_inspire_extra">
-    <div class="liu_inspire_mini"><i class="liu_mini_avatar"></i><small>带狗狗游山玩水的小分队</small><span>♡ 49</span></div>
-    <div class="liu_inspire_mini"><i class="liu_mini_avatar liu_mini_avatar_blue"></i><small>京郊宝藏民宿体验官</small><span>♡ 49</span></div>
-  </div>
+  <!-- 灵感列表：数据来自 /api/detail?type=note（后台笔记管理维护），服务不可用时回退本地兜底数据 -->
+  <div id="liu_inspire_list"></div>
 </div>
   </main>
 <nav class="liu_tabbar">
@@ -43,6 +37,50 @@
 <script src="js/api.js"></script>
 <script src="js/common.js"></script>
 <script src="js/app.js"></script>
+<script>
+/* 旅行灵感列表：URL 由后台「笔记管理」维护（detail.json 中 type=note 的条目）
+   GET /api/detail?type=note -> 渲染灵感卡片；标题拆两行保持原版式，末尾渲染作者与点赞行 */
+(function () {
+  'use strict';
+  var listEl = document.getElementById('liu_inspire_list');
+  function liuRenderNotes(notes) {
+    if (!notes || !notes.length) {
+      listEl.innerHTML = '<p style="color:#98a2ae;font-size:13px">暂无旅行灵感，去后台「笔记管理」添加吧～</p>';
+      return;
+    }
+    var cards = notes.slice(0, 4).map(function (note, index) {
+      var title = note.title || '旅行笔记';
+      var half = Math.ceil(title.length / 2);            // 标题拆成两行展示，与原静态版式一致
+      var line1 = title.slice(0, half);
+      var line2 = title.slice(half) || ' ';
+      return '<a class="liu_inspire_card" href="note-detail.html?id=' + encodeURIComponent(note.id) + '">' +
+        '<img src="' + (note.image || 'images/trip-lake.svg') + '" alt="' + title + '">' +
+        '<p><span class="liu_inspire_line">' + line1 + '</span><span class="liu_inspire_line">' + line2 + '</span></p></a>';
+    }).join('');
+    var minis = notes.slice(0, 4).map(function (note, index) {
+      var avatar = index % 2 === 1 ? ' liu_mini_avatar_blue' : '';   // 交替使用两种头像配色
+      return '<div class="liu_inspire_mini"><i class="liu_mini_avatar' + avatar + '"></i><small>' +
+        (note.author || '旅行达人') + '</small><span>♡ ' + (note.likeCount || 0) + '</span></div>';
+    }).join('');
+    listEl.innerHTML = '<div class="liu_inspire_pair">' + cards + '</div>' +
+      '<div class="liu_inspire_pair liu_inspire_extra">' + minis + '</div>';
+  }
+  fetch('/api/detail?type=note')
+    .then(function (response) { return response.json(); })
+    .then(function (result) {
+      if (result.code !== 0 || !result.data || !result.data.length) throw new Error('empty');
+      liuRenderNotes(result.data);
+    })
+    .catch(function () {
+      // 服务未启动时回退本地兜底数据（fallback-data.js 的 detail 中 type=note 条目）
+      var detail = (window.LIU_FALLBACK_DATA && window.LIU_FALLBACK_DATA.detail) || {};
+      var notes = Object.keys(detail)
+        .map(function (key) { return Object.assign({ id: key }, detail[key]); })
+        .filter(function (item) { return item.type === 'note'; });
+      liuRenderNotes(notes);
+    });
+})();
+</script>
 <script src="js/kk.js"></script>
 
 

@@ -1,6 +1,6 @@
 /**
  * 去哪儿旅行网页仿制项目 - 后台管理模块（账号认证 + 三实体后台 CRUD）
- * 作者：刘丁荣  学号：24002120516  时间：2026-12-09
+ * 作者：刘丁荣  学号：24002120516  时间：2026-12-15
  *
  * 提供：
  *   1. 账号体系：POST /api/login 与 /api/user/login（登录返回 token，别名同效）
@@ -13,7 +13,8 @@
  *              POST   /api/admin/:entity             新增
  *              PUT    /api/admin/:entity/:id         修改
  *              DELETE /api/admin/:entity/:id         删除
- *   3. 三个实体：flights（机票）、hotels（酒店）、orders（订单），覆盖前台列表与详情内容
+ *   3. 三个实体：notes（旅行笔记，trip 灵感列表）、destinations（目的地，看世界城市）、orders（订单），
+ *      前两个存于 detail.json（对象型，按 type 过滤），orders 为数组型，全部对齐前台真实内容
  *
  * 响应统一为 { code, msg, data }；密码使用 sha256 加盐加密存储；token 持久化于 data/tokens.json。
  */
@@ -24,19 +25,25 @@ const TOKEN_TTL = 7 * 24 * 60 * 60 * 1000;       // token 有效期：7 天
 
 /* 三实体的字段配置：搜索字段、可写字段白名单、数值字段、主键前缀 */
 const ENTITIES = {
-  flights: {
-    file: 'flights.json',
-    idPrefix: 'f',
-    searchFields: ['code', 'airline', 'from', 'to', 'plane', 'tag'],
-    fields: ['code', 'airline', 'from', 'to', 'depart', 'arrive', 'duration', 'price', 'original', 'plane', 'tag', 'seats'],
-    numberFields: ['price', 'original', 'seats']
+  // 笔记：trip.html 旅行灵感列表（/api/detail?type=note 消费），存于 detail.json（对象型，按 type 过滤）
+  notes: {
+    file: 'detail.json',
+    objectType: 'note',
+    idPrefix: 'n',
+    searchFields: ['title', 'subtitle', 'author'],
+    fields: ['title', 'subtitle', 'image', 'author', 'likeCount', 'paragraphs', 'tags'],
+    numberFields: ['likeCount'],
+    arrayFields: { paragraphs: '\n', tags: ',' }   // paragraphs 每行一段，tags 逗号分隔
   },
-  hotels: {
-    file: 'hotels.json',
-    idPrefix: 'h',
-    searchFields: ['name', 'city', 'address', 'desc'],
-    fields: ['name', 'city', 'image', 'star', 'price', 'score', 'comments', 'tags', 'address', 'desc'],
-    numberFields: ['star', 'price', 'score', 'comments']
+  // 目的地：world.html 城市卡片列表（/api/detail?type=destination 消费），同样存于 detail.json
+  destinations: {
+    file: 'detail.json',
+    objectType: 'destination',
+    idPrefix: 'd',
+    searchFields: ['title', 'city', 'intro'],
+    fields: ['title', 'city', 'image', 'price', 'intro', 'highlights', 'features'],
+    numberFields: ['price'],
+    arrayFields: { highlights: '\n', features: '\n' }
   },
   orders: {
     file: 'orders.json',
@@ -46,6 +53,15 @@ const ENTITIES = {
     numberFields: ['count', 'price']
   }
 };
+
+/* 读取实体数据：数组型文件（orders.json）直接返回；对象型文件（detail.json）按 type 过滤并把键并入 id */
+function loadEntity(config) {
+  const raw = deps.readJson(config.file);
+  if (!config.objectType) return raw;
+  return Object.entries(raw)
+    .filter((entry) => entry[1] && entry[1].type === config.objectType)
+    .map((entry) => Object.assign({ id: entry[0] }, entry[1]));
+}
 
 let deps = null; // 由 server.js 注入 readJson / writeJson / sendJson / readBody
 
@@ -269,9 +285,11 @@ function normalize(entityName, body) {
     if (body[field] === undefined || body[field] === null || body[field] === '') return;
     if (config.numberFields.indexOf(field) >= 0) {
       item[field] = Number(body[field]) || 0;
-    } else if (field === 'tags') {
-      // 标签支持 "a,b,c" 字符串或数组，统一存为数组
-      item[field] = Array.isArray(body[field]) ? body[field] : String(body[field]).split(/[,，、/\s]+/).filter(Boolean);
+    } else if (config.arrayFields && config.arrayFields[field]) {
+      // 数组字段：tags 按逗号分隔，paragraphs/highlights/features 按换行分段，统一存为数组
+      if (Array.isArray(body[field])) { item[field] = body[field]; return; }
+      const separator = config.arrayFields[field] === '\n' ? /\r?\n/ : /[,，、/\s]+/;
+      item[field] = String(body[field]).split(separator).map((part) => part.trim()).filter(Boolean);
     } else {
       item[field] = String(body[field]).trim();
     }
@@ -283,8 +301,8 @@ function handleAdminApi(req, res, pathname, method, url) {
   // 仪表盘统计数据（真实数据驱动：统计卡片 + 三张图表的数据）
   if (pathname === '/api/admin/overview' && method === 'GET') {
     if (!checkAdminAuth(req, res, url)) return Promise.resolve(true);
-    const flights = deps.readJson('flights.json');
-    const hotels = deps.readJson('hotels.json');
+    const notes = loadEntity(ENTITIES.notes);
+    const destinations = loadEntity(ENTITIES.destinations);
     const orders = deps.readJson('orders.json');
     const revenue = orders.reduce((sum, item) => sum + (Number(item.price) || 0), 0);
     const pending = orders.filter((item) => item.status === '待出行').length;
@@ -294,14 +312,14 @@ function handleAdminApi(req, res, pathname, method, url) {
     orders.forEach((item) => { typeCount[item.type] = (typeCount[item.type] || 0) + 1; });
     const orderTypes = Object.keys(typeCount).map((name) => ({ name: name, value: typeCount[name] }));
 
-    // 图表二：各城市酒店数量与平均价格（柱状 + 折线）
+    // 图表二：各城市目的地数量与人均预算（柱状 + 折线）
     const cityMap = {};
-    hotels.forEach((item) => {
+    destinations.forEach((item) => {
       if (!cityMap[item.city]) cityMap[item.city] = { count: 0, priceSum: 0 };
       cityMap[item.city].count += 1;
       cityMap[item.city].priceSum += Number(item.price) || 0;
     });
-    const hotelCities = Object.keys(cityMap).map((city) => ({
+    const destCities = Object.keys(cityMap).map((city) => ({
       city: city,
       count: cityMap[city].count,
       avgPrice: Math.round(cityMap[city].priceSum / cityMap[city].count)
@@ -324,20 +342,20 @@ function handleAdminApi(req, res, pathname, method, url) {
     return Promise.resolve(deps.sendJson(res, 200, {
       code: 0, msg: 'ok',
       data: {
-        flights: flights.length,
-        hotels: hotels.length,
+        notes: notes.length,
+        destinations: destinations.length,
         orders: orders.length,
         revenue: revenue,
         pending: pending,
         orderTypes: orderTypes,
-        hotelCities: hotelCities,
+        destCities: destCities,
         recentDays: recentDays
       }
     }));
   }
 
   // /api/admin/:entity 及 /api/admin/:entity/:id
-  const match = pathname.match(/^\/api\/admin\/(flights|hotels|orders)(?:\/([^/]+))?$/);
+  const match = pathname.match(/^\/api\/admin\/(notes|destinations|orders)(?:\/([^/]+))?$/);
   if (!match) return Promise.resolve(false);
   if (!checkAdminAuth(req, res, url)) return Promise.resolve(true);
 
@@ -347,7 +365,7 @@ function handleAdminApi(req, res, pathname, method, url) {
 
   // 后台列表：分页 + 关键词搜索
   if (method === 'GET') {
-    const all = deps.readJson(config.file);
+    const all = loadEntity(config);
     const kw = (url.searchParams.get('kw') || '').trim().toLowerCase();
     const page = Math.max(1, parseInt(url.searchParams.get('page'), 10) || 1);
     const size = Math.min(50, Math.max(1, parseInt(url.searchParams.get('size'), 10) || 8));
@@ -371,32 +389,54 @@ function handleAdminApi(req, res, pathname, method, url) {
   if (method === 'POST') {
     return deps.readBody(req).then((body) => {
       const item = normalize(entityName, body);
-      const required = entityName === 'flights' ? 'code' : entityName === 'hotels' ? 'name' : 'title';
-      if (!item[required]) return reply(res, 200, 1, (entityName === 'flights' ? '航班号' : entityName === 'hotels' ? '酒店名称' : '订单标题') + '不能为空');
-      const all = deps.readJson(config.file);
+      if (!item.title) return reply(res, 200, 1, '标题不能为空');
       item.id = config.idPrefix + Date.now().toString().slice(-9);
-      all.unshift(item);
-      deps.writeJson(config.file, all);
+      if (config.objectType) {
+        // 对象型存储（detail.json）：直接以 id 为键写入
+        item.type = config.objectType;
+        const raw = deps.readJson(config.file);
+        raw[item.id] = item;
+        deps.writeJson(config.file, raw);
+      } else {
+        // 数组型存储（orders.json）：头插保持最新在前
+        const all = deps.readJson(config.file);
+        all.unshift(item);
+        deps.writeJson(config.file, all);
+      }
       return reply(res, 200, 0, '新增成功', item);
     });
   }
 
-  // 修改 / 删除
-  const all = deps.readJson(config.file);
+  // 修改 / 删除（对象型按 id 键定位，数组型按下标定位）
+  const all = loadEntity(config);
   const index = all.findIndex((item) => String(item.id) === targetId);
   if (index < 0) return Promise.resolve(reply(res, 200, 1, '数据不存在：' + targetId));
 
   if (method === 'PUT') {
     return deps.readBody(req).then((body) => {
       const changes = normalize(entityName, body);
-      all[index] = Object.assign({}, all[index], changes);
-      deps.writeJson(config.file, all);
-      return reply(res, 200, 0, '修改成功', all[index]);
+      const updated = Object.assign({}, all[index], changes);
+      if (config.objectType) {
+        const raw = deps.readJson(config.file);
+        raw[targetId] = updated;
+        deps.writeJson(config.file, raw);
+      } else {
+        all[index] = updated;
+        deps.writeJson(config.file, all);
+      }
+      return reply(res, 200, 0, '修改成功', updated);
     });
   }
   if (method === 'DELETE') {
-    const removed = all.splice(index, 1)[0];
-    deps.writeJson(config.file, all);
+    const removed = all[index];
+    if (config.objectType) {
+      const raw = deps.readJson(config.file);
+      delete raw[targetId];
+      deps.writeJson(config.file, raw);
+    } else {
+      all.splice(index, 1);
+      deps.writeJson(config.file, all);
+    }
     return reply(res, 200, 0, '删除成功', removed);
   }
 

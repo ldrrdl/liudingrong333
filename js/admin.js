@@ -5,7 +5,7 @@
  * 功能：
  *   1. 登录态校验：页面加载时通过 GET /api/user/me 校验 token，未登录跳转 login.html
  *   2. 数据概览：调用 GET /api/admin/overview 渲染统计卡片
- *   3. 三实体（机票 flights / 酒店 hotels / 订单 orders）的分页列表、关键词搜索、
+ *   3. 三实体（旅行笔记 notes / 目的地 destinations / 订单 orders）的分页列表、关键词搜索、
  *      新增、编辑、删除，统一调用 /api/admin/:entity 系列接口
  *   4. AI 知识库管理（原 kb.html 页面功能整合）：文件上传解析、示例文档、列表与删除，
  *      调用 /api/kb/upload|files|sample|files/:id 接口
@@ -16,58 +16,48 @@
 
   var TOKEN_KEY = 'liu_token';
 
-  /* ---------------- 实体配置：表格列与表单字段 ---------------- */
+  /* ---------------- 实体配置：表格列与表单字段（与前台内容对齐：笔记 / 目的地 / 订单） ---------------- */
   var LIU_ENTITIES = {
-    flights: {
-      title: '机票',
+    notes: {
+      title: '笔记',
       columns: [
-        { key: 'code', label: '航班号' },
-        { key: 'airline', label: '航空公司' },
-        { key: 'route', label: '航线', format: function (row) { return row.from + ' → ' + row.to; } },
-        { key: 'depart', label: '起飞时间' },
-        { key: 'duration', label: '飞行时长' },
-        { key: 'price', label: '售价(¥)' },
-        { key: 'seats', label: '余座' },
-        { key: 'tag', label: '标签', tag: true }
+        { key: 'id', label: 'ID' },
+        { key: 'title', label: '笔记标题', wrap: true },
+        { key: 'subtitle', label: '副标题', wrap: true },
+        { key: 'author', label: '作者' },
+        { key: 'likeCount', label: '点赞数' },
+        { key: 'paragraphs', label: '段落数', format: function (row) { return (row.paragraphs || []).length; } },
+        { key: 'tags', label: '话题标签', format: function (row) { return (row.tags || []).join(' '); }, wrap: true }
       ],
       form: [
-        { key: 'code', label: '航班号', required: true, placeholder: '如 CZ6749' },
-        { key: 'airline', label: '航空公司', required: true },
-        { key: 'from', label: '出发机场', required: true },
-        { key: 'to', label: '到达机场', required: true },
-        { key: 'depart', label: '起飞时间', placeholder: '如 07:20' },
-        { key: 'arrive', label: '到达时间', placeholder: '如 11:05' },
-        { key: 'duration', label: '飞行时长', placeholder: '如 3小时45分' },
-        { key: 'price', label: '售价(¥)', type: 'number', required: true },
-        { key: 'original', label: '原价(¥)', type: 'number' },
-        { key: 'plane', label: '机型', placeholder: '如 空客A330' },
-        { key: 'tag', label: '标签', placeholder: '如 直飞 / 特惠' },
-        { key: 'seats', label: '余座', type: 'number' }
+        { key: 'title', label: '笔记标题', required: true, placeholder: '如 京郊小桂林｜带小狗游山玩水' },
+        { key: 'subtitle', label: '副标题', placeholder: '如 旅行灵感 · 宠物友好' },
+        { key: 'author', label: '作者昵称', placeholder: '如 带狗狗游山玩水的小分队' },
+        { key: 'image', label: '封面图片路径', placeholder: '如 images/trip-lake.svg' },
+        { key: 'likeCount', label: '点赞数', type: 'number' },
+        { key: 'tags', label: '话题标签', placeholder: '多个用逗号分隔，如 #京郊小桂林,#宠物友好' },
+        { key: 'paragraphs', label: '正文段落', type: 'textarea', placeholder: '每行一个段落，段落即正文内容' }
       ]
     },
-    hotels: {
-      title: '酒店',
+    destinations: {
+      title: '目的地',
       columns: [
-        { key: 'name', label: '酒店名称', wrap: true },
+        { key: 'id', label: 'ID' },
+        { key: 'title', label: '目的地指南', wrap: true },
         { key: 'city', label: '城市' },
-        { key: 'star', label: '星级' },
-        { key: 'price', label: '价格(¥)' },
-        { key: 'score', label: '评分' },
-        { key: 'comments', label: '评论数' },
-        { key: 'address', label: '地址', wrap: true },
-        { key: 'tags', label: '特色标签', format: function (row) { return (row.tags || []).join(' / '); }, wrap: true }
+        { key: 'price', label: '人均(¥)' },
+        { key: 'intro', label: '简介', wrap: true },
+        { key: 'highlights', label: '亮点数', format: function (row) { return (row.highlights || []).length; } },
+        { key: 'features', label: '贴士数', format: function (row) { return (row.features || []).length; } }
       ],
       form: [
-        { key: 'name', label: '酒店名称', required: true },
-        { key: 'city', label: '城市', required: true },
-        { key: 'image', label: '图片路径', placeholder: '如 images/hotel-sea.svg' },
-        { key: 'star', label: '星级(1-5)', type: 'number' },
-        { key: 'price', label: '价格(¥)', type: 'number', required: true },
-        { key: 'score', label: '评分(0-5)', type: 'number' },
-        { key: 'comments', label: '评论数', type: 'number' },
-        { key: 'tags', label: '特色标签', placeholder: '多个用逗号分隔，如 海景房,含双早' },
-        { key: 'address', label: '地址' },
-        { key: 'desc', label: '酒店介绍', type: 'textarea' }
+        { key: 'title', label: '指南标题', required: true, placeholder: '如 三亚旅行指南' },
+        { key: 'city', label: '城市', required: true, placeholder: '如 三亚' },
+        { key: 'image', label: '封面图片路径', placeholder: '如 images/world-sanya.svg' },
+        { key: 'price', label: '人均预算(¥)', type: 'number' },
+        { key: 'intro', label: '目的地简介', type: 'textarea' },
+        { key: 'highlights', label: '行程亮点', type: 'textarea', placeholder: '每行一条亮点' },
+        { key: 'features', label: '实用贴士', type: 'textarea', placeholder: '每行一条贴士' }
       ]
     },
     orders: {
@@ -175,10 +165,10 @@
       });
     }
 
-    /* 图表二：各城市酒店数量（柱）与平均价格（折线，双轴） */
+    /* 图表二：各城市目的地数量（柱）与人均预算（折线，双轴） */
     var citiesEl = document.getElementById('liu_ad_chart_cities');
     if (citiesEl) {
-      var cities = data.hotelCities || [];
+      var cities = data.destCities || [];
       liuCharts.cities = liuCharts.cities || echarts.init(citiesEl);
       liuCharts.cities.setOption({
         tooltip: { trigger: 'axis' },
@@ -187,12 +177,12 @@
         xAxis: { type: 'category', data: cities.map(function (item) { return item.city; }) },
         yAxis: [
           { type: 'value', name: '数量', minInterval: 1 },
-          { type: 'value', name: '均价(¥)', splitLine: { show: false } }
+          { type: 'value', name: '人均(¥)', splitLine: { show: false } }
         ],
         series: [
-          { name: '酒店数量', type: 'bar', barWidth: 22, itemStyle: { color: '#1677ff', borderRadius: [4, 4, 0, 0] },
+          { name: '目的地数量', type: 'bar', barWidth: 22, itemStyle: { color: '#1677ff', borderRadius: [4, 4, 0, 0] },
             data: cities.map(function (item) { return item.count; }) },
-          { name: '平均价格', type: 'line', yAxisIndex: 1, smooth: true, itemStyle: { color: '#ff9a2e' },
+          { name: '人均预算', type: 'line', yAxisIndex: 1, smooth: true, itemStyle: { color: '#ff9a2e' },
             lineStyle: { width: 3 },
             data: cities.map(function (item) { return item.avgPrice; }) }
         ]
@@ -232,8 +222,8 @@
     liuRequest('/api/admin/overview').then(function (result) {
       if (!result || result.code !== 0 || result.blocked) return;
       var data = result.data || {};
-      document.getElementById('liu_ad_stat_flights').textContent = data.flights || 0;
-      document.getElementById('liu_ad_stat_hotels').textContent = data.hotels || 0;
+      document.getElementById('liu_ad_stat_notes').textContent = data.notes || 0;
+      document.getElementById('liu_ad_stat_destinations').textContent = data.destinations || 0;
       document.getElementById('liu_ad_stat_orders').textContent = data.orders || 0;
       document.getElementById('liu_ad_stat_revenue').textContent = data.revenue || 0;
       document.getElementById('liu_ad_stat_pending').textContent = data.pending || 0;
