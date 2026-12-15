@@ -13,8 +13,8 @@
  *              POST   /api/admin/:entity             新增
  *              PUT    /api/admin/:entity/:id         修改
  *              DELETE /api/admin/:entity/:id         删除
- *   3. 三个实体：notes（旅行笔记，trip 灵感列表）、destinations（目的地，看世界城市）、orders（订单），
- *      前两个存于 detail.json（对象型，按 type 过滤），orders 为数组型，全部对齐前台真实内容
+ *   3. 三个实体：notes（旅行笔记，trip 灵感列表）、users（注册账号）、orders（订单），
+ *      notes 存于 detail.json（对象型，按 type 过滤），users/orders 为数组型，全部对齐前台真实内容
  *
  * 响应统一为 { code, msg, data }；密码使用 sha256 加盐加密存储；token 持久化于 data/tokens.json。
  */
@@ -35,15 +35,14 @@ const ENTITIES = {
     numberFields: ['likeCount'],
     arrayFields: { paragraphs: '\n', tags: ',' }   // paragraphs 每行一段，tags 逗号分隔
   },
-  // 目的地：world.html 城市卡片列表（/api/detail?type=destination 消费），同样存于 detail.json
-  destinations: {
-    file: 'detail.json',
-    objectType: 'destination',
-    idPrefix: 'd',
-    searchFields: ['title', 'city', 'intro'],
-    fields: ['title', 'city', 'image', 'price', 'intro', 'highlights', 'features'],
-    numberFields: ['price'],
-    arrayFields: { highlights: '\n', features: '\n' }
+  // users：注册账号列表（users.json 数组型），登录认证与前台「我的」页数据源
+  users: {
+    file: 'users.json',
+    idPrefix: 'u',
+    searchFields: ['username', 'name', 'phone', 'role'],
+    fields: ['username', 'name', 'phone', 'role'],   // 密码不走白名单，由下方专用逻辑加密处理
+    numberFields: [],
+    protectedUsername: 'liu'                         // 内置管理员账号禁止删除
   },
   orders: {
     file: 'orders.json',
@@ -302,7 +301,7 @@ function handleAdminApi(req, res, pathname, method, url) {
   if (pathname === '/api/admin/overview' && method === 'GET') {
     if (!checkAdminAuth(req, res, url)) return Promise.resolve(true);
     const notes = loadEntity(ENTITIES.notes);
-    const destinations = loadEntity(ENTITIES.destinations);
+    const users = deps.readJson('users.json');
     const orders = deps.readJson('orders.json');
     const revenue = orders.reduce((sum, item) => sum + (Number(item.price) || 0), 0);
     const pending = orders.filter((item) => item.status === '待出行').length;
@@ -312,17 +311,18 @@ function handleAdminApi(req, res, pathname, method, url) {
     orders.forEach((item) => { typeCount[item.type] = (typeCount[item.type] || 0) + 1; });
     const orderTypes = Object.keys(typeCount).map((name) => ({ name: name, value: typeCount[name] }));
 
-    // 图表二：各城市目的地数量与人均预算（柱状 + 折线）
-    const cityMap = {};
-    destinations.forEach((item) => {
-      if (!cityMap[item.city]) cityMap[item.city] = { count: 0, priceSum: 0 };
-      cityMap[item.city].count += 1;
-      cityMap[item.city].priceSum += Number(item.price) || 0;
+    // 图表二：各状态订单金额与数量（柱状 + 折线）
+    const statusMap = {};
+    orders.forEach((item) => {
+      const status = item.status || '待出行';
+      if (!statusMap[status]) statusMap[status] = { count: 0, sum: 0 };
+      statusMap[status].count += 1;
+      statusMap[status].sum += Number(item.price) || 0;
     });
-    const destCities = Object.keys(cityMap).map((city) => ({
-      city: city,
-      count: cityMap[city].count,
-      avgPrice: Math.round(cityMap[city].priceSum / cityMap[city].count)
+    const orderStatus = Object.keys(statusMap).map((status) => ({
+      status: status,
+      count: statusMap[status].count,
+      sum: statusMap[status].sum
     }));
 
     // 图表三：近 7 天订单数量（折线，按订单日期统计）
@@ -343,19 +343,19 @@ function handleAdminApi(req, res, pathname, method, url) {
       code: 0, msg: 'ok',
       data: {
         notes: notes.length,
-        destinations: destinations.length,
+        users: users.length,
         orders: orders.length,
         revenue: revenue,
         pending: pending,
         orderTypes: orderTypes,
-        destCities: destCities,
+        orderStatus: orderStatus,
         recentDays: recentDays
       }
     }));
   }
 
   // /api/admin/:entity 及 /api/admin/:entity/:id
-  const match = pathname.match(/^\/api\/admin\/(notes|destinations|orders)(?:\/([^/]+))?$/);
+  const match = pathname.match(/^\/api\/admin\/(notes|users|orders)(?:\/([^/]+))?$/);
   if (!match) return Promise.resolve(false);
   if (!checkAdminAuth(req, res, url)) return Promise.resolve(true);
 
@@ -379,9 +379,18 @@ function handleAdminApi(req, res, pathname, method, url) {
     const total = filtered.length;
     const pages = Math.max(1, Math.ceil(total / size));
     const start = (page - 1) * size;
+    // 用户列表不返回密码摘要，其余实体原样返回
+    const pageList = filtered.slice(start, start + size).map((item) => {
+      if (entityName === 'users') {
+        const safe = Object.assign({}, item);
+        delete safe.password;
+        return safe;
+      }
+      return item;
+    });
     return Promise.resolve(deps.sendJson(res, 200, {
       code: 0, msg: 'ok',
-      data: { list: filtered.slice(start, start + size), total: total, page: page, size: size, pages: pages }
+      data: { list: pageList, total: total, page: page, size: size, pages: pages }
     }));
   }
 
@@ -389,7 +398,19 @@ function handleAdminApi(req, res, pathname, method, url) {
   if (method === 'POST') {
     return deps.readBody(req).then((body) => {
       const item = normalize(entityName, body);
-      if (!item.title) return reply(res, 200, 1, '标题不能为空');
+      // 用户实体：校验用户名唯一，密码加密存储（未填默认 123456）
+      if (entityName === 'users') {
+        const username = String(body.username || '').trim();
+        if (!/^[A-Za-z0-9_]{3,20}$/.test(username)) return reply(res, 200, 1, '用户名需为 3-20 位字母、数字或下划线');
+        if (loadEntity(config).some((exist) => exist.username === username)) return reply(res, 200, 1, '用户名已存在');
+        item.username = username;
+        item.password = hashPassword(String(body.password || '').trim() || '123456');
+        if (!item.name) item.name = username;
+        if (!item.role) item.role = 'user';
+        if (!item.createdAt) item.createdAt = new Date().toISOString().slice(0, 10);
+      } else if (!item.title) {
+        return reply(res, 200, 1, '标题不能为空');
+      }
       item.id = config.idPrefix + Date.now().toString().slice(-9);
       if (config.objectType) {
         // 对象型存储（detail.json）：直接以 id 为键写入
@@ -415,6 +436,12 @@ function handleAdminApi(req, res, pathname, method, url) {
   if (method === 'PUT') {
     return deps.readBody(req).then((body) => {
       const changes = normalize(entityName, body);
+      // 用户修改：用户名不可变更；填写了新密码才更新（加密存储），留空保持原密码
+      if (entityName === 'users') {
+        delete changes.username;
+        const pwd = String(body.password || '').trim();
+        if (pwd) changes.password = hashPassword(pwd);
+      }
       const updated = Object.assign({}, all[index], changes);
       if (config.objectType) {
         const raw = deps.readJson(config.file);
@@ -428,6 +455,10 @@ function handleAdminApi(req, res, pathname, method, url) {
     });
   }
   if (method === 'DELETE') {
+    // 内置管理员账号保护，防止误删后无法登录后台
+    if (entityName === 'users' && all[index].username === config.protectedUsername) {
+      return Promise.resolve(reply(res, 200, 1, '内置管理员账号不允许删除'));
+    }
     const removed = all[index];
     if (config.objectType) {
       const raw = deps.readJson(config.file);

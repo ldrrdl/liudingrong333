@@ -27,7 +27,7 @@
     <nav>
       <button type="button" class="liu_ad_nav liu_active" data-view="overview">数据概览</button>
       <button type="button" class="liu_ad_nav" data-view="notes">笔记管理</button>
-      <button type="button" class="liu_ad_nav" data-view="destinations">目的地管理</button>
+      <button type="button" class="liu_ad_nav" data-view="users">用户管理</button>
       <button type="button" class="liu_ad_nav" data-view="orders">订单管理</button>
       <button type="button" class="liu_ad_nav" data-view="kb">知识库管理</button>
     </nav>
@@ -50,8 +50,8 @@
           <div class="liu_ad_card_value" id="liu_ad_stat_notes">--</div>
         </div>
         <div class="liu_ad_card liu_card_green">
-          <div class="liu_ad_card_label">目的地城市数</div>
-          <div class="liu_ad_card_value" id="liu_ad_stat_destinations">--</div>
+          <div class="liu_ad_card_label">注册用户数</div>
+          <div class="liu_ad_card_value" id="liu_ad_stat_users">--</div>
         </div>
         <div class="liu_ad_card liu_card_orange">
           <div class="liu_ad_card_label">订单总数</div>
@@ -74,7 +74,7 @@
           <div class="liu_ad_chart" id="liu_ad_chart_types"></div>
         </div>
         <div class="liu_ad_chart_card">
-          <h3>各城市目的地数量与人均预算</h3>
+          <h3>各状态订单金额与数量</h3>
           <div class="liu_ad_chart" id="liu_ad_chart_cities"></div>
         </div>
       </div>
@@ -104,23 +104,23 @@
       <div class="liu_ad_pager" id="liu_ad_pager_notes"></div>
     </section>
 
-    <section class="liu_ad_view" id="liu_ad_view_destinations">
-      <h2>目的地管理</h2>
-      <p class="liu_ad_sub">管理前台「看世界」页城市卡片与目的地指南详情</p>
+    <section class="liu_ad_view" id="liu_ad_view_users">
+      <h2>用户管理</h2>
+      <p class="liu_ad_sub">管理注册账号资料与角色（密码加密存储，内置管理员 liu 不可删除）</p>
       <div class="liu_ad_toolbar">
-        <input type="search" class="liu_ad_search" id="liu_ad_search_destinations" placeholder="搜索目的地名称 / 城市 / 简介">
-        <button type="button" class="liu_ad_btn" data-search="destinations">搜索</button>
-        <button type="button" class="liu_ad_btn_ghost liu_ad_btn" data-reset="destinations">重置</button>
-        <button type="button" class="liu_ad_btn liu_ad_btn_primary" data-add="destinations">+ 新增目的地</button>
-        <span class="liu_ad_toolbar_info" id="liu_ad_info_destinations"></span>
+        <input type="search" class="liu_ad_search" id="liu_ad_search_users" placeholder="搜索用户名 / 姓名 / 手机号 / 角色">
+        <button type="button" class="liu_ad_btn" data-search="users">搜索</button>
+        <button type="button" class="liu_ad_btn_ghost liu_ad_btn" data-reset="users">重置</button>
+        <button type="button" class="liu_ad_btn liu_ad_btn_primary" data-add="users">+ 新增用户</button>
+        <span class="liu_ad_toolbar_info" id="liu_ad_info_users"></span>
       </div>
       <div class="liu_ad_table_wrap">
         <table class="liu_ad_table">
-          <thead><tr id="liu_ad_thead_destinations"></tr></thead>
-          <tbody id="liu_ad_tbody_destinations"></tbody>
+          <thead><tr id="liu_ad_thead_users"></tr></thead>
+          <tbody id="liu_ad_tbody_users"></tbody>
         </table>
       </div>
-      <div class="liu_ad_pager" id="liu_ad_pager_destinations"></div>
+      <div class="liu_ad_pager" id="liu_ad_pager_users"></div>
     </section>
 
     <section class="liu_ad_view" id="liu_ad_view_orders">

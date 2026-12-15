@@ -5,7 +5,7 @@
  * 功能：
  *   1. 登录态校验：页面加载时通过 GET /api/user/me 校验 token，未登录跳转 login.html
  *   2. 数据概览：调用 GET /api/admin/overview 渲染统计卡片
- *   3. 三实体（旅行笔记 notes / 目的地 destinations / 订单 orders）的分页列表、关键词搜索、
+ *   3. 三实体（旅行笔记 notes / 注册用户 users / 订单 orders）的分页列表、关键词搜索、
  *      新增、编辑、删除，统一调用 /api/admin/:entity 系列接口
  *   4. AI 知识库管理（原 kb.html 页面功能整合）：文件上传解析、示例文档、列表与删除，
  *      调用 /api/kb/upload|files|sample|files/:id 接口
@@ -16,7 +16,7 @@
 
   var TOKEN_KEY = 'liu_token';
 
-  /* ---------------- 实体配置：表格列与表单字段（与前台内容对齐：笔记 / 目的地 / 订单） ---------------- */
+  /* ---------------- 实体配置：表格列与表单字段（与前台内容对齐：笔记 / 用户 / 订单） ---------------- */
   var LIU_ENTITIES = {
     notes: {
       title: '笔记',
@@ -39,25 +39,22 @@
         { key: 'paragraphs', label: '正文段落', type: 'textarea', placeholder: '每行一个段落，段落即正文内容' }
       ]
     },
-    destinations: {
-      title: '目的地',
+    users: {
+      title: '用户',
       columns: [
         { key: 'id', label: 'ID' },
-        { key: 'title', label: '目的地指南', wrap: true },
-        { key: 'city', label: '城市' },
-        { key: 'price', label: '人均(¥)' },
-        { key: 'intro', label: '简介', wrap: true },
-        { key: 'highlights', label: '亮点数', format: function (row) { return (row.highlights || []).length; } },
-        { key: 'features', label: '贴士数', format: function (row) { return (row.features || []).length; } }
+        { key: 'username', label: '用户名' },
+        { key: 'name', label: '姓名/昵称', wrap: true },
+        { key: 'phone', label: '手机号' },
+        { key: 'role', label: '角色', tag: true },
+        { key: 'createdAt', label: '注册日期' }
       ],
       form: [
-        { key: 'title', label: '指南标题', required: true, placeholder: '如 三亚旅行指南' },
-        { key: 'city', label: '城市', required: true, placeholder: '如 三亚' },
-        { key: 'image', label: '封面图片路径', placeholder: '如 images/world-sanya.svg' },
-        { key: 'price', label: '人均预算(¥)', type: 'number' },
-        { key: 'intro', label: '目的地简介', type: 'textarea' },
-        { key: 'highlights', label: '行程亮点', type: 'textarea', placeholder: '每行一条亮点' },
-        { key: 'features', label: '实用贴士', type: 'textarea', placeholder: '每行一条贴士' }
+        { key: 'username', label: '用户名', required: true, placeholder: '3-20 位字母、数字或下划线' },
+        { key: 'password', label: '密码', placeholder: '新增默认 123456；修改留空表示不更改' },
+        { key: 'name', label: '姓名/昵称' },
+        { key: 'phone', label: '手机号', placeholder: '11 位手机号' },
+        { key: 'role', label: '角色', type: 'select', options: ['user', 'admin'] }
       ]
     },
     orders: {
@@ -165,24 +162,24 @@
       });
     }
 
-    /* 图表二：各城市目的地数量（柱）与人均预算（折线，双轴） */
+    /* 图表二：各状态订单金额（柱）与订单数量（折线，双轴） */
     var citiesEl = document.getElementById('liu_ad_chart_cities');
     if (citiesEl) {
-      var cities = data.destCities || [];
+      var cities = data.orderStatus || [];
       liuCharts.cities = liuCharts.cities || echarts.init(citiesEl);
       liuCharts.cities.setOption({
         tooltip: { trigger: 'axis' },
         legend: { bottom: 0 },
         grid: { left: 46, right: 52, top: 30, bottom: 40 },
-        xAxis: { type: 'category', data: cities.map(function (item) { return item.city; }) },
+        xAxis: { type: 'category', data: cities.map(function (item) { return item.status; }) },
         yAxis: [
-          { type: 'value', name: '数量', minInterval: 1 },
-          { type: 'value', name: '人均(¥)', splitLine: { show: false } }
+          { type: 'value', name: '金额(¥)' },
+          { type: 'value', name: '单数', minInterval: 1, splitLine: { show: false } }
         ],
         series: [
-          { name: '目的地数量', type: 'bar', barWidth: 22, itemStyle: { color: '#1677ff', borderRadius: [4, 4, 0, 0] },
-            data: cities.map(function (item) { return item.count; }) },
-          { name: '人均预算', type: 'line', yAxisIndex: 1, smooth: true, itemStyle: { color: '#ff9a2e' },
+          { name: '订单金额', type: 'bar', barWidth: 34, itemStyle: { color: '#1677ff', borderRadius: [4, 4, 0, 0] },
+            data: cities.map(function (item) { return item.sum; }) },
+          { name: '订单数量', type: 'line', yAxisIndex: 1, smooth: true, itemStyle: { color: '#ff9a2e' },
             lineStyle: { width: 3 },
             data: cities.map(function (item) { return item.avgPrice; }) }
         ]
@@ -223,7 +220,7 @@
       if (!result || result.code !== 0 || result.blocked) return;
       var data = result.data || {};
       document.getElementById('liu_ad_stat_notes').textContent = data.notes || 0;
-      document.getElementById('liu_ad_stat_destinations').textContent = data.destinations || 0;
+      document.getElementById('liu_ad_stat_users').textContent = data.users || 0;
       document.getElementById('liu_ad_stat_orders').textContent = data.orders || 0;
       document.getElementById('liu_ad_stat_revenue').textContent = data.revenue || 0;
       document.getElementById('liu_ad_stat_pending').textContent = data.pending || 0;
@@ -256,6 +253,7 @@
         tbody.innerHTML = data.list.map(function (row) {
           var cells = config.columns.map(function (column) {
             var content = column.format ? column.format(row) : row[column.key];
+            if (content === undefined || content === null || content === '') content = '—';   // 空值统一占位显示
             if (column.tag) content = '<span class="' + liuTagClass(content) + '">' + liuEscape(content) + '</span>';
             return '<td' + (column.wrap ? ' class="liu_wrap"' : '') + '>' + content + '</td>';
           }).join('');
