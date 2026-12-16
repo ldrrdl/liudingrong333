@@ -6,23 +6,10 @@
   const esc = common.escapeHtml;
 
   document.addEventListener('DOMContentLoaded', function () {
-    // 首页搜索框：悬浮打字动画轮播搜索词（看世界 → 张家界 → 黄山 → 长春），
-    // 词以 placeholder 呈现（不占用输入值），并已关闭浏览器自动填充避免出现历史词下拉
+    // 首页搜索框：placeholder 固定提示词「看世界」（已关闭浏览器自动填充避免出现历史词下拉）
     const homeInput = document.getElementById('liu_home_search');
     if (homeInput) {
-      const searchWords = ['看世界', '张家界', '黄山', '长春'];
-      let wordIndex = 0;
-      let charIndex = 0;
-      let deleting = false;
-      (function typeLoop() {
-        const word = searchWords[wordIndex];
-        charIndex += deleting ? -1 : 1;
-        homeInput.placeholder = word.slice(0, charIndex) + (deleting || charIndex === word.length ? '' : '_');
-        let delay = deleting ? 90 : 200;
-        if (!deleting && charIndex >= word.length) { delay = 1400; deleting = true; }        // 打完整词后停留
-        else if (deleting && charIndex <= 0) { deleting = false; wordIndex = (wordIndex + 1) % searchWords.length; delay = 400; }
-        setTimeout(typeLoop, delay);
-      })();
+      homeInput.setAttribute('placeholder', '看世界');
     }
     // 首页搜索按钮：按关键词跳转到看世界页（搜索结果页已移除，商品数据在后台管理维护）
     const homeSearch = document.getElementById('liu_home_search_btn');
