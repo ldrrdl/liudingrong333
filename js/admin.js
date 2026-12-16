@@ -413,15 +413,17 @@
     return size >= 1024 * 1024 ? (size / 1024 / 1024).toFixed(1) + 'MB' : Math.max(1, Math.round(size / 1024)) + 'KB';
   }
 
-  /* 加载知识库文件列表 */
+  /* 加载知识库文件列表（带搜索框关键词，?kw= 按文件名模糊搜索） */
   function liuKbLoadList() {
     var listEl = document.getElementById('liu_ad_kb_list');
-    liuRequest('/api/kb/files').then(function (result) {
+    var searchEl = document.getElementById('liu_ad_kb_search');
+    var kw = searchEl ? searchEl.value.trim() : '';
+    liuRequest('/api/kb/files' + (kw ? '?kw=' + encodeURIComponent(kw) : '')).then(function (result) {
       if (!result || result.blocked || result.code !== 0) return;
       console.log('[KB] 知识库列表：', result);
       var files = result.data || [];
       if (!files.length) {
-        listEl.innerHTML = '<div class="liu_ad_kb_empty">知识库还是空的，先上传一个文件试试吧～</div>';
+        listEl.innerHTML = '<div class="liu_ad_kb_empty">' + (kw ? '没有匹配「' + liuEscape(kw) + '」的文件' : '知识库还是空的，先上传一个文件试试吧～') + '</div>';
         return;
       }
       listEl.innerHTML = files.map(function (f) {
@@ -429,8 +431,34 @@
           '<span class="liu_ad_kb_item_icon">' + liuKbExtIcon(f.name) + '</span>' +
           '<div class="liu_ad_kb_item_info"><b>' + liuEscape(f.name) + '</b>' +
           '<small>' + liuKbFmtSize(f.size) + ' · 解析 ' + f.chars + ' 字 · ' + f.chunks + ' 个知识片段 · ' + liuEscape(f.uploadedAt) + '</small></div>' +
+          '<button type="button" class="liu_ad_kb_edit">编辑</button>' +
           '<button type="button" class="liu_ad_kb_del">删除</button></div>';
       }).join('');
+    });
+  }
+
+  /* 知识库文件行内重命名：编辑按钮 → 名称变为输入框 → 保存调 PUT /api/kb/files/:id */
+  function liuKbStartRename(itemEl) {
+    if (itemEl.querySelector('.liu_ad_kb_rename')) return;
+    var nameEl = itemEl.querySelector('.liu_ad_kb_item_info b');
+    var oldName = nameEl.textContent;
+    var id = itemEl.getAttribute('data-id');
+    nameEl.outerHTML = '<span class="liu_ad_kb_rename">' +
+      '<input type="text" maxlength="60" value="' + liuEscape(oldName) + '">' +
+      '<button type="button" class="liu_ad_kb_save">保存</button>' +
+      '<button type="button" class="liu_ad_kb_cancel">取消</button></span>';
+    var input = itemEl.querySelector('.liu_ad_kb_rename input');
+    input.focus();
+    input.select();
+    itemEl.querySelector('.liu_ad_kb_cancel').addEventListener('click', liuKbLoadList);
+    itemEl.querySelector('.liu_ad_kb_save').addEventListener('click', function () {
+      var name = input.value.trim();
+      if (!name || name === oldName) { liuKbLoadList(); return; }
+      liuRequest('/api/kb/files/' + encodeURIComponent(id), { method: 'PUT', body: { name: name } }).then(function (result) {
+        if (!result || result.blocked) return;
+        if (result.code === 0) { liuToast('重命名成功'); } else { liuToast(result.msg || '重命名失败'); }
+        liuKbLoadList();
+      });
     });
   }
 
@@ -567,6 +595,8 @@
     });
 
     listEl.addEventListener('click', function (e) {
+      var editButton = e.target.closest('.liu_ad_kb_edit');
+      if (editButton) { liuKbStartRename(editButton.closest('.liu_ad_kb_item')); return; }
       var delButton = e.target.closest('.liu_ad_kb_del');
       if (!delButton) return;
       var id = delButton.closest('.liu_ad_kb_item').getAttribute('data-id');
@@ -578,6 +608,16 @@
         else liuToast(result.msg || '删除失败');
       });
     });
+
+    /* 搜索框：输入防抖 300ms 后按文件名模糊查询（GET /api/kb/files?kw=） */
+    var searchEl = document.getElementById('liu_ad_kb_search');
+    if (searchEl) {
+      var searchTimer = null;
+      searchEl.addEventListener('input', function () {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(liuKbLoadList, 300);
+      });
+    }
 
     document.getElementById('liu_ad_kb_sample_btn').addEventListener('click', function () {
       liuRequest('/api/kb/sample', { method: 'POST' }).then(function (result) {

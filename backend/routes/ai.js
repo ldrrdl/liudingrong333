@@ -6,6 +6,7 @@
  *   GET    /api/kb/files          知识库文件列表
  *   POST   /api/kb/upload         知识库文件上传（multipart，需原始请求体）
  *   POST   /api/kb/sample         添加示例文档
+ *   PUT    /api/kb/files/:id      重命名知识库文件（编辑）
  *   DELETE /api/kb/files/:id      删除知识库文件
  */
 'use strict';

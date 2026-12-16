@@ -2611,5 +2611,13 @@ input, select, textarea { font-family: inherit; outline: none; }
 .liu_ad_kb_item_info b { font-size: 13px; color: #2c3e57; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .liu_ad_kb_item_info small { font-size: 11px; color: #8aa3c0; display: block; margin-top: 3px; }
 .liu_ad_kb_del { border: none; background: #fff0ee; color: #e2604d; border-radius: 10px; padding: 7px 12px; font-size: 12px; cursor: pointer; flex-shrink: 0; }
+/* 知识库搜索与行内重命名编辑 */
+.liu_ad_kb_search { flex: 1; min-width: 140px; border: 1px solid #dfe6ef; border-radius: 10px; padding: 8px 12px; font-size: 13px; color: #26333f; outline: none; }
+.liu_ad_kb_search:focus { border-color: #1677ff; }
+.liu_ad_kb_edit { border: none; background: #eef4ff; color: #1677ff; border-radius: 10px; padding: 7px 12px; font-size: 12px; cursor: pointer; flex-shrink: 0; }
+.liu_ad_kb_rename { display: flex; align-items: center; gap: 6px; }
+.liu_ad_kb_rename input { border: 1px solid #1677ff; border-radius: 8px; padding: 5px 10px; font-size: 13px; color: #26333f; width: 200px; max-width: 46vw; outline: none; }
+.liu_ad_kb_save { border: none; background: #1677ff; color: #fff; border-radius: 8px; padding: 5px 12px; font-size: 12px; cursor: pointer; }
+.liu_ad_kb_cancel { border: none; background: #eef1f5; color: #5b6b7f; border-radius: 8px; padding: 5px 12px; font-size: 12px; cursor: pointer; }
 .liu_ad_kb_empty { text-align: center; color: #8aa3c0; font-size: 13px; padding: 30px 0; }
 .liu_ad_kb_status { font-size: 12px; color: #2f8bff; padding: 8px 4px; min-height: 18px; }

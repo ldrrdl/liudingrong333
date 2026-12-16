@@ -366,10 +366,13 @@ async function handleAiApi(req, res, pathname, method) {
       });
     }
 
-    // 接口二：知识库文件列表
+    // 接口二：知识库文件列表（支持 ?kw= 按文件名模糊搜索）
     if (pathname === '/api/kb/files' && method === 'GET') {
       const kb = readKb();
-      return ok(res, kb.files.map(function (f) {
+      const kw = String(new URLSearchParams(req.url.split('?')[1] || '').get('kw') || '').trim();
+      let files = kb.files;
+      if (kw) files = files.filter(function (f) { return f.name.toLowerCase().indexOf(kw.toLowerCase()) >= 0; });
+      return ok(res, files.map(function (f) {
         return {
           id: f.id, name: f.name, ext: f.ext, size: f.size,
           chars: f.chars, chunks: (f.chunksData || []).length, uploadedAt: f.uploadedAt
@@ -430,6 +433,21 @@ async function handleAiApi(req, res, pathname, method) {
       });
       writeKb(kb);
       return ok(res, { existed: false, chunks: chunks.length }, '示例文档已添加');
+    }
+
+    // 接口六：重命名知识库文件 PUT /api/kb/files/:id（编辑功能，仅改显示名，不影响已解析片段）
+    if (pathname.startsWith('/api/kb/files/') && method === 'PUT') {
+      const id = decodeURIComponent(pathname.replace('/api/kb/files/', ''));
+      const body = JSON.parse((await readRawBody(req, 64 * 1024)).toString('utf8') || '{}');
+      const name = String(body.name || '').trim();
+      if (!name) return fail(res, 4106, '文件名不能为空');
+      if (name.length > 60) return fail(res, 4107, '文件名过长，请控制在 60 字以内');
+      const kb = readKb();
+      const file = kb.files.find(function (f) { return f.id === id; });
+      if (!file) return fail(res, 4105, '知识库文件不存在');
+      file.name = name;
+      writeKb(kb);
+      return ok(res, { id: id, name: name }, '重命名成功');
     }
 
     // 接口五：删除知识库文件 /api/kb/files/:id
