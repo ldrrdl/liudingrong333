@@ -366,18 +366,27 @@ async function handleAiApi(req, res, pathname, method) {
       });
     }
 
-    // 接口二：知识库文件列表（支持 ?kw= 按文件名模糊搜索）
+    // 接口二：知识库文件列表（支持 ?kw= 文件名模糊搜索 + ?page=&size= 分页；不带 page 时兼容旧调用返回全量数组）
     if (pathname === '/api/kb/files' && method === 'GET') {
       const kb = readKb();
-      const kw = String(new URLSearchParams(req.url.split('?')[1] || '').get('kw') || '').trim();
+      const query = new URLSearchParams(req.url.split('?')[1] || '');
+      const kw = String(query.get('kw') || '').trim();
       let files = kb.files;
       if (kw) files = files.filter(function (f) { return f.name.toLowerCase().indexOf(kw.toLowerCase()) >= 0; });
-      return ok(res, files.map(function (f) {
+      const toVo = function (f) {
         return {
           id: f.id, name: f.name, ext: f.ext, size: f.size,
           chars: f.chars, chunks: (f.chunksData || []).length, uploadedAt: f.uploadedAt
         };
-      }));
+      };
+      if (query.get('page')) {
+        const page = Math.max(1, parseInt(query.get('page'), 10) || 1);
+        const size = Math.min(50, Math.max(1, parseInt(query.get('size'), 10) || 5));
+        const total = files.length;
+        const pages = Math.max(1, Math.ceil(total / size));
+        return ok(res, { list: files.slice((page - 1) * size, page * size).map(toVo), total: total, page: page, size: size, pages: pages });
+      }
+      return ok(res, files.map(toVo));
     }
 
     // 接口三：知识库文件上传（multipart/form-data，字段名 file）

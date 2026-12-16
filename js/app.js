@@ -52,19 +52,49 @@
       });
     });
 
-    // 看世界搜索：按卡片标题本地过滤
+    // 看世界搜索：优先调用全站搜索接口 GET /api/search（搜索机票/酒店/门票/火车票等全站数据），
+    // 用接口命中的关键词集合过滤当前灵感卡片；后端不可用时回退本地标题过滤
     const worldSearch = document.getElementById('liu_world_search');
     if (worldSearch) {
-      worldSearch.addEventListener('input', function () {
-        const keyword = worldSearch.value.trim();
+      let searchTimer = null;
+      const applyWorldFilter = function (keyword, hitWords, hitTotal) {
         const cards = document.querySelectorAll('.liu_world_card');
         let count = 0;
         cards.forEach(function (card) {
-          const visible = !keyword || card.textContent.indexOf(keyword) >= 0;
+          const visible = !keyword || card.textContent.indexOf(keyword) >= 0 ||
+            (hitWords || []).some(function (word) { return word && card.textContent.indexOf(word) >= 0; });
           card.style.display = visible ? '' : 'none';
           if (visible) count++;
         });
-        common.toast(keyword ? '找到 ' + count + ' 个相关灵感' : '显示全部灵感');
+        common.toast(keyword
+          ? '全站命中 ' + (hitTotal || 0) + ' 条 · 本页匹配 ' + count + ' 个灵感'
+          : '显示全部灵感');
+      };
+      worldSearch.addEventListener('input', function () {
+        const keyword = worldSearch.value.trim();
+        clearTimeout(searchTimer);
+        if (!keyword) { applyWorldFilter('', null); return; }
+        searchTimer = setTimeout(function () {
+          fetch('/api/search?kw=' + encodeURIComponent(keyword))
+            .then(function (response) { return response.json(); })
+            .then(function (result) {
+              const hitWords = [];
+              if (result && result.code === 0) {
+                let total = 0;
+                ['flights', 'hotels', 'tickets', 'trains'].forEach(function (key) {
+                  (result.data[key] || []).forEach(function (item) {
+                    total++;
+                    ['name', 'code', 'airline', 'from', 'to', 'city', 'type'].forEach(function (field) {
+                      if (item[field] && hitWords.indexOf(String(item[field])) < 0) hitWords.push(String(item[field]));
+                    });
+                  });
+                });
+                console.log('[Search] 全站搜索接口命中 ' + total + ' 条（机票/酒店/门票/火车票），关键词集合 ' + hitWords.length + ' 个');
+              }
+              applyWorldFilter(keyword, hitWords, result && result.data ? result.data.total : 0);
+            })
+            .catch(function () { applyWorldFilter(keyword, null, 0); });   // 接口失败：本地过滤兜底
+        }, 300);
       });
     }
 

@@ -413,27 +413,56 @@
     return size >= 1024 * 1024 ? (size / 1024 / 1024).toFixed(1) + 'MB' : Math.max(1, Math.round(size / 1024)) + 'KB';
   }
 
-  /* 加载知识库文件列表（带搜索框关键词，?kw= 按文件名模糊搜索） */
+  /* 知识库列表分页状态（服务端分页：page/size/kw 与 notes/users 同风格） */
+  var liuKbPage = 1;
+  var KB_PAGE_SIZE = 5;
+
+  /* 加载知识库文件列表（带搜索关键词与分页：GET /api/kb/files?page=&size=&kw=） */
   function liuKbLoadList() {
     var listEl = document.getElementById('liu_ad_kb_list');
     var searchEl = document.getElementById('liu_ad_kb_search');
     var kw = searchEl ? searchEl.value.trim() : '';
-    liuRequest('/api/kb/files' + (kw ? '?kw=' + encodeURIComponent(kw) : '')).then(function (result) {
+    var query = '?page=' + liuKbPage + '&size=' + KB_PAGE_SIZE + (kw ? '&kw=' + encodeURIComponent(kw) : '');
+    liuRequest('/api/kb/files' + query).then(function (result) {
       if (!result || result.blocked || result.code !== 0) return;
       console.log('[KB] 知识库列表：', result);
-      var files = result.data || [];
+      var data = result.data || {};
+      var files = data.list || [];
       if (!files.length) {
         listEl.innerHTML = '<div class="liu_ad_kb_empty">' + (kw ? '没有匹配「' + liuEscape(kw) + '」的文件' : '知识库还是空的，先上传一个文件试试吧～') + '</div>';
-        return;
+      } else {
+        listEl.innerHTML = files.map(function (f) {
+          return '<div class="liu_ad_kb_item" data-id="' + liuEscape(f.id) + '">' +
+            '<span class="liu_ad_kb_item_icon">' + liuKbExtIcon(f.name) + '</span>' +
+            '<div class="liu_ad_kb_item_info"><b>' + liuEscape(f.name) + '</b>' +
+            '<small>' + liuKbFmtSize(f.size) + ' · 解析 ' + f.chars + ' 字 · ' + f.chunks + ' 个知识片段 · ' + liuEscape(f.uploadedAt) + '</small></div>' +
+            '<button type="button" class="liu_ad_kb_edit">编辑</button>' +
+            '<button type="button" class="liu_ad_kb_del">删除</button></div>';
+        }).join('');
       }
-      listEl.innerHTML = files.map(function (f) {
-        return '<div class="liu_ad_kb_item" data-id="' + liuEscape(f.id) + '">' +
-          '<span class="liu_ad_kb_item_icon">' + liuKbExtIcon(f.name) + '</span>' +
-          '<div class="liu_ad_kb_item_info"><b>' + liuEscape(f.name) + '</b>' +
-          '<small>' + liuKbFmtSize(f.size) + ' · 解析 ' + f.chars + ' 字 · ' + f.chunks + ' 个知识片段 · ' + liuEscape(f.uploadedAt) + '</small></div>' +
-          '<button type="button" class="liu_ad_kb_edit">编辑</button>' +
-          '<button type="button" class="liu_ad_kb_del">删除</button></div>';
-      }).join('');
+      /* 分页信息与翻页按钮（单页时仅显示统计） */
+      var pager = document.getElementById('liu_ad_pager_kb');
+      if (pager) {
+        pager.innerHTML = data.pages <= 1 ? '' :
+          '<button type="button" data-page="prev"' + (data.page <= 1 ? ' disabled' : '') + '>上一页</button>' +
+          '<span>' + data.page + ' / ' + data.pages + '</span>' +
+          '<button type="button" data-page="next"' + (data.page >= data.pages ? ' disabled' : '') + '>下一页</button>';
+        var info = document.getElementById('liu_ad_info_kb');
+        if (info) info.textContent = '共 ' + data.total + ' 条 / 第 ' + data.page + ' / ' + data.pages + ' 页';
+      }
+    });
+  }
+
+  /* 知识库分页点击（kb 不在 LIU_ENTITIES 中，单独绑定；全局分页绑定已跳过 kb） */
+  function liuBindKbPager() {
+    var pager = document.getElementById('liu_ad_pager_kb');
+    if (!pager) return;
+    pager.addEventListener('click', function (event) {
+      var button = event.target.closest('[data-page]');
+      if (!button || button.disabled) return;
+      if (button.dataset.page === 'prev') liuKbPage = Math.max(1, liuKbPage - 1);
+      if (button.dataset.page === 'next') liuKbPage += 1;
+      liuKbLoadList();
     });
   }
 
@@ -609,15 +638,16 @@
       });
     });
 
-    /* 搜索框：输入防抖 300ms 后按文件名模糊查询（GET /api/kb/files?kw=） */
+    /* 搜索框：输入防抖 300ms 后按文件名模糊查询（GET /api/kb/files?kw=），搜索时回到第 1 页 */
     var searchEl = document.getElementById('liu_ad_kb_search');
     if (searchEl) {
       var searchTimer = null;
       searchEl.addEventListener('input', function () {
         clearTimeout(searchTimer);
-        searchTimer = setTimeout(liuKbLoadList, 300);
+        searchTimer = setTimeout(function () { liuKbPage = 1; liuKbLoadList(); }, 300);
       });
     }
+    liuBindKbPager();
 
     document.getElementById('liu_ad_kb_sample_btn').addEventListener('click', function () {
       liuRequest('/api/kb/sample', { method: 'POST' }).then(function (result) {
@@ -748,6 +778,7 @@
         var button = event.target.closest('[data-page]');
         if (!button || button.disabled) return;
         var state = liuState[entity];
+        if (!state) return;   // kb 等非 LIU_ENTITIES 实体的分页由各自模块自行绑定
         if (button.dataset.page === 'prev') state.page = Math.max(1, state.page - 1);
         if (button.dataset.page === 'next') state.page += 1;
         liuRenderList(entity);
