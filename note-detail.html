@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="css/liudingrong.css">
 </head>
 <body>
-<!-- 姓名：刘丁荣  学号：24002120516  时间：2026-12-14 -->
+<!-- 姓名：刘丁荣  学号：24002120516  时间：2026-12-16 -->
 <div class="liu_app liu_app_full">
 
   <main class="liu_main">
@@ -17,15 +17,24 @@
     <section class="liu_note_hero">
       <img src="images/trip-lake.svg" id="liu_detail_image" alt="笔记封面">
       <a class="liu_note_back" href="trip.html" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></a>
+      <span class="liu_note_save">♡ <i id="liu_detail_save">--</i></span>
+      <span class="liu_note_sticker">Have a nice day ✿</span>
     </section>
 
-    <!-- 图文正文（由 /api/detail 接口按 id 加载填充） -->
+    <!-- 图文正文（由 /api/detail 接口按 id 加载填充，小红书式段落流） -->
     <section class="liu_note_body" id="liu_detail_body">
       <h1 id="liu_detail_title">加载中…</h1>
       <p id="liu_detail_subtitle"></p>
       <div id="liu_detail_content"></div>
     </section>
   </main>
+
+  <!-- 底部固定操作栏：点赞 / 收藏 / 分享（点赞数来自详情接口） -->
+  <footer class="liu_note_actions">
+    <button type="button" id="liu_detail_like">♡ <span id="liu_detail_likes">--</span></button>
+    <button type="button" id="liu_detail_star">⭐ 收藏</button>
+    <button type="button" onclick="location.href='trip.html'">↗ 分享</button>
+  </footer>
 
 </div>
 <script src="js/fallback-data.js"></script>
@@ -39,6 +48,11 @@
 (function () {
   'use strict';
   var detailId = new URLSearchParams(location.search).get('id') || 'n1';   // 未带 id 时默认展示第一条笔记
+  /* 底部操作栏：点赞 / 收藏点击仅做视觉高亮（小红书式交互反馈） */
+  ['liu_detail_like', 'liu_detail_star'].forEach(function (id) {
+    var button = document.getElementById(id);
+    if (button) button.addEventListener('click', function () { button.classList.toggle('liu_active'); });
+  });
   function liuRenderError(msg) {
     document.getElementById('liu_detail_title').textContent = '内容不存在';
     document.getElementById('liu_detail_subtitle').textContent = '';
@@ -54,10 +68,13 @@
     var html = '';
     var i;
     if (data.type === 'note') {
-      // 笔记类型：段落正文 + 话题标签
+      // 笔记类型：段落正文 + 话题标签（小红书式段落流）
       (data.paragraphs || []).forEach(function (text) { html += '<p>' + text + '</p>'; });
-      if (data.author) html += '<p class="liu_note_author">' + data.author + ' ♡ ' + (data.likeCount || 0) + '</p>';
+      if (data.author) html += '<p class="liu_note_author">✍ ' + data.author + '</p>';
       if (data.tags && data.tags.length) html += '<p class="liu_note_tags">' + data.tags.join(' ') + '</p>';
+      var saveCount = Number(data.likeCount) || 0;
+      document.getElementById('liu_detail_save').textContent = saveCount;
+      document.getElementById('liu_detail_likes').textContent = saveCount;
     } else {
       // 通用类型：简介 + 亮点 + 贴士 + 真实评价
       if (data.city) html += '<p class="liu_note_meta">目的地：' + data.city + (data.price ? '　人均 ¥' + data.price + ' 起' : '') + '</p>';
