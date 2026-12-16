@@ -10,7 +10,7 @@
     const homeInput = document.getElementById('liu_home_search');
     if (homeInput) {
       homeInput.addEventListener('focus', function () {
-        if (homeInput.value === '附近的景点') homeInput.value = '';
+        if (homeInput.value === '看世界') homeInput.value = '';
       });
     }
     // 首页搜索按钮：按关键词跳转到看世界页（搜索结果页已移除，商品数据在后台管理维护）
