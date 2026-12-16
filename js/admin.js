@@ -143,46 +143,43 @@
       });
     }
 
-    /* 图表二：旅行笔记点赞数（柱）与段落数（折线，双轴） */
+    /* 图表二：用户注册月度分布（柱状图，按注册月份聚合） */
     var citiesEl = document.getElementById('liu_ad_chart_cities');
     if (citiesEl) {
-      var cities = data.noteStats || [];
+      var cities = data.regStats || [];
       liuCharts.cities = liuCharts.cities || echarts.init(citiesEl);
       liuCharts.cities.setOption({
-        tooltip: { trigger: 'axis' },
-        legend: { bottom: 0 },
-        grid: { left: 46, right: 52, top: 30, bottom: 40 },
-        xAxis: { type: 'category', data: cities.map(function (item) { return item.title; }), axisLabel: { interval: 0 } },
-        yAxis: [
-          { type: 'value', name: '点赞数', minInterval: 1 },
-          { type: 'value', name: '段落数', minInterval: 1, splitLine: { show: false } }
-        ],
-        series: [
-          { name: '点赞数', type: 'bar', barWidth: 34, itemStyle: { color: '#1677ff', borderRadius: [4, 4, 0, 0] },
-            data: cities.map(function (item) { return item.likeCount; }) },
-          { name: '段落数', type: 'line', yAxisIndex: 1, smooth: true, itemStyle: { color: '#ff9a2e' },
-            lineStyle: { width: 3 },
-            data: cities.map(function (item) { return item.paragraphs; }) }
-        ]
+        tooltip: { trigger: 'axis', formatter: '{b}: {c} 人注册' },
+        grid: { left: 46, right: 30, top: 30, bottom: 34 },
+        xAxis: { type: 'category', data: cities.map(function (item) { return item.name; }), axisLabel: { interval: 0 } },
+        yAxis: { type: 'value', name: '注册人数', minInterval: 1 },
+        series: [{
+          name: '注册人数',
+          type: 'bar',
+          barWidth: 60,
+          itemStyle: { color: '#1677ff', borderRadius: [4, 4, 0, 0] },
+          data: cities.map(function (item) { return item.value; })
+        }]
       });
     }
 
-    /* 图表三：知识库文档片段分布（柱状图） */
+    /* 图表三：我的行程订单状态分布（环形饼图，对齐前台「我的行程」订单数据） */
     var trendEl = document.getElementById('liu_ad_chart_trend');
     if (trendEl) {
-      var docs = data.kbStats || [];
+      var docs = data.orderStats || [];
       liuCharts.trend = liuCharts.trend || echarts.init(trendEl);
       liuCharts.trend.setOption({
-        tooltip: { trigger: 'axis', formatter: '{b}: {c} 个片段' },
-        grid: { left: 56, right: 30, top: 30, bottom: 34 },
-        xAxis: { type: 'category', data: docs.map(function (item) { return item.name; }), axisLabel: { interval: 0 } },
-        yAxis: { type: 'value', name: '片段数', minInterval: 1 },
+        tooltip: { trigger: 'item', formatter: '{b}: {c} 单（{d}%）' },
+        legend: { bottom: 0, itemWidth: 12, itemHeight: 12 },
+        color: ['#18b566', '#ff9a2e', '#b9c3d6'],
         series: [{
-          name: '片段数',
-          type: 'bar',
-          barWidth: 60,
-          itemStyle: { color: '#18b566', borderRadius: [4, 4, 0, 0] },
-          data: docs.map(function (item) { return item.chunks; })
+          name: '订单状态',
+          type: 'pie',
+          radius: ['42%', '66%'],
+          center: ['50%', '44%'],
+          label: { formatter: '{b}\n{c} 单' },
+          itemStyle: { borderRadius: 6, borderColor: '#fff', borderWidth: 2 },
+          data: docs.length ? docs : [{ name: '暂无订单', value: 1 }]
         }]
       });
     }

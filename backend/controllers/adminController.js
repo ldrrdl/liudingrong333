@@ -358,18 +358,23 @@ function handleAdminApi(req, res, pathname, method, url) {
       { name: '普通用户', value: users.length - admins }
     ];
 
-    // 图表二：旅行笔记点赞数（柱）与段落数（折线，双轴）
-    const noteStats = notes.slice(0, 8).map((note) => ({
-      title: String(note.title || '').slice(0, 8),
-      likeCount: Number(note.likeCount) || 0,
-      paragraphs: (note.paragraphs || []).length
-    }));
+    // 图表二：用户注册月度分布（柱状，按注册日期月份聚合，对齐前台登录注册内容）
+    const regMap = {};
+    users.forEach((item) => {
+      const month = String(item.createdAt || '').slice(0, 7) || '未知';
+      regMap[month] = (regMap[month] || 0) + 1;
+    });
+    const regStats = Object.keys(regMap).sort().map((month) => ({ name: month, value: regMap[month] }));
 
-    // 图表三：知识库文档片段分布（柱状）
-    const kbStats = kbFiles.slice(0, 8).map((file) => ({
-      name: String(file.name || '未命名文档').slice(0, 10),
-      chunks: (file.chunksData || []).length
-    }));
+    // 图表三：我的行程订单状态分布（环形图，订单数据由前台「我的行程」页消费）
+    let orders = [];
+    try { orders = deps.readJson('orders.json'); } catch (e) { /* 订单为空时忽略 */ }
+    const orderMap = {};
+    orders.forEach((item) => {
+      const status = String(item.status || '其他');
+      orderMap[status] = (orderMap[status] || 0) + 1;
+    });
+    const orderStats = Object.keys(orderMap).map((status) => ({ name: status, value: orderMap[status] }));
 
     return Promise.resolve(deps.sendJson(res, 200, {
       code: 0, msg: 'ok',
@@ -380,8 +385,8 @@ function handleAdminApi(req, res, pathname, method, url) {
         kbFiles: kbFiles.length,
         kbChunks: kbChunks,
         roleStats: roleStats,
-        noteStats: noteStats,
-        kbStats: kbStats
+        regStats: regStats,
+        orderStats: orderStats
       }
     }));
   }
