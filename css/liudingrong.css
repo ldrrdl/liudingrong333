@@ -2364,7 +2364,7 @@ input, select, textarea { font-family: inherit; outline: none; }
 .liu_ad_mask.liu_show { display: flex; }
 
 .liu_ad_modal {
-  width: 560px;
+  width: 480px;
   max-width: calc(100vw - 40px);
   max-height: 84vh;
   overflow-y: auto;
@@ -2415,6 +2415,9 @@ input, select, textarea { font-family: inherit; outline: none; }
   grid-template-columns: 1fr 1fr;
   column-gap: 12px;
 }
+
+/* 弹窗表单：纵向单列排版，字段自上而下排列 */
+.liu_ad_form_col { display: block; }
 
 /* 页面配置页签：分组标题 */
 .liu_ad_group_title {

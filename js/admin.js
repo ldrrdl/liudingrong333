@@ -265,7 +265,7 @@
     document.getElementById('liu_ad_modal_title').textContent = (row ? '编辑' : '新增') + config.title;
 
     var form = document.getElementById('liu_ad_form');
-    form.innerHTML = '<div class="liu_ad_form_grid">' + config.form.map(function (field) {
+    form.innerHTML = '<div class="liu_ad_form_col">' + config.form.map(function (field) {
       var value = row ? (row[field.key] === undefined ? '' : row[field.key]) : '';
       if (field.key === 'tags' && Array.isArray(value)) value = value.join(',');
       var required = field.required ? '<i>*</i>' : '';
@@ -287,9 +287,8 @@
         control = '<input type="' + (field.type || 'text') + '" name="' + field.key + '" value="' + liuEscape(value) +
           '" placeholder="' + (field.placeholder || '') + '">';
       }
-      /* 图片与长文本字段独占整行，其余字段两列对齐 */
-      return '<div class="liu_ad_form_row' + (field.type === 'image' || field.type === 'textarea' ? ' liu_ad_form_row_wide' : '') +
-        '"><label>' + field.label + required + '</label>' + control + '</div>';
+      /* 弹窗表单统一纵向单列排版，全部字段自上而下排列 */
+      return '<div class="liu_ad_form_row"><label>' + field.label + required + '</label>' + control + '</div>';
     }).join('') + '</div>';
 
     /* 封面图片上传：选择文件后即时上传并回填预览与隐藏域，保存时随表单提交路径 */
