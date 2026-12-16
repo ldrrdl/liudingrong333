@@ -1,4 +1,4 @@
-﻿# 去哪儿旅行网页仿制作品
+# 去哪儿旅行网页仿制作品
 
 > 大连东软信息学院《高级网页设计 I》期末作业
 > 作者：刘丁荣　学号：24002120516　姓的拼音：liu
@@ -16,26 +16,73 @@
 | 客服 | `service.html` | 一级页面 | 客服头图、找客服帮忙列表与「1个月前的消息」分隔 |
 | 看世界 | `world.html` | 一级页面 | 城市切换、搜索框、出行灵感月份胶囊、1大4小卡片网格、广播栏与滑雪活动 |
 | 我的 | `user.html` | 一级页面 | 用户信息、V1 会员卡、优惠券/收藏/积分、订单入口、金融入口、常用功能 |
+| 笔记详情 | `note-detail.html` | 二级页面 | trip 卡片 URL 传参 `?id=` 跳转，调详情接口渲染的小红书式图文详情，底部操作栏支持真实点赞（可点赞/取消） |
 | 定制行程 | `custom.html` | 功能页面 | 定制师横幅、四步骤、出行需求表单、图形/短信验证码与提交校验 |
 | 投诉建议 | `complaint.html` | 功能页面 | 产品选择、问题类型、文字描述字数统计、图片上传与提交反馈 |
-| 登录注册 | `login.html` | 功能页面 | 手机号验证码登录、协议勾选、第三方登录入口与倒计时 |
+| 登录注册 | `login.html` / `register.html` | 功能页面 | 手机号验证码登录、图形验证码注册、协议勾选、第三方登录入口与倒计时 |
 | 发笔记 | `note.html` | 功能页面 | 看世界悬浮球点击进入，标题/正文编辑、字数提示、图片上传、地点、话题与内容类型声明 |
-| 后台管理 | `admin.html` | 功能页面 | 登录鉴权与角色分流（管理员专页）、数据概览（ECharts 仪表盘）、笔记与注册用户增删改查（对齐前台灵感列表与账号体系）、页面配置（宫格文字/节日横幅/看世界灵感卡实时修改前台显示）、AI 知识库管理（上传解析/示例文档/列表删除） |
-## 二、技术架构
+| 后台管理 | `admin.html` | 管理端 | 登录鉴权与角色分流（管理员专页）：仪表盘（ECharts 统计卡 + 用户角色/注册月度分布/笔记点赞三图表）、笔记管理（卡片布局 + 封面图上传）、用户管理（注册账号一览）、页面配置（宫格文字/节日横幅/看世界灵感卡修改前台显示，图片在线上传）、AI 知识库管理（上传解析/示例文档/列表删除） |
+
+## 二、项目目录结构
+
+```text
+去哪儿旅行网页/
+├── index.html                  # 首页（宫格与节日横幅由后台「页面配置」实时驱动）
+├── trip.html                   # 行程页（我的行程 / 全部订单 / 旅行灵感列表）
+├── world.html                  # 看世界（出行灵感卡片）
+├── service.html                # 客服页
+├── user.html                   # 我的页
+├── note-detail.html            # 旅行笔记详情页（URL 传参 ?id=，支持点赞）
+├── custom.html                 # 定制行程表单页
+├── complaint.html              # 投诉建议表单页
+├── login.html / register.html  # 登录 / 注册页（图形验证码）
+├── note.html                   # 发笔记编辑页
+├── admin.html                  # 后台管理系统（管理员专页）
+├── css/
+│   └── liudingrong.css         # 全站唯一样式表（CSS 变量 + Flex/Grid + 媒体查询）
+├── js/
+│   ├── api.js                  # 接口请求封装（失败自动回退本地兜底数据）
+│   ├── fallback-data.js        # 本地兜底数据（未启动后端时使用）
+│   ├── common.js               # 公共交互（导航、收藏、Toast、Modal 等）
+│   ├── app.js                  # 五个主页面事件
+│   ├── forms.js                # 功能页表单交互（定制/投诉/登录/发笔记）
+│   ├── admin.js                # 后台管理交互（三实体 CRUD / 仪表盘 / 页面配置 / 图片上传）
+│   ├── kk.js                   # AI 智能客服「kk」悬浮球与聊天面板
+│   ├── iconfont.js             # 图标
+│   └── echarts.min.js          # ECharts 图表库（本地引用，仪表盘渲染）
+├── backend/                    # Node.js + Express 后端（RESTful + MVC，端口 8516）
+│   ├── server.js               # 入口：统一响应封装、BOM 容错、静态托管、路由挂载
+│   ├── controllers/
+│   │   ├── contentController.js  # 内容接口（首页聚合/详情/点赞/站点配置/订单/用户资料）
+│   │   ├── adminController.js    # 后台接口（认证/三实体 CRUD/统计/页面配置/图片上传）
+│   │   └── aiController.js       # AI 接口（RAG 问答 / 知识库文件管理）
+│   ├── routes/                 # content.js / auth.js / admin.js / ai.js
+│   ├── models/
+│   │   └── db.js               # 数据层：SQLite（data/qunar.db）+ JSON 文件统一读写
+│   └── middleware/             # logger.js 请求日志 / notFound.js 404 兜底
+├── data/                       # 业务数据（home/detail/site/users/orders 等 JSON；users/orders/kb/tokens 走 SQLite）
+├── images/                     # 46 张本地生成的原创 SVG 插画（uploads/ 为后台图片上传目录）
+├── uploads/                    # AI 知识库上传的 TXT/MD/PDF 文档
+├── 24002120516-刘丁荣-interface.md   # 接口文档
+├── 24002120516-刘丁荣-database.md   # 数据库设计文档（含 .sql 建库脚本）
+└── 24002120516-刘丁荣-prompt.md     # AI 使用记录说明
+```
+
+## 三、技术架构
 
 - **结构**：HTML5 语义化标签，目录与文件全部使用英文命名，首页为 `index.html`，图片统一放在 `images/`。
-- **样式**：`css/style.css` 为基础样式，`css/app.css` 为移动端 App 仿制布局，使用 CSS 变量、Flexbox、Grid 与媒体查询，375px 画布居中显示。
-- **脚本**：原生 JavaScript（ES6+），共 5 个脚本；`js/api.js` 封装数据请求，`js/common.js` 封装公共交互，`js/app.js` 负责五个主页面事件，`js/forms.js` 负责四个功能页表单交互，`js/fallback-data.js` 提供本地兜底数据。
-- **数据**：本地 JSON 文件 + Node.js + Express 后端（`backend/` 目录，RESTful + MVC 风格，所有接口以 `/api/` 为前缀，端口 8516）；直接打开 HTML 时自动切换到 `js/fallback-data.js` 本地兜底数据。
-- **本地存储**：`localStorage` 保存收藏、登录状态与个人设置。
-- **素材**：`images/` 下 46 张 SVG 插画，由 `tools/generate_images.py` 本地生成，含游视界横幅、秋日露营、山水营地、北京民宿、客服头图、雪山、烟花、滑雪、海岛渔村等，无网络图片、无带文字截图。
-- **命名规范**：所有页面布局选择器（id / class）均以姓的拼音 `liu_` 开头，例如 `liu_header`、`liu_nav`、`liu_main`、`liu_footer`；每个页面的 `<title>` 与头部注释都包含学号和姓名。
+- **样式**：`css/liudingrong.css` 为全站唯一样式表，使用 CSS 变量、Flexbox、Grid 与媒体查询，375px 画布居中显示。
+- **脚本**：原生 JavaScript（ES6+），共 9 个脚本；`js/api.js` 封装数据请求（失败回退 `js/fallback-data.js` 本地兜底数据），`js/common.js` 封装公共交互，`js/app.js` 负责五个主页面事件，`js/forms.js` 负责功能页表单交互，`js/admin.js` 负责后台管理，`js/kk.js` 负责 AI 智能客服悬浮球。
+- **后端**：Node.js + Express（`backend/` 目录，RESTful + MVC 风格，所有接口以 `/api/` 为前缀，端口 8516）；统一响应格式 `{ "code": 0, "msg": "提示信息", "data": { } }`；数据层 `backend/models/db.js` 统一管理——users / orders / kb / tokens 走 SQLite（`data/qunar.db`），home / detail / site / user 等为 JSON 文件。
+- **安全**：密码 sha256 加盐加密存储；登录态 token 持久化（有效期 7 天）；注册使用后端生成的一次性 SVG 图形验证码；角色分流——管理员登录只进后台，普通用户不能进后台。
+- **本地存储**：`localStorage` 保存收藏、登录状态、点赞状态与个人设置。
+- **素材**：`images/` 下 46 张 SVG 插画（横幅、营地、民宿、客服头图、雪山、烟花、滑雪、海岛渔村等），无网络图片、无带文字截图；后台页面配置上传的图片保存至 `images/uploads/`。
 
-## 三、运行方式
+## 四、运行方式
 
 ### 方式一：直接打开（最简单）
 
-双击 `index.html` 即可浏览五个主页面，点击行程页「专业定制师」、客服页「投诉建议」、我的页「登录/注册」可进入四个功能页，看世界悬浮球点击后可进入发笔记页。此时数据来自 `js/fallback-data.js`，收藏等操作保存在浏览器本地。
+双击 `index.html` 即可浏览五个主页面，点击行程页「专业定制师」、客服页「投诉建议」、我的页「登录/注册」可进入功能页，看世界悬浮球点击后可进入发笔记页，行程页旅行灵感卡片点击进入 `note-detail.html` 详情页。此时数据来自 `js/fallback-data.js`，收藏等操作保存在浏览器本地。
 
 ### 方式二：启动本地后端服务（推荐，可体验完整接口）
 
@@ -45,9 +92,11 @@ npm install        # 首次运行安装依赖（express + pdf-parse）
 node backend/server.js
 ```
 
-浏览器访问 <http://localhost:8516>。后端为 Node.js + Express（RESTful + MVC），代码位于 `backend/` 目录（models 数据层 / controllers 控制器 / routes 路由 / middleware 中间件），同时静态托管根目录下的前端页面，前后端同源。
+浏览器访问 <http://localhost:8516>。后端同时静态托管根目录下的前端页面，前后端同源。
 
-## 四、AI 智能客服「kk」（LLM 应用设计实验 · RAG 知识库问答）
+**演示账号**：管理员 `liu / 123456`（登录后进入后台管理页面）；普通用户 `user1 / 123456`（登录进入前台）。
+
+## 五、AI 智能客服「kk」（LLM 应用设计实验 · RAG 知识库问答）
 
 本实验选题为**方向二：知识库管理（RAG）**，在原网页基础上新增了基于私有知识库的自动客服系统：
 
@@ -55,11 +104,11 @@ node backend/server.js
 - **知识库管理**（后台管理系统「知识库管理」页签，客服页有入口链接）：上传 TXT / MD / PDF 文档（≤10MB），后端自动解析文本（PDF 基于 pdf-parse，失败时回退内置提取器）、按语义长度切分为知识片段并入库，支持列表查看与删除。
 - **检索增强问答**：提问时先对知识库做关键词检索（中文双字组分词 + TF 打分）取 Top-4 片段，拼装进 system 提示词后再调用大模型生成回答，回答末尾标注【来源：文件名】并在面板中展示引用片段；知识库未命中的问题会诚实说明并给出一般性建议。
 - **多轮上下文**：聊天面板携带最近对话历史请求，后端统一裁剪与截断控制 Token 预算。
-- **服务端代理**：大模型 API Key 仅保存在 `backend` 同级根目录的 `.env` 中（`LLM_API_KEY` / `LLM_BASE_URL` / `LLM_MODEL`），前端只请求本站 `/api/ai/chat`，不接触密钥；统一响应格式为 `{ "code": 0, "msg": "提示信息", "data": { } }`。
+- **服务端代理**：大模型 API Key 仅保存在 `backend` 同级根目录的 `.env` 中（`LLM_API_KEY` / `LLM_BASE_URL` / `LLM_MODEL`），前端只请求本站 `/api/ai/chat`，不接触密钥。
 - **大模型服务**：七牛云大模型推理（`https://api.qnaigc.com/v1`），默认模型 `deepseek/deepseek-v4-flash`，可在 `.env` 中更换。
 - **取证日志**：后端将请求体与模型返回打印到终端；前端将每次请求/响应输出到浏览器控制台。
 
-新增接口清单：
+AI 接口清单：
 
 | 接口 | 方法 | 说明 |
 | --- | --- | --- |
@@ -69,23 +118,34 @@ node backend/server.js
 | `/api/kb/sample` | POST | 一键添加示例政策文档（便于演示） |
 | `/api/kb/files/:id` | DELETE | 删除指定知识库文件 |
 
-## 五、Mock 接口清单
+## 六、后端接口清单
 
-| 接口 | 方法 | 说明 |
-| --- | --- | --- |
-| `/api/home` | GET | 首页横幅、目的地、攻略与公告 |
-| `/api/flights` | GET | 机票列表 |
-| `/api/hotels` | GET | 酒店列表 |
-| `/api/trains` | GET | 火车票列表 |
-| `/api/tickets` | GET | 门票玩乐列表 |
-| `/api/detail?id=&type=` | GET | 内容详情，支持按 id 或类型查询 |
-| `/api/orders` | GET / POST | 订单列表 / 新增订单 |
-| `/api/orders/:id` | PATCH / DELETE | 修改订单状态 / 删除订单 |
-| `/api/user` | GET / PATCH | 用户资料读取 / 更新 |
+完整说明见 [24002120516-刘丁荣-interface.md](24002120516-刘丁荣-interface.md)。
+
+| 分组 | 接口 | 方法 | 说明 |
+| --- | --- | --- | --- |
+| 内容 | `/api/home` | GET | 首页聚合数据 |
+| 内容 | `/api/flights` `/api/hotels` `/api/trains` `/api/tickets` | GET | 机票/酒店/火车票/门票列表 |
+| 内容 | `/api/detail?id=&type=` | GET | 内容详情（24 种内容，笔记 n1-n2 含段落与话题标签） |
+| 内容 | `/api/detail/like` | POST | 笔记点赞/取消点赞（`{id, action}`，写回数据与后台同源） |
+| 内容 | `/api/site` | GET | 站点页面配置公开读（宫格/节日横幅/灵感卡，前台实时渲染） |
+| 内容 | `/api/orders` | GET / POST | 订单列表 / 新增订单 |
+| 内容 | `/api/orders/:id` | PATCH / DELETE | 修改订单状态 / 删除订单 |
+| 内容 | `/api/user` | GET / PATCH | 用户资料读取 / 更新 |
+| 认证 | `/api/captcha` | GET | 获取一次性 SVG 图形验证码 |
+| 认证 | `/api/register` | POST | 注册（需验证码，注册即登录，密码加密存储） |
+| 认证 | `/api/login` | POST | 登录（返回 token，有效期 7 天） |
+| 认证 | `/api/user/me` | GET | 登录态校验（含角色，用于前后台分流） |
+| 认证 | `/api/user/logout` | POST | 退出登录 |
+| 后台 | `/api/admin/overview` | GET | 仪表盘统计（笔记/用户/管理员/知识库统计 + 角色/注册月度/笔记点赞数据） |
+| 后台 | `/api/admin/site` | GET / PUT | 页面配置读取 / 全量保存 |
+| 后台 | `/api/admin/upload` | POST | 页面配置图片上传（multipart，限 PNG/JPG/GIF/SVG/WEBP ≤5MB） |
+| 后台 | `/api/admin/:entity` | GET / POST | 笔记与注册用户分页列表（page/size/kw）/ 新增 |
+| 后台 | `/api/admin/:entity/:id` | PUT / DELETE | 修改 / 删除（内置管理员受保护） |
 
 所有请求均通过 `fetch()` 发起，接口失败时自动回退本地数据，保证演示不中断。
 
-## 六、JavaScript 效果清单（共 22 项）
+## 七、JavaScript 效果清单（共 22 项）
 
 1. 底部五宫格导航，五个主页面切换并高亮当前标签。
 2. 首页搜索按钮空值提示与城市关键词跳转到看世界。
@@ -100,7 +160,7 @@ node backend/server.js
 11. 城市输入框联想提示与日期最小值限制（通用组件）。
 12. Toast 轻提示与自定义 Modal 弹窗。
 13. 登录状态在浏览器本地保持。
-14. `fetch()` 请求本地 Mock 接口，失败时自动切换到兜底数据。
+14. `fetch()` 请求本地接口，失败时自动切换到兜底数据。
 15. 定制行程：出行性质与沟通方式单选切换、出行人数循环选择。
 16. 定制行程：目的地弹窗选择、日期弹窗选择并回填表单。
 17. 定制行程：图形验证码随机刷新、手机号与验证码校验、发送倒计时。
@@ -110,30 +170,10 @@ node backend/server.js
 21. 登录注册：手机号合法性控制按钮状态、协议勾选校验、验证码倒计时。
 22. 登录注册：微信/支付宝/Apple 第三方入口提示与「遇到问题?」反馈。
 
-## 七、重新生成数据与素材
-
-```bash
-python tools/generate_data.py     # 根据基础 JSON 生成详情数据与前端兜底数据
-python tools/generate_images.py   # 重新生成 46 张本地 SVG 图片
-python tools/generate_pages.py    # 重新生成 9 个 HTML 页面
-python tools/verify.py            # 项目自检：命名规范、资源引用、页面信息
-```
-
 ## 八、Git 与托管说明
 
-本项目已初始化本地 Git 仓库并保留分阶段提交记录，commit message 采用 `feat / docs / chore / test` 规范前缀。
-
-如需按题目要求托管到 GitHub 或 Gitee 并设为 Public，请在个人账号创建空仓库后执行：
-
-```bash
-git remote add origin <你的仓库地址>
-git branch -M main
-git push -u origin main
-```
-
-在远程仓库设置中将其改为 Public 即可。推送涉及账号授权，需由本人操作。
+本项目已初始化本地 Git 仓库并保留分阶段提交记录，commit message 采用 `feat / fix / docs / chore` 规范前缀，已推送至 Gitee（课程仓库，subtree 前缀 `24002120516+刘丁荣/三级项目`）与 GitHub。
 
 ## 九、免责声明
 
 本项目仅用于课程学习与作品展示。页面中的航班、酒店、门票、价格与订单均为本地模拟数据，不会产生真实交易；所有图片为原创 SVG 插画，不含第三方 copyrighted 素材。
-
