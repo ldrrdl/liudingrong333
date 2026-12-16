@@ -1,6 +1,6 @@
 /*
  * 去哪儿旅行网页仿制项目 - 全站统一样式表
- * 姓名：刘丁荣  学号：24002120516  时间：2026-12-14
+ * 姓名：刘丁荣  学号：24002120516  时间：2026-12-16
  * 由 style.css（基础）+ app.css（移动端页面）+ admin.css（后台管理）合并，全站唯一外部 CSS
  */
 
@@ -2424,6 +2424,26 @@ input, select, textarea { font-family: inherit; outline: none; }
   border-left: 3px solid #1677ff;
 }
 
+/* 页面配置页签：卡片化布局（宫格入口/横幅/灵感卡分组卡片，字段组内对齐） */
+.liu_ad_site_cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.liu_ad_site_cards_promo { grid-template-columns: 1fr; }
+.liu_ad_site_cards_world { grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); }
+.liu_ad_site_card {
+  background: #f8fafc;
+  border: 1px solid #e8edf4;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.liu_ad_site_card_head { font-size: 12px; font-weight: 600; color: #1677ff; margin-bottom: 8px; }
+.liu_ad_site_card .liu_ad_form_row { margin-bottom: 10px; }
+.liu_ad_site_card .liu_ad_form_row:last-child { margin-bottom: 0; }
+.liu_ad_site_card .liu_ad_form_row label { font-size: 12px; margin-bottom: 4px; }
+.liu_ad_site_card .liu_ad_form_row input { height: 32px; }
+/* 双列卡片（节日横幅）：文字字段两列对齐，插画上传行独占整行 */
+.liu_ad_site_card_2col { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
+.liu_ad_site_card_2col .liu_ad_site_card_head,
+.liu_ad_form_row_wide { grid-column: 1 / -1; }
+
 /* 页面配置页签：图片上传控件（预览 + 选择文件 + 状态提示） */
 .liu_ad_img_picker {
   display: flex;
@@ -2450,7 +2470,7 @@ input, select, textarea { font-family: inherit; outline: none; }
 .liu_ad_img_status {
   font-size: 12px;
   color: #18b566;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .liu_ad_modal_foot {

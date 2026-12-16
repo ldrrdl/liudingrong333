@@ -1,6 +1,6 @@
 /**
  * 去哪儿旅行网页仿制项目 - 后台管理页面交互脚本
- * 作者：刘丁荣  学号：24002120516  时间：2026-12-11
+ * 作者：刘丁荣  学号：24002120516  时间：2026-12-16
  *
  * 功能：
  *   1. 登录态校验：页面加载时通过 GET /api/user/me 校验 token，未登录跳转 login.html
@@ -386,10 +386,10 @@
       return '<div class="liu_ad_form_row"><label>' + label + '</label>' +
         '<input type="text" data-key="' + key + '" data-idx="' + idx + '" value="' + safe + '"></div>';
     }
-    /* 图片字段：当前图片预览 + 选择文件即时上传（POST /api/admin/upload），路径回填后随配置保存 */
+    /* 图片字段：当前图片预览 + 选择文件即时上传（POST /api/admin/upload），路径回填后随配置保存；wide 类使该行在双列卡片中独占整行 */
     function liuSiteImageField(label, value, key, idx) {
       var safe = String(value === undefined || value === null ? '' : value).replace(/"/g, '&quot;');
-      return '<div class="liu_ad_form_row"><label>' + label + '</label>' +
+      return '<div class="liu_ad_form_row liu_ad_form_row_wide"><label>' + label + '</label>' +
         '<div class="liu_ad_img_picker">' +
         '<img class="liu_ad_img_preview" src="' + safe + '" alt="当前图片" title="' + safe + '">' +
         '<input type="file" accept="image/png,image/jpeg,image/gif,image/svg+xml,image/webp" data-img-key="' + key + '" data-idx="' + idx + '">' +
@@ -402,24 +402,28 @@
         return;
       }
       var site = result.data;
-      // ① 宫格：12 个入口文字，主入口（含 liu_entry_main）附带副标题输入框
+      // ① 宫格：12 个入口各自成卡片（三列网格），主入口（含 liu_entry_main）附带副标题输入框
       gridEl.innerHTML = site.grid.map(function (item, i) {
-        var html = liuSiteField('入口' + (i + 1) + '　文字', item.name, 'name', i);
-        if (String(item.cls || '').indexOf('liu_entry_main') >= 0) html += liuSiteField('　└ 副标题', item.sub, 'sub', i);
-        return html;
+        var html = '<div class="liu_ad_site_card"><div class="liu_ad_site_card_head">入口 ' + (i + 1) + '</div>' +
+          liuSiteField('文字', item.name, 'name', i);
+        if (String(item.cls || '').indexOf('liu_entry_main') >= 0) html += liuSiteField('副标题', item.sub, 'sub', i);
+        return html + '</div>';
       }).join('');
-      // ② 节日优惠横幅：节日名 / 文案文本框，插画改为上传控件，图片描述文本框
-      promoEl.innerHTML =
+      // ② 节日优惠横幅：单卡片，文字字段两列对齐，插画上传行独占整行
+      promoEl.innerHTML = '<div class="liu_ad_site_card liu_ad_site_card_2col"><div class="liu_ad_site_card_head">横幅内容</div>' +
         liuSiteField('节日名称', site.promo.name, 'name', 'promo') +
         liuSiteField('优惠文案', site.promo.text, 'text', 'promo') +
         liuSiteImageField('节日插画', site.promo.image, 'image', 'promo') +
-        liuSiteField('图片描述', site.promo.alt, 'alt', 'promo');
-      // ③ 看世界灵感卡：标题/描述文本框，图片改为上传控件
+        liuSiteField('图片描述', site.promo.alt, 'alt', 'promo') +
+        '</div>';
+      // ③ 看世界灵感卡：每张卡一个卡片，字段统一为 标题/描述/图片，多列排布整齐对齐
       worldEl.innerHTML = site.worldCards.map(function (card, i) {
-        var label = card.big ? '灵感大卡' : '灵感卡' + (i + 1);
-        return liuSiteField(label + '　标题', card.title, 'title', i) +
-          liuSiteField('　└ 描述', card.desc, 'desc', i) +
-          liuSiteImageField('　└ 图片', card.image, 'image', i);
+        var label = card.big ? '灵感大卡' : '灵感卡 ' + (i + 1);
+        return '<div class="liu_ad_site_card"><div class="liu_ad_site_card_head">' + label + '</div>' +
+          liuSiteField('标题', card.title, 'title', i) +
+          liuSiteField('描述', card.desc, 'desc', i) +
+          liuSiteImageField('图片', card.image, 'image', i) +
+          '</div>';
       }).join('');
 
       // 图片即时上传：选择文件 -> /api/admin/upload -> 路径回填数据对象与预览，保存配置后前台生效
