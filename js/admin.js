@@ -60,11 +60,11 @@
     }
   };
 
-  /* 每个实体独立的列表状态（页码 / 每页条数 / 关键词）与当前页数据缓存 */
+  /* 每个实体独立的列表状态（页码 / 每页条数 / 关键词）与当前页数据缓存；用户管理一页显示全部（上限 50） */
   var liuState = {};
   var liuCache = {};
   Object.keys(LIU_ENTITIES).forEach(function (name) {
-    liuState[name] = { page: 1, size: 8, kw: '' };
+    liuState[name] = { page: 1, size: name === 'users' ? 50 : 8, kw: '' };
     liuCache[name] = [];
   });
 
@@ -237,9 +237,9 @@
       document.getElementById('liu_ad_info_' + entity).textContent =
         '共 ' + data.total + ' 条 / 第 ' + data.page + ' / ' + data.pages + ' 页';
 
-      /* 分页控件 */
+      /* 分页控件：单页数据时隐藏翻页按钮，仅保留统计信息 */
       var pager = document.getElementById('liu_ad_pager_' + entity);
-      pager.innerHTML =
+      pager.innerHTML = data.pages <= 1 ? '' :
         '<button type="button" data-page="prev"' + (data.page <= 1 ? ' disabled' : '') + '>上一页</button>' +
         '<span>' + data.page + ' / ' + data.pages + '</span>' +
         '<button type="button" data-page="next"' + (data.page >= data.pages ? ' disabled' : '') + '>下一页</button>';
@@ -573,7 +573,7 @@
       button.addEventListener('click', function () {
         var entity = button.dataset.reset;
         document.getElementById('liu_ad_search_' + entity).value = '';
-        liuState[entity] = { page: 1, size: 8, kw: '' };
+        liuState[entity] = { page: 1, size: entity === 'users' ? 50 : 8, kw: '' };
         liuRenderList(entity);
       });
     });
