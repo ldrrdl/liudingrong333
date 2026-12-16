@@ -366,15 +366,11 @@ function handleAdminApi(req, res, pathname, method, url) {
     });
     const regStats = Object.keys(regMap).sort().map((month) => ({ name: month, value: regMap[month] }));
 
-    // 图表三：我的行程订单状态分布（环形图，订单数据由前台「我的行程」页消费）
-    let orders = [];
-    try { orders = deps.readJson('orders.json'); } catch (e) { /* 订单为空时忽略 */ }
-    const orderMap = {};
-    orders.forEach((item) => {
-      const status = String(item.status || '其他');
-      orderMap[status] = (orderMap[status] || 0) + 1;
-    });
-    const orderStats = Object.keys(orderMap).map((status) => ({ name: status, value: orderMap[status] }));
+    // 图表三：旅行笔记点赞数（柱状，点赞数展示在前台 trip 页每条灵感卡片上，前端有据可查）
+    const noteLikes = notes.slice(0, 8).map((note) => ({
+      name: String(note.title || '未命名').slice(0, 8),
+      value: Number(note.likeCount) || 0
+    }));
 
     return Promise.resolve(deps.sendJson(res, 200, {
       code: 0, msg: 'ok',
@@ -386,7 +382,7 @@ function handleAdminApi(req, res, pathname, method, url) {
         kbChunks: kbChunks,
         roleStats: roleStats,
         regStats: regStats,
-        orderStats: orderStats
+        noteLikes: noteLikes
       }
     }));
   }

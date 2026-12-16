@@ -163,23 +163,22 @@
       });
     }
 
-    /* 图表三：我的行程订单状态分布（环形饼图，对齐前台「我的行程」订单数据） */
+    /* 图表三：旅行笔记点赞数（柱状图，点赞数在前台 trip 页卡片上可见） */
     var trendEl = document.getElementById('liu_ad_chart_trend');
     if (trendEl) {
-      var docs = data.orderStats || [];
+      var docs = data.noteLikes || [];
       liuCharts.trend = liuCharts.trend || echarts.init(trendEl);
       liuCharts.trend.setOption({
-        tooltip: { trigger: 'item', formatter: '{b}: {c} 单（{d}%）' },
-        legend: { bottom: 0, itemWidth: 12, itemHeight: 12 },
-        color: ['#18b566', '#ff9a2e', '#b9c3d6'],
+        tooltip: { trigger: 'axis', formatter: '{b}: {c} 赞' },
+        grid: { left: 46, right: 30, top: 30, bottom: 34 },
+        xAxis: { type: 'category', data: docs.map(function (item) { return item.name; }), axisLabel: { interval: 0 } },
+        yAxis: { type: 'value', name: '点赞数', minInterval: 1 },
         series: [{
-          name: '订单状态',
-          type: 'pie',
-          radius: ['42%', '66%'],
-          center: ['50%', '44%'],
-          label: { formatter: '{b}\n{c} 单' },
-          itemStyle: { borderRadius: 6, borderColor: '#fff', borderWidth: 2 },
-          data: docs.length ? docs : [{ name: '暂无订单', value: 1 }]
+          name: '点赞数',
+          type: 'bar',
+          barWidth: 60,
+          itemStyle: { color: '#ff9a2e', borderRadius: [4, 4, 0, 0] },
+          data: docs.map(function (item) { return item.value; })
         }]
       });
     }
