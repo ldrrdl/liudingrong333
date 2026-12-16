@@ -43,7 +43,7 @@
     <!-- 仪表盘 -->
     <section class="liu_ad_view liu_active" id="liu_ad_view_overview">
       <h2>仪表盘</h2>
-      <p class="liu_ad_sub">统计数据来自后台统计接口 /api/admin/overview，真实数据驱动</p>
+      <p class="liu_ad_sub">欢迎回来，<b id="liu_ad_welcome_name">--</b>　·　今天是 <span id="liu_ad_welcome_date">--</span>　·　统计数据实时来自后台统计接口 /api/admin/overview</p>
       <div class="liu_ad_cards">
         <div class="liu_ad_card">
           <div class="liu_ad_card_label">旅行笔记数</div>
@@ -61,10 +61,10 @@
           <div class="liu_ad_card_label">知识库文档数</div>
           <div class="liu_ad_card_value" id="liu_ad_stat_kbfiles">--</div>
         </div>
-      </div>
-      <div class="liu_ad_card" style="margin-top:16px">
-        <div class="liu_ad_card_label">知识库片段总数</div>
-        <div class="liu_ad_card_value" id="liu_ad_stat_kbchunks" style="font-size:22px">--</div>
+        <div class="liu_ad_card liu_card_blue">
+          <div class="liu_ad_card_label">知识库片段总数</div>
+          <div class="liu_ad_card_value" id="liu_ad_stat_kbchunks">--</div>
+        </div>
       </div>
 
       <!-- 图表区（ECharts 本地引入，数据全部来自 /api/admin/overview 统计接口） -->

@@ -189,6 +189,16 @@
   }
 
   function liuLoadOverview() {
+    /* 欢迎信息：当前管理员姓名（来自登录缓存）与当天日期 */
+    var welcomeName = document.getElementById('liu_ad_welcome_name');
+    var welcomeDate = document.getElementById('liu_ad_welcome_date');
+    if (welcomeName) {
+      try { welcomeName.textContent = (JSON.parse(localStorage.getItem('liu_user') || '{}').name) || '管理员'; } catch (e) { welcomeName.textContent = '管理员'; }
+    }
+    if (welcomeDate) {
+      var now = new Date();
+      welcomeDate.textContent = now.getFullYear() + ' 年 ' + (now.getMonth() + 1) + ' 月 ' + now.getDate() + ' 日';
+    }
     liuRequest('/api/admin/overview').then(function (result) {
       if (!result || result.code !== 0 || result.blocked) return;
       var data = result.data || {};

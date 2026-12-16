@@ -2192,6 +2192,7 @@ input, select, textarea { font-family: inherit; outline: none; }
 .liu_ad_card.liu_card_green .liu_ad_card_value { color: #18b566; }
 .liu_ad_card.liu_card_orange .liu_ad_card_value { color: #ff9a2e; }
 .liu_ad_card.liu_card_purple .liu_ad_card_value { color: #7b5cff; }
+.liu_ad_card.liu_card_blue .liu_ad_card_value { color: #1677ff; }
 
 /* ---------- 图表卡片 ---------- */
 .liu_ad_charts {
