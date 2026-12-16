@@ -9,6 +9,9 @@
  *              POST /api/user/logout（退出）、GET /api/user/me（登录态校验）
  *   2. 后台接口（全部需要 Authorization: Bearer <token>，未登录返回 401）：
  *              GET    /api/admin/overview            仪表盘统计数据
+ *              GET    /api/admin/site                页面配置读取（宫格/节日横幅/灵感卡）
+ *              PUT    /api/admin/site                页面配置全量保存
+ *              POST   /api/admin/upload              页面配置图片上传（multipart，保存至 images/uploads/）
  *              GET    /api/admin/:entity             分页列表（page/size/kw 搜索）
  *              POST   /api/admin/:entity             新增
  *              PUT    /api/admin/:entity/:id         修改
@@ -19,6 +22,52 @@
  * 响应统一为 { code, msg, data }；密码使用 sha256 加盐加密存储；token 持久化于 data/tokens.json。
  */
 const crypto = require('crypto');
+const fs = require('fs');
+const path = require('path');
+
+/* 页面配置图片上传：保存目录（静态托管根目录下的 images/uploads/，前台可直接访问） */
+const UPLOAD_IMG_DIR = path.join(__dirname, '..', '..', 'images', 'uploads');
+const IMG_EXT_WHITELIST = ['.png', '.jpg', '.jpeg', '.gif', '.svg', '.webp'];
+const IMG_MAX_SIZE = 5 * 1024 * 1024; // 5MB
+
+/* multipart 解析：提取第一个带 filename 的文件分部（与知识库上传解析同思路，仅用于单图上传） */
+function parseMultipartImage(buffer, contentType) {
+  const m = /boundary=(?:"([^"]+)"|([^;]+))/i.exec(contentType);
+  if (!m) return null;
+  const boundary = Buffer.from('--' + (m[1] || m[2]));
+  let pos = buffer.indexOf(boundary);
+  while (pos >= 0) {
+    const start = pos + boundary.length;
+    if (buffer.slice(start, start + 2).toString() === '--') break; // 结束边界
+    const headEnd = buffer.indexOf('\r\n\r\n', start);
+    if (headEnd < 0) break;
+    const next = buffer.indexOf(boundary, headEnd);
+    if (next < 0) break;
+    const headers = buffer.slice(start, headEnd).toString('utf8');
+    const disposition = /content-disposition:\s*([^\r\n]+)/i.exec(headers);
+    const fileMatch = disposition && /filename="([^"]*)"/i.exec(disposition[1]);
+    if (fileMatch) {
+      return { filename: decodeURIComponent(fileMatch[1]), data: buffer.slice(headEnd + 4, next - 2) };
+    }
+    pos = next;
+  }
+  return null;
+}
+
+/* 原始请求体收集（Buffer 版，二进制上传不能走字符串拼接的 readBody） */
+function collectRawBuffer(req, limit) {
+  return new Promise((resolve, reject) => {
+    const chunks = [];
+    let size = 0;
+    req.on('data', (c) => {
+      size += c.length;
+      if (size > limit) { reject(new Error('请求体过大')); req.destroy(); return; }
+      chunks.push(c);
+    });
+    req.on('end', () => resolve(Buffer.concat(chunks)));
+    req.on('error', reject);
+  });
+}
 
 const SALT = 'liu_salt_2026';                    // 密码加盐
 const TOKEN_TTL = 7 * 24 * 60 * 60 * 1000;       // token 有效期：7 天
@@ -335,6 +384,23 @@ function handleAdminApi(req, res, pathname, method, url) {
         kbStats: kbStats
       }
     }));
+  }
+
+  // /api/admin/upload 页面配置图片上传（multipart/form-data，字段名 file，需管理员登录）
+  if (pathname === '/api/admin/upload' && method === 'POST') {
+    if (!checkAdminAuth(req, res, url)) return Promise.resolve(true);
+    return collectRawBuffer(req, IMG_MAX_SIZE + 64 * 1024).then((buffer) => {
+      const filePart = parseMultipartImage(buffer, req.headers['content-type'] || '');
+      if (!filePart || !filePart.filename) return reply(res, 200, 1, '未接收到上传的图片');
+      const ext = path.extname(filePart.filename).toLowerCase();
+      if (IMG_EXT_WHITELIST.indexOf(ext) < 0) return reply(res, 200, 1, '仅支持 PNG/JPG/GIF/SVG/WEBP 格式图片');
+      if (filePart.data.length > IMG_MAX_SIZE) return reply(res, 200, 1, '图片大小不能超过 5MB');
+      fs.mkdirSync(UPLOAD_IMG_DIR, { recursive: true });
+      // 文件名用前缀 + 时间戳，避免同名覆盖
+      const fileName = 'site_' + Date.now().toString(36) + Math.floor(Math.random() * 1000) + ext;
+      fs.writeFileSync(path.join(UPLOAD_IMG_DIR, fileName), filePart.data);
+      return reply(res, 200, 0, '上传成功', { path: '/images/uploads/' + fileName });
+    }).catch(() => reply(res, 200, 1, '上传失败，请重试'));
   }
 
   // /api/admin/site 页面配置：宫格文字 / 节日优惠横幅 / 看世界灵感卡（GET 读取，PUT 全量保存）

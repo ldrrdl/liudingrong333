@@ -8,6 +8,7 @@ data/qunar.db-*
 data/qunar.db-shm
 data/qunar.db-wal
 .uploads/
+images/uploads/
 .screenshots/
 .trae-html-share-packages/
 .DS_Store

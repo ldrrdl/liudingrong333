@@ -386,6 +386,16 @@
       return '<div class="liu_ad_form_row"><label>' + label + '</label>' +
         '<input type="text" data-key="' + key + '" data-idx="' + idx + '" value="' + safe + '"></div>';
     }
+    /* 图片字段：当前图片预览 + 选择文件即时上传（POST /api/admin/upload），路径回填后随配置保存 */
+    function liuSiteImageField(label, value, key, idx) {
+      var safe = String(value === undefined || value === null ? '' : value).replace(/"/g, '&quot;');
+      return '<div class="liu_ad_form_row"><label>' + label + '</label>' +
+        '<div class="liu_ad_img_picker">' +
+        '<img class="liu_ad_img_preview" src="' + safe + '" alt="当前图片" title="' + safe + '">' +
+        '<input type="file" accept="image/png,image/jpeg,image/gif,image/svg+xml,image/webp" data-img-key="' + key + '" data-idx="' + idx + '">' +
+        '<span class="liu_ad_img_status"></span>' +
+        '</div></div>';
+    }
     liuRequest('/api/admin/site').then(function (result) {
       if (!result || result.code !== 0) {
         infoEl.textContent = '页面配置加载失败';
@@ -398,23 +408,46 @@
         if (String(item.cls || '').indexOf('liu_entry_main') >= 0) html += liuSiteField('　└ 副标题', item.sub, 'sub', i);
         return html;
       }).join('');
-      // ② 节日优惠横幅：节日名 / 文案 / 插画路径 / 图片描述
+      // ② 节日优惠横幅：节日名 / 文案文本框，插画改为上传控件，图片描述文本框
       promoEl.innerHTML =
         liuSiteField('节日名称', site.promo.name, 'name', 'promo') +
         liuSiteField('优惠文案', site.promo.text, 'text', 'promo') +
-        liuSiteField('插画路径', site.promo.image, 'image', 'promo') +
+        liuSiteImageField('节日插画', site.promo.image, 'image', 'promo') +
         liuSiteField('图片描述', site.promo.alt, 'alt', 'promo');
-      // ③ 看世界灵感卡：第一张为大卡，其余为缩略图卡
+      // ③ 看世界灵感卡：标题/描述文本框，图片改为上传控件
       worldEl.innerHTML = site.worldCards.map(function (card, i) {
         var label = card.big ? '灵感大卡' : '灵感卡' + (i + 1);
         return liuSiteField(label + '　标题', card.title, 'title', i) +
           liuSiteField('　└ 描述', card.desc, 'desc', i) +
-          liuSiteField('　└ 图片路径', card.image, 'image', i);
+          liuSiteImageField('　└ 图片', card.image, 'image', i);
       }).join('');
 
-      // 保存：收集输入框回填后全量 PUT（前台 /api/site 立即生效）
+      // 图片即时上传：选择文件 -> /api/admin/upload -> 路径回填数据对象与预览，保存配置后前台生效
+      document.querySelectorAll('#liu_ad_view_site input[type=file]').forEach(function (input) {
+        input.addEventListener('change', function () {
+          var file = input.files && input.files[0];
+          if (!file) return;
+          var picker = input.closest('.liu_ad_img_picker');
+          var status = picker.querySelector('.liu_ad_img_status');
+          var form = new FormData();
+          form.append('file', file);
+          status.textContent = '上传中…';
+          liuRequest('/api/admin/upload', { method: 'POST', body: form }).then(function (result) {
+            if (result && result.code === 0) {
+              var target = input.dataset.idx === 'promo' ? site.promo : site.worldCards[input.dataset.idx];
+              if (target) target[input.dataset.imgKey] = result.data.path;
+              picker.querySelector('.liu_ad_img_preview').src = result.data.path;
+              status.textContent = '✅ 已上传，保存配置后前台生效';
+            } else {
+              status.textContent = '❌ ' + ((result && result.msg) || '上传失败');
+            }
+          });
+        });
+      });
+
+      // 保存：收集文本输入框回填后全量 PUT（图片路径由即时上传回填；file 控件不在收集范围）
       document.getElementById('liu_ad_site_save').addEventListener('click', function () {
-        document.querySelectorAll('#liu_ad_view_site input').forEach(function (input) {
+        document.querySelectorAll('#liu_ad_view_site input[type=text]').forEach(function (input) {
           var key = input.dataset.key;
           var idx = input.dataset.idx;
           var value = input.value.trim();
