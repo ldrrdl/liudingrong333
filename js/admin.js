@@ -204,10 +204,46 @@
   /* ---------------- 列表渲染 ---------------- */
   function liuRenderHead(entity) {
     var tr = document.getElementById('liu_ad_thead_' + entity);
+    if (!tr) return;   // 笔记为卡片布局，无表头
     var config = LIU_ENTITIES[entity];
     tr.innerHTML = config.columns.map(function (column) {
       return '<th>' + column.label + '</th>';
     }).join('') + '<th>操作</th>';
+  }
+
+  /* 笔记卡片：封面图 + 标题/副标题 + 作者与数据 + 话题标签 + 编辑/删除，板块式纵向排布 */
+  function liuRenderNoteCards(list) {
+    var wrap = document.getElementById('liu_ad_note_cards');
+    if (!wrap) return;
+    if (!list.length) {
+      wrap.innerHTML = '<div class="liu_empty">暂无笔记</div>';
+      return;
+    }
+    wrap.innerHTML = list.map(function (row) {
+      var tags = (row.tags || []).map(function (tag) {
+        return '<span class="liu_tag">' + liuEscape(tag) + '</span>';
+      }).join('');
+      var cover = row.image
+        ? '<img class="liu_ad_note_cover" src="' + liuEscape(row.image) + '" alt="封面">'
+        : '<div class="liu_ad_note_cover liu_ad_note_cover_empty">暂无封面</div>';
+      return '<div class="liu_ad_note_card" data-id="' + liuEscape(row.id) + '">' +
+        cover +
+        '<div class="liu_ad_note_body">' +
+        '<b class="liu_ad_note_title">' + liuEscape(row.title || '未命名笔记') + '</b>' +
+        (row.subtitle ? '<span class="liu_ad_note_sub">' + liuEscape(row.subtitle) + '</span>' : '') +
+        '<div class="liu_ad_note_meta">' +
+        '<span>✍ ' + liuEscape(row.author || '佚名') + '</span>' +
+        '<span>❤ ' + (row.likeCount || 0) + ' 赞</span>' +
+        '<span>¶ ' + (row.paragraphs || []).length + ' 段</span>' +
+        '</div>' +
+        (tags ? '<div class="liu_ad_note_tags">' + tags + '</div>' : '') +
+        '</div>' +
+        '<div class="liu_ad_note_actions">' +
+        '<button type="button" data-edit="' + liuEscape(row.id) + '">编辑</button>' +
+        '<button type="button" class="liu_danger" data-delete="' + liuEscape(row.id) + '">删除</button>' +
+        '</div>' +
+        '</div>';
+    }).join('');
   }
 
   function liuRenderList(entity) {
@@ -219,23 +255,28 @@
       if (result.code !== 0) return;
       var data = result.data;
       liuCache[entity] = data.list;
-      var tbody = document.getElementById('liu_ad_tbody_' + entity);
-      if (!data.list.length) {
-        tbody.innerHTML = '<tr><td colspan="' + (config.columns.length + 1) + '" class="liu_empty">暂无数据</td></tr>';
+      /* 笔记管理：卡片板块布局；用户管理：表格布局 */
+      if (entity === 'notes') {
+        liuRenderNoteCards(data.list);
       } else {
-        tbody.innerHTML = data.list.map(function (row) {
-          var cells = config.columns.map(function (column) {
-            var content = column.format ? column.format(row) : row[column.key];
-            if (content === undefined || content === null || content === '') content = '—';   // 空值统一占位显示
-            if (column.tag) content = '<span class="' + liuTagClass(content) + '">' + liuEscape(content) + '</span>';
-            return '<td' + (column.wrap ? ' class="liu_wrap"' : '') + '>' + content + '</td>';
+        var tbody = document.getElementById('liu_ad_tbody_' + entity);
+        if (!data.list.length) {
+          tbody.innerHTML = '<tr><td colspan="' + (config.columns.length + 1) + '" class="liu_empty">暂无数据</td></tr>';
+        } else {
+          tbody.innerHTML = data.list.map(function (row) {
+            var cells = config.columns.map(function (column) {
+              var content = column.format ? column.format(row) : row[column.key];
+              if (content === undefined || content === null || content === '') content = '—';   // 空值统一占位显示
+              if (column.tag) content = '<span class="' + liuTagClass(content) + '">' + liuEscape(content) + '</span>';
+              return '<td' + (column.wrap ? ' class="liu_wrap"' : '') + '>' + content + '</td>';
+            }).join('');
+            return '<tr data-id="' + liuEscape(row.id) + '">' + cells +
+              '<td class="liu_td_actions">' +
+              '<button type="button" data-edit="' + liuEscape(row.id) + '">编辑</button>' +
+              '<button type="button" class="liu_danger" data-delete="' + liuEscape(row.id) + '">删除</button>' +
+              '</td></tr>';
           }).join('');
-          return '<tr data-id="' + liuEscape(row.id) + '">' + cells +
-            '<td class="liu_td_actions">' +
-            '<button type="button" data-edit="' + liuEscape(row.id) + '">编辑</button>' +
-            '<button type="button" class="liu_danger" data-delete="' + liuEscape(row.id) + '">删除</button>' +
-            '</td></tr>';
-        }).join('');
+        }
       }
       document.getElementById('liu_ad_info_' + entity).textContent =
         '共 ' + data.total + ' 条 / 第 ' + data.page + ' / ' + data.pages + ' 页';
@@ -627,10 +668,10 @@
       button.addEventListener('click', function () { liuOpenModal(button.dataset.add, null); });
     });
 
-    /* 5. 表格内：编辑 / 删除 / 分页（事件委托） */
-    document.querySelectorAll('.liu_ad_table_wrap').forEach(function (wrap) {
-      wrap.addEventListener('click', function (event) {
-        var entity = wrap.querySelector('tbody').id.replace('liu_ad_tbody_', '');
+    /* 5. 列表内：编辑 / 删除（事件委托，表格与笔记卡片共用同一处理逻辑） */
+    function liuBindListActions(container, entity) {
+      if (!container) return;
+      container.addEventListener('click', function (event) {
         var editButton = event.target.closest('[data-edit]');
         var deleteButton = event.target.closest('[data-delete]');
         if (editButton) {
@@ -649,7 +690,12 @@
             });
         }
       });
+    }
+    document.querySelectorAll('.liu_ad_table_wrap').forEach(function (wrap) {
+      var tbody = wrap.querySelector('tbody');
+      if (tbody) liuBindListActions(wrap, tbody.id.replace('liu_ad_tbody_', ''));
     });
+    liuBindListActions(document.getElementById('liu_ad_note_cards'), 'notes');
     document.querySelectorAll('.liu_ad_pager').forEach(function (pager) {
       pager.addEventListener('click', function (event) {
         var entity = pager.id.replace('liu_ad_pager_', '');
