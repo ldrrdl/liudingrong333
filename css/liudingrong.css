@@ -2364,7 +2364,8 @@ input, select, textarea { font-family: inherit; outline: none; }
 .liu_ad_mask.liu_show { display: flex; }
 
 .liu_ad_modal {
-  width: 460px;
+  width: 560px;
+  max-width: calc(100vw - 40px);
   max-height: 84vh;
   overflow-y: auto;
   background: #ffffff;
@@ -2471,6 +2472,20 @@ input, select, textarea { font-family: inherit; outline: none; }
   font-size: 12px;
   color: #18b566;
   white-space: normal;
+}
+/* 新增时无封面：隐藏空预览图，上传成功后显示 */
+.liu_ad_img_picker_empty .liu_ad_img_preview { display: none; }
+
+/* 笔记管理列表：封面缩略图（max-width:none 抵消全局图片限宽，保证固定尺寸） */
+.liu_ad_thumb {
+  width: 60px;
+  max-width: none;
+  height: 38px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #e5e9f2;
+  background: #f6f8fb;
+  display: block;
 }
 
 .liu_ad_modal_foot {

@@ -22,6 +22,9 @@
       title: '笔记',
       columns: [
         { key: 'id', label: 'ID' },
+        { key: 'image', label: '封面', format: function (row) {
+            return row.image ? '<img class="liu_ad_thumb" src="' + liuEscape(row.image) + '" alt="封面">' : '—';
+          } },
         { key: 'title', label: '笔记标题', wrap: true },
         { key: 'subtitle', label: '副标题', wrap: true },
         { key: 'author', label: '作者' },
@@ -33,7 +36,7 @@
         { key: 'title', label: '笔记标题', required: true, placeholder: '如 京郊小桂林｜带小狗游山玩水' },
         { key: 'subtitle', label: '副标题', placeholder: '如 旅行灵感 · 宠物友好' },
         { key: 'author', label: '作者昵称', placeholder: '如 带狗狗游山玩水的小分队' },
-        { key: 'image', label: '封面图片路径', placeholder: '如 images/trip-lake.svg' },
+        { key: 'image', label: '封面图片', type: 'image' },
         { key: 'likeCount', label: '点赞数', type: 'number' },
         { key: 'tags', label: '话题标签', placeholder: '多个用逗号分隔，如 #京郊小桂林,#宠物友好' },
         { key: 'paragraphs', label: '正文段落', type: 'textarea', placeholder: '每行一个段落，段落即正文内容' }
@@ -273,12 +276,44 @@
         }).join('') + '</select>';
       } else if (field.type === 'textarea') {
         control = '<textarea name="' + field.key + '" placeholder="' + (field.placeholder || '') + '">' + liuEscape(value) + '</textarea>';
+      } else if (field.type === 'image') {
+        /* 封面图片：预览 + 选择文件即时上传（POST /api/admin/upload），路径存入隐藏域随表单保存 */
+        control = '<div class="liu_ad_img_picker' + (value ? '' : ' liu_ad_img_picker_empty') + '">' +
+          '<img class="liu_ad_img_preview" src="' + liuEscape(value) + '" alt="封面预览">' +
+          '<input type="file" accept="image/png,image/jpeg,image/gif,image/svg+xml,image/webp" data-target="' + field.key + '">' +
+          '<span class="liu_ad_img_status"></span></div>' +
+          '<input type="hidden" name="' + field.key + '" value="' + liuEscape(value) + '">';
       } else {
         control = '<input type="' + (field.type || 'text') + '" name="' + field.key + '" value="' + liuEscape(value) +
           '" placeholder="' + (field.placeholder || '') + '">';
       }
-      return '<div class="liu_ad_form_row"><label>' + field.label + required + '</label>' + control + '</div>';
+      /* 图片与长文本字段独占整行，其余字段两列对齐 */
+      return '<div class="liu_ad_form_row' + (field.type === 'image' || field.type === 'textarea' ? ' liu_ad_form_row_wide' : '') +
+        '"><label>' + field.label + required + '</label>' + control + '</div>';
     }).join('') + '</div>';
+
+    /* 封面图片上传：选择文件后即时上传并回填预览与隐藏域，保存时随表单提交路径 */
+    form.querySelectorAll('input[type=file]').forEach(function (input) {
+      input.addEventListener('change', function () {
+        var file = input.files && input.files[0];
+        if (!file) return;
+        var picker = input.closest('.liu_ad_img_picker');
+        var status = picker.querySelector('.liu_ad_img_status');
+        status.textContent = '上传中…';
+        var fd = new FormData();
+        fd.append('file', file);
+        liuRequest('/api/admin/upload', { method: 'POST', body: fd }).then(function (result) {
+          if (result && result.code === 0) {
+            form.elements[input.dataset.target].value = result.data.path;
+            picker.classList.remove('liu_ad_img_picker_empty');
+            picker.querySelector('.liu_ad_img_preview').src = result.data.path;
+            status.textContent = '✅ 已上传';
+          } else {
+            status.textContent = '❌ ' + ((result && result.msg) || '上传失败');
+          }
+        });
+      });
+    });
 
     document.getElementById('liu_ad_mask').classList.add('liu_show');
   }
