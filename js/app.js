@@ -89,7 +89,14 @@
                     });
                   });
                 });
-                console.log('[Search] 全站搜索接口命中 ' + total + ' 条（机票/酒店/门票/火车票），关键词集合 ' + hitWords.length + ' 个');
+                /* 看世界灵感卡命中：直接作为过滤依据 */
+                (result.data.world || []).forEach(function (item) {
+                  total++;
+                  ['title', 'desc'].forEach(function (field) {
+                    if (item[field] && hitWords.indexOf(String(item[field])) < 0) hitWords.push(String(item[field]));
+                  });
+                });
+                console.log('[Search] 全站搜索接口命中 ' + total + ' 条（机票/酒店/门票/火车票/看世界灵感），关键词集合 ' + hitWords.length + ' 个');
               }
               applyWorldFilter(keyword, hitWords, result && result.data ? result.data.total : 0);
             })

@@ -86,10 +86,15 @@ exports.search = function (req, res) {
   const hotels = store.readJson('hotels.json').filter((i) => hit(i, ['name', 'city', 'tags', 'address', 'desc']));
   const tickets = store.readJson('tickets.json').filter((i) => hit(i, ['name', 'city', 'category', 'tag']));
   const trains = store.readJson('trains.json').filter((i) => hit(i, ['code', 'type', 'from', 'to']));
+  // 看世界灵感卡（页面配置中的 title/desc）纳入全站搜索范围
+  const site = store.readJson('site.json');
+  const world = ((site && site.worldCards) || [])
+    .filter((i) => hit(i, ['title', 'desc']))
+    .map((i) => ({ title: i.title, desc: i.desc }));
   return sendJson(res, 200, {
     code: 0, msg: 'ok',
-    data: { kw: kw, flights: flights, hotels: hotels, tickets: tickets, trains: trains,
-      total: flights.length + hotels.length + tickets.length + trains.length }
+    data: { kw: kw, flights: flights, hotels: hotels, tickets: tickets, trains: trains, world: world,
+      total: flights.length + hotels.length + tickets.length + trains.length + world.length }
   });
 };
 
