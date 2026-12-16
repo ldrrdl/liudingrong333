@@ -8,7 +8,7 @@
  *   GET    /api/hotels               酒店列表
  *   GET    /api/trains               火车票列表
  *   GET    /api/tickets              门票玩乐列表
- *   GET    /api/detail?id=&type=     内容详情
+ *   GET    /api/detail?id=&type=     内容详情    POST /api/detail/like 笔记点赞/取消点赞
  *   GET    /api/site                 站点页面配置（宫格/节日横幅/看世界灵感卡）
  *   GET    /api/search?kw=           全站搜索
  *   GET    /api/orders               订单列表        POST /api/orders 新增订单
@@ -58,6 +58,21 @@ exports.getDetail = function (req, res) {
   if (id) return sendJson(res, 404, { code: 1, msg: '未找到对应的内容详情', data: null });
   if (type) return sendJson(res, 200, { code: 0, msg: 'ok', data: Object.values(details).filter((item) => item.type === type) });
   return sendJson(res, 200, { code: 0, msg: 'ok', data: details });
+};
+
+/* 笔记点赞接口：POST /api/detail/like，body { id, action: 'like'|'unlike' }（action 可省略，默认点赞）
+   点赞数写回 detail.json，与后台笔记管理展示的 likeCount 同源，前端有据可查 */
+exports.likeNote = function (req, res) {
+  const body = req.body || {};
+  const id = String(body.id || '');
+  const action = body.action === 'unlike' ? 'unlike' : 'like';
+  const details = store.readJson('detail.json');
+  if (!id || !details[id]) return sendJson(res, 404, { code: 1, msg: '未找到对应的笔记', data: null });
+  const note = details[id];
+  note.likeCount = Number(note.likeCount) || 0;
+  note.likeCount = action === 'unlike' ? Math.max(0, note.likeCount - 1) : note.likeCount + 1;
+  store.writeJson('detail.json', details);
+  sendJson(res, 200, { code: 0, msg: action === 'unlike' ? '已取消点赞' : '点赞成功', data: { likeCount: note.likeCount } });
 };
 
 /* ----------------------------- 全站搜索 ----------------------------- */

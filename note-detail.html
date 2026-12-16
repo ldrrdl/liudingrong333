@@ -17,7 +17,6 @@
     <section class="liu_note_hero">
       <img src="images/trip-lake.svg" id="liu_detail_image" alt="笔记封面">
       <a class="liu_note_back" href="trip.html" aria-label="返回"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></a>
-      <span class="liu_note_save">♡ <i id="liu_detail_save">--</i></span>
       <span class="liu_note_sticker">Have a nice day ✿</span>
     </section>
 
@@ -48,10 +47,42 @@
 (function () {
   'use strict';
   var detailId = new URLSearchParams(location.search).get('id') || 'n1';   // 未带 id 时默认展示第一条笔记
-  /* 底部操作栏：点赞 / 收藏点击仅做视觉高亮（小红书式交互反馈） */
-  ['liu_detail_like', 'liu_detail_star'].forEach(function (id) {
-    var button = document.getElementById(id);
-    if (button) button.addEventListener('click', function () { button.classList.toggle('liu_active'); });
+  var LIKE_KEY = 'liu_like_' + detailId;   // 点赞状态记忆键（按笔记 id 区分）
+
+  /* 底部操作栏：收藏按钮点击视觉高亮 */
+  var starBtn = document.getElementById('liu_detail_star');
+  if (starBtn) starBtn.addEventListener('click', function () { starBtn.classList.toggle('liu_active'); });
+
+  /* 点赞状态渲染：liked 时红心 */
+  function liuApplyLikeState(count, liked) {
+    var likeBtn = document.getElementById('liu_detail_like');
+    likeBtn.innerHTML = (liked ? '♥ ' : '♡ ') + count;
+    likeBtn.classList.toggle('liu_active', liked);
+  }
+
+  /* 点赞按钮：调用 POST /api/detail/like 真实点赞/取消点赞，写回后端并更新计数 */
+  var likeBtn = document.getElementById('liu_detail_like');
+  likeBtn.addEventListener('click', function () {
+    if (likeBtn.disabled) return;
+    likeBtn.disabled = true;
+    var liked = localStorage.getItem(LIKE_KEY) === '1';
+    fetch('/api/detail/like', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: detailId, action: liked ? 'unlike' : 'like' })
+    }).then(function (response) { return response.json(); }).then(function (result) {
+      if (result && result.code === 0) {
+        localStorage.setItem(LIKE_KEY, liked ? '0' : '1');
+        liuApplyLikeState(result.data.likeCount, !liked);
+      } else {
+        throw new Error(result && result.msg);
+      }
+    }).catch(function () {
+      // 服务不可用时本地兜底：计数 ±1 并切换状态
+      var current = Number(likeBtn.textContent.replace(/[^0-9]/g, '')) || 0;
+      liuApplyLikeState(Math.max(0, current + (liked ? -1 : 1)), !liked);
+      localStorage.setItem(LIKE_KEY, liked ? '0' : '1');
+    }).finally(function () { likeBtn.disabled = false; });
   });
   function liuRenderError(msg) {
     document.getElementById('liu_detail_title').textContent = '内容不存在';
@@ -72,9 +103,9 @@
       (data.paragraphs || []).forEach(function (text) { html += '<p>' + text + '</p>'; });
       if (data.author) html += '<p class="liu_note_author">✍ ' + data.author + '</p>';
       if (data.tags && data.tags.length) html += '<p class="liu_note_tags">' + data.tags.join(' ') + '</p>';
-      var saveCount = Number(data.likeCount) || 0;
-      document.getElementById('liu_detail_save').textContent = saveCount;
-      document.getElementById('liu_detail_likes').textContent = saveCount;
+      var likeCount = Number(data.likeCount) || 0;
+      /* 点赞数展示于底部操作栏，点赞状态记忆于 localStorage（点赞过则红心） */
+      liuApplyLikeState(likeCount, localStorage.getItem(LIKE_KEY) === '1');
     } else {
       // 通用类型：简介 + 亮点 + 贴士 + 真实评价
       if (data.city) html += '<p class="liu_note_meta">目的地：' + data.city + (data.price ? '　人均 ¥' + data.price + ' 起' : '') + '</p>';

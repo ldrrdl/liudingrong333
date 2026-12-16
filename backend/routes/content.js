@@ -20,6 +20,7 @@ router.get('/hotels', ctrl.listHotels);
 router.get('/trains', ctrl.listTrains);
 router.get('/tickets', ctrl.listTickets);
 router.get('/detail', ctrl.getDetail);
+router.post('/detail/like', ctrl.likeNote);   // 笔记点赞（可点赞/取消点赞）
 router.get('/site', ctrl.getSite);
 
 /* 全站搜索 */

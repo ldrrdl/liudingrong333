@@ -1712,16 +1712,7 @@ body.liu_guide_open .liu_world_fab_wrap { display: flex; }
 }
 .liu_note_back svg { width: 18px; height: 18px; stroke: #2e3a45; stroke-width: 2.4; fill: none; }
 
-/* 小红书式详情页：右上收藏徽章 + 图上贴纸装饰 */
-.liu_note_save {
-  position: absolute; right: 14px; top: 14px;
-  min-width: 34px; height: 34px; padding: 0 10px; border-radius: 17px;
-  background: rgba(255, 255, 255, 0.9);
-  display: flex; align-items: center; gap: 4px;
-  font-size: 13px; color: #2e3a45; font-style: normal;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-}
-.liu_note_save i { font-style: normal; font-weight: 600; }
+/* 小红书式详情页：图上贴纸装饰（右上角不放点赞徽章，点赞收在底部操作栏） */
 .liu_note_sticker {
   position: absolute; right: 16px; bottom: 56px;
   padding: 6px 14px; border-radius: 14px;
@@ -1739,9 +1730,10 @@ body.liu_guide_open .liu_world_fab_wrap { display: flex; }
 .liu_note_body p { margin: 0 0 10px; font-size: 14px; line-height: 1.85; color: #3c4450; }
 .liu_note_tags { margin-top: 18px; color: #4fc3d3; font-weight: 500; }
 
-/* 小红书式底部操作栏：点赞 / 收藏 / 分享 */
+/* 小红书式底部操作栏：点赞 / 收藏 / 分享（宽度与移动端容器一致，不再横向铺满全屏） */
 .liu_note_actions {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+  position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); z-index: 30;
+  width: min(100%, var(--liu_app_w));
   display: flex; justify-content: space-around; align-items: center;
   padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
   background: #ffffff; border-top: 1px solid #eff0f2;
@@ -1751,6 +1743,7 @@ body.liu_guide_open .liu_world_fab_wrap { display: flex; }
   font-size: 14px; color: #26333f;
   display: flex; align-items: center; gap: 4px;
 }
+.liu_note_actions button:disabled { opacity: 0.6; cursor: default; }
 .liu_note_actions button.liu_active { color: #ff4d6a; }
 
 /* 详情页通用内容区块（指南/酒店/门票类型与笔记类型共用） */
