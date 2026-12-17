@@ -2,7 +2,7 @@
 -- 数据库导出文件（SQLite 语法，与运行库 data/qunar.db 内容一致）
 -- 课程：高级网页设计I 三级项目（LLM 应用设计：知识库管理 RAG）
 -- 学生：刘丁荣  学号：24002120516
--- 导出日期：2026-12-09
+-- 导出日期：2026-12-17（与运行库同步：用户 12、机票 8、酒店 8、门票 6、火车票 6、订单 6、知识库文档 1）
 -- 重建方式：sqlite3 qunar.db < 24002120516-刘丁荣-database.sql
 -- 说明：业务数据存于 SQLite（路径 A，Node 24 内置 node:sqlite），
 --       列名与接口层 JSON 字段名一致；数组字段以 JSON 文本存储。
@@ -44,8 +44,19 @@ CREATE TABLE IF NOT EXISTS "tokens" (
   "token" TEXT PRIMARY KEY, "username" TEXT, "expires" NUMERIC
 );
 
--- ---------- users（密码明文为 123456，库中为 sha256 加盐摘要） ----------
+-- ---------- users（12 条：1 管理员 + 11 注册用户；密码明文统一为 123456，库中为 sha256 加盐摘要） ----------
 INSERT INTO "users" VALUES ('u1','liu','12698856426a7d094ea4d3633a4c5a33ba6e12218b56b6b9dda4c73aeb0c57bb','刘丁荣',NULL,'admin','2026-11-01');
+INSERT INTO "users" VALUES ('u346005672','wangxm','12698856426a7d094ea4d3633a4c5a33ba6e12218b56b6b9dda4c73aeb0c57bb','王小明','13811112223','user','2026-11-15');
+INSERT INTO "users" VALUES ('u346005700','zhangwt','12698856426a7d094ea4d3633a4c5a33ba6e12218b56b6b9dda4c73aeb0c57bb','张文韬','13722223334','user','2026-11-28');
+INSERT INTO "users" VALUES ('u389640803','zhaoyt','12698856426a7d094ea4d3633a4c5a33ba6e12218b56b6b9dda4c73aeb0c57bb','赵雨桐','13912345671','user','2026-12-02');
+INSERT INTO "users" VALUES ('u389640837','sunhr','12698856426a7d094ea4d3633a4c5a33ba6e12218b56b6b9dda4c73aeb0c57bb','孙浩然','15098765432','user','2026-12-08');
+INSERT INTO "users" VALUES ('u389640872','zhoumj','12698856426a7d094ea4d3633a4c5a33ba6e12218b56b6b9dda4c73aeb0c57bb','周梦洁','15611112229','user','2026-12-10');
+INSERT INTO "users" VALUES ('u346005727','lisan','12698856426a7d094ea4d3633a4c5a33ba6e12218b56b6b9dda4c73aeb0c57bb','李珊珊','13633334445','user','2026-12-06');
+INSERT INTO "users" VALUES ('u67634395','user1','12698856426a7d094ea4d3633a4c5a33ba6e12218b56b6b9dda4c73aeb0c57bb','演示用户','13800001234','user','2026-12-11');
+INSERT INTO "users" VALUES ('u346005754','chenly','12698856426a7d094ea4d3633a4c5a33ba6e12218b56b6b9dda4c73aeb0c57bb','陈立言','13544445556','user','2026-12-12');
+INSERT INTO "users" VALUES ('u389640902','wujj','12698856426a7d094ea4d3633a4c5a33ba6e12218b56b6b9dda4c73aeb0c57bb','吴俊杰','18833334441','user','2026-12-13');
+INSERT INTO "users" VALUES ('u389640928','zhengxw','12698856426a7d094ea4d3633a4c5a33ba6e12218b56b6b9dda4c73aeb0c57bb','郑晓雯','13655556661','user','2026-12-14');
+INSERT INTO "users" VALUES ('u389640958','hezq','12698856426a7d094ea4d3633a4c5a33ba6e12218b56b6b9dda4c73aeb0c57bb','何志强','15977778881','user','2026-12-15');
 
 -- ---------- flights（8 条） ----------
 INSERT INTO "flights" VALUES ('f1','中国南方航空','CZ6749','北京大兴','三亚凤凰','07:20','11:05','3小时45分',780,1560,'空客A330','直飞',5);
@@ -83,11 +94,13 @@ INSERT INTO "trains" VALUES ('t4','D705','动车','北京南','杭州东','10:22
 INSERT INTO "trains" VALUES ('t5','G125','高铁','北京南','青岛北','13:05','18:09','5小时04分',336,56);
 INSERT INTO "trains" VALUES ('t6','K45','普速','北京站','福州','21:21','次日09:38','12小时17分',198,12);
 
--- ---------- orders（4 条） ----------
+-- ---------- orders（6 条：4 条初始演示订单 + 2 条前台真实下单） ----------
 INSERT INTO "orders" VALUES ('Q795907673','酒店','三亚亚龙湾海景度假酒店','2026-12-09',1,899,'待出行','刘丁荣','138****5166',NULL);
 INSERT INTO "orders" VALUES ('Q20261120001','酒店','三亚亚龙湾海景度假酒店','2026-11-20',2,1798,'已完成','刘丁荣','138****5166',NULL);
 INSERT INTO "orders" VALUES ('Q20261115002','机票','CZ6749 北京大兴 - 三亚凤凰','2026-11-15',1,780,'已完成','刘丁荣','138****5166',NULL);
 INSERT INTO "orders" VALUES ('Q20261128003','门票','成都大熊猫繁育研究基地','2026-11-28',3,165,'待出行','刘丁荣','138****5166',NULL);
+INSERT INTO "orders" VALUES ('Q96885701116','火车票','车次 G321','2026-12-17',1,872,'待出行','刘丁荣','138****5166',NULL);
+INSERT INTO "orders" VALUES ('Q96885479895','hotel','三亚亚龙湾海景度假酒店','2026-12-17',1,899,'待出行','刘丁荣','138****5166',NULL);
 
 -- ---------- kb_docs（1 条：RAG 示例政策文档，chunksData 为片段数组） ----------
 INSERT INTO "kb_docs" VALUES ('Fmxboe4p1','平台服务政策示例.txt','.txt',1509,603,
