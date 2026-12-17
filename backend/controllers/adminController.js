@@ -400,7 +400,7 @@ function handleAdminApi(req, res, pathname, method, url) {
     try { kb = deps.readJson('kb.json'); } catch (e) { /* 知识库为空时忽略 */ }
     const kbFiles = kb.files || [];
 
-    // 统计卡：全部对齐后台实际管理的内容（笔记 / 用户 / 知识库），不再包含订单维度
+    // 统计卡：全部对齐后台实际管理的内容（笔记 / 用户 / 知识库 / 订单 / 商品）
     const admins = users.filter((item) => item.role === 'admin').length;
     const kbChunks = kbFiles.reduce((sum, file) => sum + ((file.chunksData || []).length), 0);
 
@@ -449,6 +449,8 @@ function handleAdminApi(req, res, pathname, method, url) {
         admins: admins,
         kbFiles: kbFiles.length,
         kbChunks: kbChunks,
+        ordersTotal: orders.length,                                  // 我的行程订单总数（trip 页）
+        productsTotal: productStats.reduce((sum, item) => sum + item.value, 0),  // 在售商品总数（list 页四页签）
         roleStats: roleStats,
         regStats: regStats,
         orderStats: orderStats,
@@ -529,6 +531,15 @@ function handleAdminApi(req, res, pathname, method, url) {
     const filtered = kw
       ? all.filter((item) => config.searchFields.some((field) => String(item[field] || '').toLowerCase().indexOf(kw) >= 0))
       : all;
+    // 订单按时间排序：出行日期新的在前（无日期的排最后，再按订单号倒序稳定排序）
+    if (entityName === 'orders') {
+      filtered.sort((a, b) => {
+        const da = String(a.date || '');
+        const db = String(b.date || '');
+        if (da !== db) return db.localeCompare(da);   // 日期字符串 ISO 格式可直接比较
+        return String(b.id || '').localeCompare(String(a.id || ''));
+      });
+    }
     const total = filtered.length;
     const pages = Math.max(1, Math.ceil(total / size));
     const start = (page - 1) * size;

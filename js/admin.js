@@ -359,6 +359,8 @@
       document.getElementById('liu_ad_stat_admins').textContent = data.admins || 0;
       document.getElementById('liu_ad_stat_kbfiles').textContent = data.kbFiles || 0;
       document.getElementById('liu_ad_stat_kbchunks').textContent = data.kbChunks || 0;
+      document.getElementById('liu_ad_stat_orders').textContent = data.ordersTotal || 0;
+      document.getElementById('liu_ad_stat_products').textContent = data.productsTotal || 0;
       liuRenderCharts(data);   // 图表由统计接口真实数据驱动
     });
   }
