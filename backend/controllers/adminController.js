@@ -16,14 +16,15 @@
  *              POST   /api/admin/:entity             新增
  *              PUT    /api/admin/:entity/:id         修改
  *              DELETE /api/admin/:entity/:id         删除
- *   3. 双实体：notes（旅行笔记，trip 灵感列表）、users（注册账号），
- *      notes 存于 detail.json（对象型，按 type 过滤），users 为数组型；订单数据仅由前台接口消费
+ *   3. 三实体：notes（旅行笔记，trip 灵感列表）、users（注册账号）、kb_docs（知识库文档），
+ *      notes 存于 detail.json（对象型，按 type 过滤），users 为数组型；订单/商品库存由仪表盘图表统计展示
  *
  * 响应统一为 { code, msg, data }；密码使用 sha256 加盐加密存储；token 持久化于 data/tokens.json。
  */
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
+const liuStore = require('../models/db'); // SQLite 数据层：订单/商品库存等业务数据经 db.js 托管
 
 /* 页面配置图片上传：保存目录（静态托管根目录下的 images/uploads/，前台可直接访问） */
 const UPLOAD_IMG_DIR = path.join(__dirname, '..', '..', 'images', 'uploads');
@@ -366,7 +367,24 @@ function handleAdminApi(req, res, pathname, method, url) {
     });
     const regStats = Object.keys(regMap).sort().map((month) => ({ name: month, value: regMap[month] }));
 
-    // 图表三：旅行笔记点赞数（柱状，点赞数展示在前台 trip 页每条灵感卡片上，前端有据可查）
+    // 图表三：我的行程订单状态分布（环形饼图，恢复订单维度——trip 页订单数据）
+    const orders = liuStore.readJson('orders.json');
+    const orderMap = {};
+    orders.forEach((item) => {
+      const status = String(item.status || '待出行');
+      orderMap[status] = (orderMap[status] || 0) + 1;
+    });
+    const orderStats = Object.keys(orderMap).map((status) => ({ name: status, value: orderMap[status] }));
+
+    // 图表四：在售商品库存（柱状——list 页四页签商品：机票/酒店/门票/火车票）
+    const productStats = [
+      { name: '机票', value: (liuStore.readJson('flights.json') || []).length },
+      { name: '酒店', value: (liuStore.readJson('hotels.json') || []).length },
+      { name: '门票', value: (liuStore.readJson('tickets.json') || []).length },
+      { name: '火车票', value: (liuStore.readJson('trains.json') || []).length }
+    ];
+
+    // 图表五：旅行笔记点赞数（柱状，点赞数展示在前台 trip 页每条灵感卡片上，前端有据可查）
     const noteLikes = notes.slice(0, 8).map((note) => ({
       name: String(note.title || '未命名').slice(0, 8),
       value: Number(note.likeCount) || 0
@@ -382,6 +400,8 @@ function handleAdminApi(req, res, pathname, method, url) {
         kbChunks: kbChunks,
         roleStats: roleStats,
         regStats: regStats,
+        orderStats: orderStats,
+        productStats: productStats,
         noteLikes: noteLikes
       }
     }));

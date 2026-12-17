@@ -166,19 +166,40 @@
     /* 图表三：旅行笔记点赞数（柱状图，点赞数在前台 trip 页卡片上可见） */
     var trendEl = document.getElementById('liu_ad_chart_trend');
     if (trendEl) {
-      var docs = data.noteLikes || [];
+      var orderStats = data.orderStats || [];
       liuCharts.trend = liuCharts.trend || echarts.init(trendEl);
       liuCharts.trend.setOption({
-        tooltip: { trigger: 'axis', formatter: '{b}: {c} 赞' },
-        grid: { left: 46, right: 30, top: 30, bottom: 34 },
-        xAxis: { type: 'category', data: docs.map(function (item) { return item.name; }), axisLabel: { interval: 0 } },
-        yAxis: { type: 'value', name: '点赞数', minInterval: 1 },
+        tooltip: { trigger: 'item', formatter: '{b}: {c} 单（{d}%）' },
+        legend: { bottom: 0, itemWidth: 12, itemHeight: 12 },
+        color: ['#1677ff', '#18b566', '#ff9a2e', '#e0533d'],
         series: [{
-          name: '点赞数',
+          name: '订单状态',
+          type: 'pie',
+          radius: ['42%', '66%'],
+          center: ['50%', '44%'],
+          label: { formatter: '{b}\n{c} 单' },
+          itemStyle: { borderRadius: 6, borderColor: '#fff', borderWidth: 2 },
+          data: orderStats.length ? orderStats : [{ name: '暂无订单', value: 1 }]
+        }]
+      });
+    }
+
+    /* 图表四：在售商品库存（柱状图——list 页四页签商品：机票/酒店/门票/火车票） */
+    var productsEl = document.getElementById('liu_ad_chart_products');
+    if (productsEl) {
+      var productStats = data.productStats || [];
+      liuCharts.products = liuCharts.products || echarts.init(productsEl);
+      liuCharts.products.setOption({
+        tooltip: { trigger: 'axis', formatter: '{b}: {c} 条在售' },
+        grid: { left: 56, right: 30, top: 30, bottom: 34 },
+        xAxis: { type: 'category', data: productStats.map(function (item) { return item.name; }), axisLabel: { interval: 0 } },
+        yAxis: { type: 'value', name: '在售商品', minInterval: 1 },
+        series: [{
+          name: '在售商品',
           type: 'bar',
-          barWidth: 60,
-          itemStyle: { color: '#ff9a2e', borderRadius: [4, 4, 0, 0] },
-          data: docs.map(function (item) { return item.value; })
+          barWidth: 46,
+          itemStyle: { color: '#2f8bff', borderRadius: [4, 4, 0, 0] },
+          data: productStats.map(function (item) { return item.value; })
         }]
       });
     }
