@@ -2089,10 +2089,10 @@ body.liu_guide_open .liu_world_fab_wrap { display: flex; }
 .liu_route_arrow i { display: inline-block; max-width: 100%; font-style: normal; font-size: 10px; color: #5a7db0; margin-bottom: 4px; padding: 2px 10px; background: #eef4ff; border-radius: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .liu_route_arrow svg { width: 56px; height: 14px; stroke: #2f8bff; stroke-width: 2; fill: none; }
 .liu_service_grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-/* 重置客服页同名 .liu_service_item 的 flex 行布局与下边线，宫格卡内改为纵向堆叠 */
-.liu_service_item { display: block; background: #ffffff; border-radius: 8px; padding: 8px 10px; border-bottom: 0; }
-.liu_service_item b { display: block; font-size: 12px; color: #1c2b3a; margin-bottom: 3px; }
-.liu_service_item span { display: block; font-size: 10px; color: #8a97ad; line-height: 1.5; }
+/* 仅详情页宫格内重置同名 .liu_service_item（限定 .liu_detail 作用域，不影响客服 service 页分条样式） */
+.liu_detail .liu_service_item { display: block; background: #ffffff; border-radius: 8px; padding: 8px 10px; border-bottom: 0; }
+.liu_detail .liu_service_item b { display: block; font-size: 12px; color: #1c2b3a; margin-bottom: 3px; }
+.liu_detail .liu_service_item span { display: block; font-size: 10px; color: #8a97ad; line-height: 1.5; }
 .liu_seat_table { width: 100%; border-collapse: collapse; font-size: 12px; }
 .liu_seat_table th { text-align: left; color: #8a97ad; font-weight: 600; padding: 5px 0; border-bottom: 1px solid #eef1f6; }
 .liu_seat_table td { padding: 6px 0; color: #1c2b3a; border-bottom: 1px dashed #eef1f6; }
