@@ -1,6 +1,6 @@
 /*
  * 去哪儿旅行网页仿制项目 - 全站统一样式表
- * 姓名：刘丁荣  学号：24002120516  时间：2026-12-16
+ * 姓名：刘丁荣  学号：24002120516  时间：2026-12-17
  * 由 style.css（基础）+ app.css（移动端页面）+ admin.css（后台管理）合并，全站唯一外部 CSS
  */
 
@@ -366,6 +366,26 @@ body { margin: 0; }
 .liu_app .liu_header, .liu_app .liu_footer { display: none; }
 .liu_app .liu_back_top { display: none; }
 .liu_app img { max-width: 100%; }
+
+/* ---------- 二级页移动端头部：左上角“<”返回按钮（list/detail/search 共用） ---------- */
+.liu_app .liu_mhead {
+  display: flex; align-items: center;
+  position: sticky; top: 0; z-index: 70;
+  height: 48px; padding: 0 12px;
+  background: #ffffff; border-bottom: 1px solid var(--liu_line);
+}
+.liu_header_side { flex: 1; display: flex; align-items: center; }
+.liu_header_side:last-child { justify-content: flex-end; }
+.liu_header_title { flex: none; font-size: 16px; font-weight: 800; color: var(--liu_ink); }
+.liu_back {
+  display: grid; place-items: center;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--liu_soft); border: 1px solid var(--liu_line);
+  transition: background .2s, transform .2s;
+}
+.liu_back:hover { background: #e6f0fb; transform: scale(1.05); }
+.liu_back:active { transform: scale(.94); }
+.liu_back svg { width: 18px; height: 18px; fill: none; stroke: #33475e; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- 底部五宫格导航 ---------- */
 .liu_tabbar {
@@ -2050,15 +2070,18 @@ body.liu_guide_open .liu_world_fab_wrap { display: flex; }
 .liu_info_text { margin: 0; font-size: 12px; color: #4a5872; line-height: 1.8; }
 .liu_info_dot { margin: 0 0 6px; font-size: 12px; color: #4a5872; line-height: 1.7; }
 .liu_info_row { margin: 8px 0 0; font-size: 11px; color: #8a97ad; }
-.liu_route_line { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 0 2px; }
+/* 航线时间线：重置列表页同名 .liu_route_line 的 1px 线条与箭头装饰，避免文字溢出遮挡 */
+.liu_route_line { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 0 2px; height: auto; width: auto; position: static; background: none; }
+.liu_route_line::after { content: none; }
 .liu_route_node { flex: none; text-align: center; }
 .liu_route_node b { display: block; font-size: 17px; color: #1c2b3a; }
-.liu_route_node span { display: block; margin-top: 2px; font-size: 11px; color: #8a97ad; max-width: 88px; }
-.liu_route_arrow { flex: 1; text-align: center; color: #2f8bff; }
-.liu_route_arrow i { display: block; font-style: normal; font-size: 10px; color: #8a97ad; margin-bottom: 2px; }
+.liu_route_node span { display: block; margin-top: 3px; font-size: 11px; color: #8a97ad; max-width: 88px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.liu_route_arrow { flex: 1; min-width: 0; text-align: center; color: #2f8bff; }
+.liu_route_arrow i { display: inline-block; max-width: 100%; font-style: normal; font-size: 10px; color: #5a7db0; margin-bottom: 4px; padding: 2px 10px; background: #eef4ff; border-radius: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .liu_route_arrow svg { width: 56px; height: 14px; stroke: #2f8bff; stroke-width: 2; fill: none; }
 .liu_service_grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.liu_service_item { background: #ffffff; border-radius: 8px; padding: 8px 10px; }
+/* 重置客服页同名 .liu_service_item 的 flex 行布局与下边线，宫格卡内改为纵向堆叠 */
+.liu_service_item { display: block; background: #ffffff; border-radius: 8px; padding: 8px 10px; border-bottom: 0; }
 .liu_service_item b { display: block; font-size: 12px; color: #1c2b3a; margin-bottom: 3px; }
 .liu_service_item span { display: block; font-size: 10px; color: #8a97ad; line-height: 1.5; }
 .liu_seat_table { width: 100%; border-collapse: collapse; font-size: 12px; }
