@@ -78,7 +78,7 @@
 ## 七、Git 工作流
 
 - 提交信息格式：`feat|fix|docs|chore: 中文描述`，每完成一个功能提交一次（指导书要求提交粒度与功能对应）。
-- 远程仓库：`github`（https://github.com/ldrrdl/liudingrong333.git，master）、`gitee`（https://gitee.com/neusoft_wangyao_jsj/webproject.git，master，课程仓库，本项目以 `24002120516+刘丁荣/三级项目/` 子目录 subtree 合并）。
+- 远程仓库：`github`（https://github.com/ldrrdl/liudingrong333.git，master，项目位于仓库根目录，index.html 为入口）、`gitee`（https://gitee.com/neusoft_wangyao_jsj/webproject.git，master，课程仓库，本项目以 `24002120516+刘丁荣/去哪儿旅行网页/` 子目录 subtree 合并）。
 - 提交前必须确认暂存区不含：`.env`、`data/tokens.json`、`node_modules/`、`uploads/`、`.uploads/`。
 - 禁止 force push；Gitee master 是课程作业仓库，只能 subtree 合并，不能覆盖。
 
