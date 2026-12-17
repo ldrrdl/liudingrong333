@@ -1,6 +1,6 @@
 /**
- * 去哪儿旅行网页仿制项目 - 后台管理模块（账号认证 + 三实体后台 CRUD）
- * 作者：刘丁荣  学号：24002120516  时间：2026-12-15
+ * 去哪儿旅行网页仿制项目 - 后台管理模块（账号认证 + 七实体后台 CRUD）
+ * 作者：刘丁荣  学号：24002120516  时间：2026-12-17
  *
  * 提供：
  *   1. 账号体系：POST /api/login 与 /api/user/login（登录返回 token，别名同效）
@@ -16,8 +16,9 @@
  *              POST   /api/admin/:entity             新增
  *              PUT    /api/admin/:entity/:id         修改
  *              DELETE /api/admin/:entity/:id         删除
- *   3. 三实体：notes（旅行笔记，trip 灵感列表）、users（注册账号）、kb_docs（知识库文档），
- *      notes 存于 detail.json（对象型，按 type 过滤），users 为数组型；订单/商品库存由仪表盘图表统计展示
+ *   3. 实体：notes（旅行笔记）、users（注册账号）、flights/hotels/tickets/trains（商品四类，list 页四页签）、
+ *      orders（我的行程订单，trip 页展示），全部支持增删改查 + 搜索 + 分页，后台改动前台立即显示；
+ *      notes 存于 detail.json（对象型，按 type 过滤），其余实体为数组型（商品/订单经 SQLite db.js 托管）
  *
  * 响应统一为 { code, msg, data }；密码使用 sha256 加盐加密存储；token 持久化于 data/tokens.json。
  */
@@ -92,7 +93,57 @@ const ENTITIES = {
     searchFields: ['username', 'name', 'phone', 'role'],
     fields: ['username', 'name', 'phone', 'role', 'createdAt'],   // 密码不走白名单，由下方专用逻辑加密处理；createdAt 允许后台补录
     numberFields: [],
-    protectedUsername: 'liu'                         // 内置管理员账号禁止删除
+    protectedUsername: 'liu',                        // 内置管理员账号禁止删除
+    requiredField: 'username',
+    requiredLabel: '用户名'
+  },
+  // 商品四实体（SQLite 数组型）：前台 list 页四页签与 detail 页机票/火车票信息卡的数据源，后台改动前台立即显示
+  flights: {
+    file: 'flights.json',
+    idPrefix: 'f',
+    searchFields: ['airline', 'code', 'from', 'to', 'plane'],
+    fields: ['airline', 'code', 'from', 'to', 'depart', 'arrive', 'duration', 'price', 'original', 'plane', 'tag', 'seats'],
+    numberFields: ['price', 'original', 'seats'],
+    requiredField: 'code',
+    requiredLabel: '航班号'
+  },
+  hotels: {
+    file: 'hotels.json',
+    idPrefix: 'h',
+    searchFields: ['name', 'city', 'address', 'tags'],
+    fields: ['name', 'city', 'image', 'star', 'price', 'score', 'comments', 'tags', 'address', 'desc'],
+    numberFields: ['star', 'price', 'score', 'comments'],
+    arrayFields: { tags: ',' },                      // 标签逗号分隔存为数组
+    requiredField: 'name',
+    requiredLabel: '酒店名称'
+  },
+  tickets: {
+    file: 'tickets.json',
+    idPrefix: 'p',
+    searchFields: ['name', 'city', 'category', 'tag'],
+    fields: ['name', 'city', 'category', 'image', 'price', 'score', 'sales', 'tag'],
+    numberFields: ['price', 'score', 'sales'],
+    requiredField: 'name',
+    requiredLabel: '景点名称'
+  },
+  trains: {
+    file: 'trains.json',
+    idPrefix: 't',
+    searchFields: ['code', 'type', 'from', 'to'],
+    fields: ['code', 'type', 'from', 'to', 'depart', 'arrive', 'duration', 'price', 'seats'],
+    numberFields: ['price', 'seats'],
+    requiredField: 'code',
+    requiredLabel: '车次'
+  },
+  // orders：我的行程订单（orders.json 数组型），前台 trip 页「我的行程/全部订单」数据源
+  orders: {
+    file: 'orders.json',
+    idPrefix: 'Q',
+    searchFields: ['title', 'type', 'contact', 'phone', 'status'],
+    fields: ['type', 'title', 'date', 'count', 'price', 'status', 'contact', 'phone'],
+    numberFields: ['count', 'price'],
+    requiredField: 'title',
+    requiredLabel: '订单标题'
   }
 };
 
@@ -461,7 +512,7 @@ function handleAdminApi(req, res, pathname, method, url) {
   }
 
   // /api/admin/:entity 及 /api/admin/:entity/:id
-  const match = pathname.match(/^\/api\/admin\/(notes|users)(?:\/([^/]+))?$/);
+  const match = pathname.match(/^\/api\/admin\/(notes|users|flights|hotels|tickets|trains|orders)(?:\/([^/]+))?$/);
   if (!match) return Promise.resolve(false);
   if (!checkAdminAuth(req, res, url)) return Promise.resolve(true);
 
@@ -510,8 +561,9 @@ function handleAdminApi(req, res, pathname, method, url) {
         if (!item.name) item.name = username;
         if (!item.role) item.role = 'user';
         if (!item.createdAt) item.createdAt = new Date().toISOString().slice(0, 10);
-      } else if (!item.title) {
-        return reply(res, 200, 1, '标题不能为空');
+      } else if (!item[config.requiredField || 'title']) {
+        // 各实体必填字段校验（notes 标题 / 机票航班号 / 酒店与门票名称 / 火车车次 / 订单标题）
+        return reply(res, 200, 1, (config.requiredLabel || '标题') + '不能为空');
       }
       item.id = config.idPrefix + Date.now().toString().slice(-9);
       if (config.objectType) {

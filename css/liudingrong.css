@@ -851,6 +851,14 @@ body.liu_guide_open .liu_world_fab_wrap { display: flex; }
 .liu_trip_button { margin-top: 18px; padding: 8px 20px; font-size: 12px; }
 .liu_trip_sheet { margin-top: -18px; padding: 16px 12px 20px; border-radius: 20px 20px 0 0; }
 .liu_inspire_title { margin: 0 0 12px; font-size: 16px; font-weight: 800; color: var(--liu_ink); }
+/* 行程页订单卡片：后台「订单管理」改动后前台 trip 页立即显示 */
+.liu_trip_order_list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+.liu_trip_order_card { padding: 12px 14px; background: #f8fafd; border: 1px solid #eef1f6; border-radius: 12px; }
+.liu_trip_order_top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.liu_trip_order_top b { flex: 1; min-width: 0; font-size: 14px; color: var(--liu_ink); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.liu_trip_order_meta { margin-top: 6px; font-size: 12px; color: #4a5872; }
+.liu_trip_order_sub { margin-top: 3px; font-size: 11px; color: #98a2ae; }
+.liu_trip_order_empty { margin: 0 0 16px; padding: 16px 12px; background: #f8fafd; border: 1px dashed #dfe5ee; border-radius: 12px; color: #98a2ae; font-size: 13px; text-align: center; }
 .liu_inspire_pair { gap: 8px; }
 .liu_inspire_card img { height: 200px; border-radius: 8px; }
 .liu_inspire_card p { font-size: 11px; line-height: 1.5; margin: 7px 0 0; }

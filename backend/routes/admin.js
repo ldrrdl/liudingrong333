@@ -7,7 +7,7 @@
  *   POST   /api/admin/:entity           新增
  *   PUT    /api/admin/:entity/:id       修改
  *   DELETE /api/admin/:entity/:id       删除
- * 实体：flights（机票）、hotels（酒店）、orders（订单）
+ * 实体：notes（笔记）、users（用户）、flights/hotels/tickets/trains（商品四类）、orders（订单）
  */
 'use strict';
 

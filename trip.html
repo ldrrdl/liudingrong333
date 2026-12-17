@@ -20,6 +20,8 @@
   <div class="liu_trip_hero_text"><strong>赏秋寻韵</strong><span>去哪儿免费定制“私人专属行程”</span><a class="liu_trip_button" href="custom.html">专业定制师</a></div>
 </section>
 <div class="liu_sheet liu_trip_sheet">
+  <!-- 订单列表：GET /api/orders（后台「订单管理」维护，状态/内容改动前台立即显示） -->
+  <div id="liu_trip_orders"></div>
   <h2 class="liu_inspire_title">旅行灵感</h2>
   <!-- 灵感列表：数据来自 /api/detail?type=note（后台笔记管理维护），服务不可用时回退本地兜底数据 -->
   <div id="liu_inspire_list"></div>
@@ -37,6 +39,59 @@
 <script src="js/api.js"></script>
 <script src="js/common.js"></script>
 <script src="js/app.js"></script>
+<script>
+/* 我的行程 / 全部订单：页签切换 + GET /api/orders 渲染订单卡片
+   「我的行程」只显示待出行订单，「全部订单」显示全部；删除调 DELETE /api/orders/:id */
+(function () {
+  'use strict';
+  var ordersEl = document.getElementById('liu_trip_orders');
+  var liuOrders = [];
+  var liuTab = 'mine';
+
+  function liuTagClass(status) {
+    if (status === '已完成') return 'liu_tag liu_tag_green';
+    if (status === '待出行') return 'liu_tag liu_tag_orange';
+    if (status === '已取消') return 'liu_tag liu_tag_gray';
+    return 'liu_tag';
+  }
+
+  function liuRender() {
+    var list = liuTab === 'mine' ? liuOrders.filter(function (o) { return (o.status || '待出行') === '待出行'; }) : liuOrders;
+    if (!list.length) {
+      ordersEl.innerHTML = '<p class="liu_trip_order_empty">' +
+        (liuTab === 'mine' ? '暂无待出行订单，去首页挑选心仪的商品吧～' : '暂无订单，在商品详情页点击「立即预订」即可下单') + '</p>';
+      return;
+    }
+    ordersEl.innerHTML = '<div class="liu_trip_order_list">' + list.map(function (o) {
+      return '<div class="liu_trip_order_card">' +
+        '<div class="liu_trip_order_top"><b>' + (o.title || '旅行订单') + '</b>' +
+        '<span class="' + liuTagClass(o.status) + '">' + (o.status || '待出行') + '</span></div>' +
+        '<div class="liu_trip_order_meta">' + (o.type || '') + ' · ' + (o.date || '') + ' · ' + (o.count || 1) + ' 份 · ¥' + (o.price || 0) + '</div>' +
+        '<div class="liu_trip_order_meta liu_trip_order_sub">订单号 ' + (o.id || '') + ' · 联系人 ' + (o.contact || '—') + ' ' + (o.phone || '') + '</div>' +
+        '</div>';
+    }).join('') + '</div>';
+  }
+
+  /* 页签切换：我的行程（待出行）/ 全部订单 */
+  Array.prototype.forEach.call(document.querySelectorAll('.liu_trip_tabs button'), function (button, index) {
+    button.addEventListener('click', function () {
+      liuTab = index === 0 ? 'mine' : 'all';
+      Array.prototype.forEach.call(document.querySelectorAll('.liu_trip_tabs button'), function (item) {
+        item.classList.toggle('liu_active', item === button);
+      });
+      liuRender();
+    });
+  });
+
+  fetch('/api/orders').then(function (r) { return r.json(); }).then(function (result) {
+    if (result.code !== 0 || !Array.isArray(result.data)) throw new Error('empty');
+    liuOrders = result.data;
+    liuRender();
+  }).catch(function () {
+    ordersEl.innerHTML = '<p class="liu_trip_order_empty">订单加载失败，请先启动 node backend/server.js</p>';
+  });
+})();
+</script>
 <script>
 /* 旅行灵感列表：URL 由后台「笔记管理」维护（detail.json 中 type=note 的条目）
    GET /api/detail?type=note -> 渲染灵感卡片；标题拆两行保持原版式，末尾渲染作者与点赞行 */

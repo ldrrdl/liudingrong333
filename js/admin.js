@@ -1,12 +1,13 @@
 /**
  * 去哪儿旅行网页仿制项目 - 后台管理页面交互脚本
- * 作者：刘丁荣  学号：24002120516  时间：2026-12-16
+ * 作者：刘丁荣  学号：24002120516  时间：2026-12-17
  *
  * 功能：
  *   1. 登录态校验：页面加载时通过 GET /api/user/me 校验 token，未登录跳转 login.html
- *   2. 数据概览：调用 GET /api/admin/overview 渲染统计卡片
- *   3. 双实体（旅行笔记 notes / 注册用户 users）的分页列表、关键词搜索、
- *      新增、编辑、删除，统一调用 /api/admin/:entity 系列接口
+ *   2. 数据概览：调用 GET /api/admin/overview 渲染统计卡片与五张 ECharts 图表
+ *   3. 七实体（旅行笔记 notes / 注册用户 users / 商品四类 flights·hotels·tickets·trains / 订单 orders）
+ *      的分页列表、关键词搜索、新增、编辑、删除，统一调用 /api/admin/:entity 系列接口；
+ *      实体与前台内容一一对应：商品对应 list 页四页签与 detail 信息卡，订单对应 trip 页我的行程/全部订单
  *   4. AI 知识库管理（原 kb.html 页面功能整合）：文件上传解析、示例文档、列表与删除，
  *      调用 /api/kb/upload|files|sample|files/:id 接口
  *   5. 所有请求自动携带 Authorization: Bearer <token>，遇到 401 统一拦截跳转登录页
@@ -59,6 +60,140 @@
         { key: 'phone', label: '手机号', placeholder: '11 位手机号' },
         { key: 'role', label: '角色', type: 'select', options: ['user', 'admin'] },
         { key: 'createdAt', label: '注册日期', placeholder: '如 2026-12-05，留空默认今天' }
+      ]
+    },
+    /* 商品四实体：前台 list 页四页签与 detail 页机票/火车票信息卡的数据源，后台改动前台立即显示 */
+    flights: {
+      title: '机票航班',
+      columns: [
+        { key: 'id', label: 'ID' },
+        { key: 'code', label: '航班号' },
+        { key: 'airline', label: '航空公司', wrap: true },
+        { key: 'route', label: '航线', format: function (row) { return row.from + ' → ' + row.to; }, wrap: true },
+        { key: 'depart', label: '起飞' },
+        { key: 'arrive', label: '到达' },
+        { key: 'duration', label: '时长' },
+        { key: 'price', label: '票价' },
+        { key: 'seats', label: '余票' },
+        { key: 'tag', label: '标签', tag: true }
+      ],
+      form: [
+        { key: 'airline', label: '航空公司', required: true, placeholder: '如 中国南方航空' },
+        { key: 'code', label: '航班号', required: true, placeholder: '如 CZ6749' },
+        { key: 'from', label: '出发城市', required: true, placeholder: '如 北京大兴' },
+        { key: 'to', label: '到达城市', required: true, placeholder: '如 三亚凤凰' },
+        { key: 'depart', label: '起飞时间', placeholder: '如 07:20' },
+        { key: 'arrive', label: '到达时间', placeholder: '如 11:05' },
+        { key: 'duration', label: '飞行时长', placeholder: '如 3小时45分' },
+        { key: 'price', label: '票价（元）', type: 'number' },
+        { key: 'original', label: '原价（元）', type: 'number' },
+        { key: 'plane', label: '机型', placeholder: '如 空客A330' },
+        { key: 'tag', label: '标签', placeholder: '如 直飞 / 特价' },
+        { key: 'seats', label: '余票（张）', type: 'number' }
+      ]
+    },
+    hotels: {
+      title: '酒店住宿',
+      columns: [
+        { key: 'id', label: 'ID' },
+        { key: 'image', label: '图片', format: function (row) {
+            return row.image ? '<img class="liu_ad_thumb" src="' + liuEscape(row.image) + '" alt="酒店图">' : '—';
+          } },
+        { key: 'name', label: '酒店名称', wrap: true },
+        { key: 'city', label: '城市' },
+        { key: 'star', label: '星级' },
+        { key: 'price', label: '价格' },
+        { key: 'score', label: '评分' },
+        { key: 'comments', label: '评论数' },
+        { key: 'tags', label: '标签', format: function (row) { return (row.tags || []).join(' '); }, wrap: true }
+      ],
+      form: [
+        { key: 'name', label: '酒店名称', required: true, placeholder: '如 三亚亚龙湾海景度假酒店' },
+        { key: 'city', label: '城市', placeholder: '如 三亚' },
+        { key: 'image', label: '酒店图片', type: 'image' },
+        { key: 'star', label: '星级', type: 'number', placeholder: '如 5' },
+        { key: 'price', label: '价格（元/晚）', type: 'number' },
+        { key: 'score', label: '评分', type: 'number', placeholder: '如 4.8' },
+        { key: 'comments', label: '评论数', type: 'number' },
+        { key: 'tags', label: '标签', placeholder: '多个用逗号分隔，如 海景,亲子' },
+        { key: 'address', label: '地址', placeholder: '如 亚龙湾国家旅游度假区' },
+        { key: 'desc', label: '简介', type: 'textarea', placeholder: '一句话介绍酒店亮点' }
+      ]
+    },
+    tickets: {
+      title: '门票玩乐',
+      columns: [
+        { key: 'id', label: 'ID' },
+        { key: 'image', label: '图片', format: function (row) {
+            return row.image ? '<img class="liu_ad_thumb" src="' + liuEscape(row.image) + '" alt="景点图">' : '—';
+          } },
+        { key: 'name', label: '景点名称', wrap: true },
+        { key: 'city', label: '城市' },
+        { key: 'category', label: '类别' },
+        { key: 'price', label: '票价' },
+        { key: 'score', label: '评分' },
+        { key: 'sales', label: '已售' },
+        { key: 'tag', label: '标签', tag: true }
+      ],
+      form: [
+        { key: 'name', label: '景点名称', required: true, placeholder: '如 三亚亚特兰蒂斯水世界' },
+        { key: 'city', label: '城市', placeholder: '如 三亚' },
+        { key: 'category', label: '类别', placeholder: '如 水乐园 / 动植物园' },
+        { key: 'image', label: '景点图片', type: 'image' },
+        { key: 'price', label: '票价（元）', type: 'number' },
+        { key: 'score', label: '评分', type: 'number', placeholder: '如 4.9' },
+        { key: 'sales', label: '已售数量', type: 'number' },
+        { key: 'tag', label: '标签', placeholder: '如 热门 / 亲子首选' }
+      ]
+    },
+    trains: {
+      title: '火车票',
+      columns: [
+        { key: 'id', label: 'ID' },
+        { key: 'code', label: '车次' },
+        { key: 'type', label: '类型', tag: true },
+        { key: 'route', label: '区间', format: function (row) { return row.from + ' → ' + row.to; }, wrap: true },
+        { key: 'depart', label: '发车' },
+        { key: 'arrive', label: '到达' },
+        { key: 'duration', label: '历时' },
+        { key: 'price', label: '票价' },
+        { key: 'seats', label: '余票' }
+      ],
+      form: [
+        { key: 'code', label: '车次', required: true, placeholder: '如 G101' },
+        { key: 'type', label: '类型', type: 'select', options: ['高铁', '动车', '普通'] },
+        { key: 'from', label: '出发站', required: true, placeholder: '如 北京南' },
+        { key: 'to', label: '到达站', required: true, placeholder: '如 上海虹桥' },
+        { key: 'depart', label: '发车时间', placeholder: '如 06:43' },
+        { key: 'arrive', label: '到达时间', placeholder: '如 12:40' },
+        { key: 'duration', label: '历时', placeholder: '如 5小时57分' },
+        { key: 'price', label: '二等座票价（元）', type: 'number' },
+        { key: 'seats', label: '余票（张）', type: 'number' }
+      ]
+    },
+    /* 订单实体：前台 trip 页「我的行程 / 全部订单」数据源，后台改状态前台立即显示 */
+    orders: {
+      title: '订单',
+      columns: [
+        { key: 'id', label: '订单号' },
+        { key: 'type', label: '类型', tag: true },
+        { key: 'title', label: '订单标题', wrap: true },
+        { key: 'date', label: '出行日期' },
+        { key: 'count', label: '份数' },
+        { key: 'price', label: '金额' },
+        { key: 'status', label: '状态', tag: true },
+        { key: 'contact', label: '联系人' },
+        { key: 'phone', label: '联系电话' }
+      ],
+      form: [
+        { key: 'type', label: '类型', type: 'select', options: ['机票', '酒店', '门票', '火车票'] },
+        { key: 'title', label: '订单标题', required: true, placeholder: '如 三亚亚龙湾海景度假酒店' },
+        { key: 'date', label: '出行日期', placeholder: '如 2026-12-20' },
+        { key: 'count', label: '份数', type: 'number' },
+        { key: 'price', label: '金额（元）', type: 'number' },
+        { key: 'status', label: '状态', type: 'select', options: ['待出行', '已完成', '已取消'] },
+        { key: 'contact', label: '联系人', placeholder: '如 刘丁荣' },
+        { key: 'phone', label: '联系电话', placeholder: '如 138****5166' }
       ]
     }
   };

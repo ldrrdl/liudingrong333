@@ -29,6 +29,11 @@
       <button type="button" class="liu_ad_nav" data-view="notes">笔记管理</button>
       <button type="button" class="liu_ad_nav" data-view="users">用户管理</button>
       <button type="button" class="liu_ad_nav" data-view="site">页面配置</button>
+      <button type="button" class="liu_ad_nav" data-view="flight">机票航班</button>
+      <button type="button" class="liu_ad_nav" data-view="hotel">酒店住宿</button>
+      <button type="button" class="liu_ad_nav" data-view="ticket">门票玩乐</button>
+      <button type="button" class="liu_ad_nav" data-view="train">火车票</button>
+      <button type="button" class="liu_ad_nav" data-view="orders">订单管理</button>
       <button type="button" class="liu_ad_nav" data-view="kb">知识库管理</button>
     </nav>
     <p class="liu_ad_side_tip">
@@ -88,7 +93,7 @@
       </div>
     </section>
 
-    <!-- 实体管理视图（表格由 JS 渲染）：笔记 / 用户，订单数据由前台「我的行程」消费 -->
+    <!-- 实体管理视图（表格/卡片由 JS 渲染）：笔记 / 用户 / 商品四类 / 订单，与前台内容一一对应 -->
     <section class="liu_ad_view" id="liu_ad_view_notes">
       <h2>笔记管理</h2>
       <p class="liu_ad_sub">管理前台「行程」页旅行灵感列表与笔记详情内容</p>
@@ -137,6 +142,103 @@
         <button type="button" class="liu_ad_btn liu_ad_btn_primary" id="liu_ad_site_save">保存页面配置</button>
         <span class="liu_ad_toolbar_info" id="liu_ad_site_info"></span>
       </div>
+    </section>
+
+    <!-- 商品管理四视图：list 页四页签商品与 detail 页机票/火车票信息卡的数据源，改动前台立即显示 -->
+    <section class="liu_ad_view" id="liu_ad_view_flight">
+      <h2>机票航班管理</h2>
+      <p class="liu_ad_sub">管理前台 list 页「机票航班」页签与 detail 页航班信息卡内容，保存后前台立即显示</p>
+      <div class="liu_ad_toolbar">
+        <input type="search" class="liu_ad_search" id="liu_ad_search_flights" placeholder="搜索航班号 / 航空公司 / 城市 / 机型">
+        <button type="button" class="liu_ad_btn" data-search="flights">搜索</button>
+        <button type="button" class="liu_ad_btn_ghost liu_ad_btn" data-reset="flights">重置</button>
+        <button type="button" class="liu_ad_btn liu_ad_btn_primary" data-add="flights">+ 新增航班</button>
+        <span class="liu_ad_toolbar_info" id="liu_ad_info_flights"></span>
+      </div>
+      <div class="liu_ad_table_wrap">
+        <table class="liu_ad_table">
+          <thead><tr id="liu_ad_thead_flights"></tr></thead>
+          <tbody id="liu_ad_tbody_flights"></tbody>
+        </table>
+      </div>
+      <div class="liu_ad_pager" id="liu_ad_pager_flights"></div>
+    </section>
+
+    <section class="liu_ad_view" id="liu_ad_view_hotel">
+      <h2>酒店住宿管理</h2>
+      <p class="liu_ad_sub">管理前台 list 页「酒店住宿」页签商品（含图片上传），保存后前台立即显示</p>
+      <div class="liu_ad_toolbar">
+        <input type="search" class="liu_ad_search" id="liu_ad_search_hotels" placeholder="搜索酒店名称 / 城市 / 地址 / 标签">
+        <button type="button" class="liu_ad_btn" data-search="hotels">搜索</button>
+        <button type="button" class="liu_ad_btn_ghost liu_ad_btn" data-reset="hotels">重置</button>
+        <button type="button" class="liu_ad_btn liu_ad_btn_primary" data-add="hotels">+ 新增酒店</button>
+        <span class="liu_ad_toolbar_info" id="liu_ad_info_hotels"></span>
+      </div>
+      <div class="liu_ad_table_wrap">
+        <table class="liu_ad_table">
+          <thead><tr id="liu_ad_thead_hotels"></tr></thead>
+          <tbody id="liu_ad_tbody_hotels"></tbody>
+        </table>
+      </div>
+      <div class="liu_ad_pager" id="liu_ad_pager_hotels"></div>
+    </section>
+
+    <section class="liu_ad_view" id="liu_ad_view_ticket">
+      <h2>门票玩乐管理</h2>
+      <p class="liu_ad_sub">管理前台 list 页「门票玩乐」页签商品（含图片上传），保存后前台立即显示</p>
+      <div class="liu_ad_toolbar">
+        <input type="search" class="liu_ad_search" id="liu_ad_search_tickets" placeholder="搜索景点名称 / 城市 / 类别 / 标签">
+        <button type="button" class="liu_ad_btn" data-search="tickets">搜索</button>
+        <button type="button" class="liu_ad_btn_ghost liu_ad_btn" data-reset="tickets">重置</button>
+        <button type="button" class="liu_ad_btn liu_ad_btn_primary" data-add="tickets">+ 新增门票</button>
+        <span class="liu_ad_toolbar_info" id="liu_ad_info_tickets"></span>
+      </div>
+      <div class="liu_ad_table_wrap">
+        <table class="liu_ad_table">
+          <thead><tr id="liu_ad_thead_tickets"></tr></thead>
+          <tbody id="liu_ad_tbody_tickets"></tbody>
+        </table>
+      </div>
+      <div class="liu_ad_pager" id="liu_ad_pager_tickets"></div>
+    </section>
+
+    <section class="liu_ad_view" id="liu_ad_view_train">
+      <h2>火车票管理</h2>
+      <p class="liu_ad_sub">管理前台 list 页「火车票」页签与 detail 页车次信息卡内容，保存后前台立即显示</p>
+      <div class="liu_ad_toolbar">
+        <input type="search" class="liu_ad_search" id="liu_ad_search_trains" placeholder="搜索车次 / 类型 / 车站">
+        <button type="button" class="liu_ad_btn" data-search="trains">搜索</button>
+        <button type="button" class="liu_ad_btn_ghost liu_ad_btn" data-reset="trains">重置</button>
+        <button type="button" class="liu_ad_btn liu_ad_btn_primary" data-add="trains">+ 新增车次</button>
+        <span class="liu_ad_toolbar_info" id="liu_ad_info_trains"></span>
+      </div>
+      <div class="liu_ad_table_wrap">
+        <table class="liu_ad_table">
+          <thead><tr id="liu_ad_thead_trains"></tr></thead>
+          <tbody id="liu_ad_tbody_trains"></tbody>
+        </table>
+      </div>
+      <div class="liu_ad_pager" id="liu_ad_pager_trains"></div>
+    </section>
+
+    <!-- 订单管理：trip 页「我的行程 / 全部订单」的数据源，改状态前台立即显示 -->
+    <section class="liu_ad_view" id="liu_ad_view_orders">
+      <h2>订单管理</h2>
+      <p class="liu_ad_sub">管理前台 trip 页「我的行程（待出行） / 全部订单」展示的订单，修改状态后前台立即显示</p>
+      <div class="liu_ad_toolbar">
+        <input type="search" class="liu_ad_search" id="liu_ad_search_orders" placeholder="搜索订单标题 / 类型 / 联系人 / 状态">
+        <button type="button" class="liu_ad_btn" data-search="orders">搜索</button>
+        <button type="button" class="liu_ad_btn_ghost liu_ad_btn" data-reset="orders">重置</button>
+        <button type="button" class="liu_ad_btn liu_ad_btn_primary" data-add="orders">+ 新增订单</button>
+        <span class="liu_ad_toolbar_info" id="liu_ad_info_orders"></span>
+      </div>
+      <div class="liu_ad_table_wrap">
+        <table class="liu_ad_table">
+          <thead><tr id="liu_ad_thead_orders"></tr></thead>
+          <tbody id="liu_ad_tbody_orders"></tbody>
+        </table>
+      </div>
+      <div class="liu_ad_pager" id="liu_ad_pager_orders"></div>
     </section>
 
     <!-- AI 知识库管理（原独立 kb.html 页面的功能，整合进后台） -->
