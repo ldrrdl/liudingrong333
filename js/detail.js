@@ -50,9 +50,11 @@
     });
   }
 
-  /* 图片区：有 image 用真实图（gallery 提供缩略行），无图渲染虚拟占位区 */
+  /* 图片区：有 image 用真实图（gallery 提供缩略行），无图渲染类型化虚拟示意图占位区 */
   function liuGalleryHtml(d) {
     var emoji = { '酒店': '🏨', '门票': '🎫', '机票': '✈️', '火车票': '🚆' }[d.type] || '🧳';
+    var label = { '酒店': '酒店示意图', '门票': '景点示意图', '机票': '航班示意图', '火车票': '列车示意图' }[d.type] || '商品示意图';
+    var tone = (d.type === '机票' || d.type === '火车票') ? ' liu_gallery_sky' : ' liu_gallery_warm';
     if (d.image) {
       var thumbs = Array.isArray(d.gallery) && d.gallery.length
         ? '<div class="liu_gallery_thumbs">' + d.gallery.slice(0, 4).map(function (src, i) {
@@ -60,7 +62,7 @@
           }).join('') + '</div>' : '';
       return '<div class="liu_detail_gallery"><img class="liu_gallery_main" src="' + esc(d.image) + '" alt="' + esc(d.title || '') + '" loading="lazy">' + thumbs + '</div>';
     }
-    return '<div class="liu_detail_gallery liu_gallery_placeholder"><span class="liu_gallery_emoji">' + emoji + '</span><span>图片位置（可由后台配置替换）</span></div>';
+    return '<div class="liu_detail_gallery liu_gallery_placeholder' + tone + '"><span class="liu_gallery_emoji">' + emoji + '</span><span class="liu_gallery_label">' + label + '</span></div>';
   }
 
   /* 机票丰富信息：航班时间线 + 舱位服务 + 退改规则 */
