@@ -25,16 +25,16 @@
   <div class="liu_home_meta"><span>广告</span><span>资质&规则</span></div>
 </section>
 <div class="liu_entry_grid">
-  <a class="liu_entry liu_entry_main liu_entry_orange"><strong>酒店</strong><small>特价酒店</small><b class="liu_entry_art">🏨</b></a>
-  <a class="liu_entry liu_entry_peach"><span class="liu_badge">有补贴</span><b class="liu_entry_art">🏠</b><span>民宿·客栈</span></a>
-  <a class="liu_entry liu_entry_peach"><b class="liu_entry_art">🌍</b><span>海外酒店</span></a>
-  <a class="liu_entry liu_entry_peach"><b class="liu_entry_art">🏨</b><span>特价酒店</span></a>
-  <a class="liu_entry liu_entry_main liu_entry_blue"><strong>机票</strong><small>低价机票</small><b class="liu_entry_art">✈️</b></a>
-  <a class="liu_entry liu_entry_sky"><b class="liu_entry_art">🚆</b><span>火车·高铁</span></a>
+  <a class="liu_entry liu_entry_main liu_entry_orange" href="list.html?tab=hotel"><strong>酒店</strong><small>特价酒店</small><b class="liu_entry_art">🏨</b></a>
+  <a class="liu_entry liu_entry_peach" href="list.html?tab=hotel"><span class="liu_badge">有补贴</span><b class="liu_entry_art">🏠</b><span>民宿·客栈</span></a>
+  <a class="liu_entry liu_entry_peach" href="list.html?tab=hotel"><b class="liu_entry_art">🌍</b><span>海外酒店</span></a>
+  <a class="liu_entry liu_entry_peach" href="list.html?tab=hotel"><b class="liu_entry_art">🏨</b><span>特价酒店</span></a>
+  <a class="liu_entry liu_entry_main liu_entry_blue" href="list.html?tab=flight"><strong>机票</strong><small>低价机票</small><b class="liu_entry_art">✈️</b></a>
+  <a class="liu_entry liu_entry_sky" href="list.html?tab=train"><b class="liu_entry_art">🚆</b><span>火车·高铁</span></a>
   <a class="liu_entry liu_entry_sky"><span class="liu_badge">有补贴</span><b class="liu_entry_art">🚗</b><span>租车自驾</span></a>
   <a class="liu_entry liu_entry_sky"><b class="liu_entry_art">🚐</b><span>接送/送机</span></a>
   <a class="liu_entry liu_entry_main liu_entry_green"><strong>旅游</strong><small>出境/国内游</small><b class="liu_entry_art">🌴</b></a>
-  <a class="liu_entry liu_entry_mint"><b class="liu_entry_art">🎫</b><span>门票·日游</span></a>
+  <a class="liu_entry liu_entry_mint" href="list.html?tab=ticket"><b class="liu_entry_art">🎫</b><span>门票·日游</span></a>
   <a class="liu_entry liu_entry_mint"><b class="liu_entry_art">🚌</b><span>跟团游</span></a>
   <a class="liu_entry liu_entry_mint"><b class="liu_entry_art">💰</b><span>借钱/分期</span></a>
 </div>
@@ -80,8 +80,15 @@
       // 宫格入口：数据含样式类/角标/图标，只可改文字（name/sub/badge）
       var grid = document.querySelector('.liu_entry_grid');
       if (grid && Array.isArray(site.grid) && site.grid.length) {
+        // 宫格入口链接：按入口名称映射到商品列表页页签（list.html?tab=xx），无对应商品的入口不跳转
+        var liuTabMap = { '酒店': 'hotel', '机票': 'flight', '火车': 'train', '门票': 'ticket' };
+        var liuTabOf = function (name) {
+          for (var key in liuTabMap) { if (name && name.indexOf(key) >= 0) return liuTabMap[key]; }
+          return '';
+        };
         grid.innerHTML = site.grid.map(function (item) {
-          return '<a class="liu_entry ' + (item.cls || '') + '">' +
+          var tab = liuTabOf(item.name);
+          return '<a class="liu_entry ' + (item.cls || '') + '"' + (tab ? ' href="list.html?tab=' + tab + '"' : '') + '>' +
             (item.badge ? '<span class="liu_badge">' + item.badge + '</span>' : '') +
             '<b class="liu_entry_art">' + (item.art || '') + '</b>' +
             (item.sub ? '<strong>' + item.name + '</strong><small>' + item.sub + '</small>' : '<span>' + item.name + '</span>') +
