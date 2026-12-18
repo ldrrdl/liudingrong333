@@ -1,5 +1,5 @@
-/** 移动端外壳交互：搜索、标签、月份胶囊、客服列表与悬浮按钮
- *  作者：刘丁荣 24002120516 */
+/** 移动端外壳交互：首页内联全站搜索、月份胶囊、客服列表与悬浮按钮
+ *  作者：刘丁荣 24002120516　时间：2026-12-18 */
 (function () {
   'use strict';
   const common = window.LiuCommon;
@@ -11,34 +11,86 @@
     if (homeInput) {
       homeInput.setAttribute('placeholder', '看世界');
     }
-    // 首页搜索：输入关键词后跳转到搜索结果页 search.html?kw=（统一搜索接口 /api/search）；
-    // 空关键词时按钮提示，回车等同点击
+    // 首页全站搜索（原独立 search.html 已并入首页）：输入/提交后调用统一搜索接口 GET /api/search，
+    // 结果在搜索框下方的内联面板按酒店/机票/门票/火车票分组展示，点击结果卡片跳详情页（URL 传参）
     const homeSearch = document.getElementById('liu_home_search_btn');
-    if (homeSearch) {
-      homeSearch.addEventListener('click', function () {
-        const keyword = homeInput ? homeInput.value.trim() : '';
-        if (!keyword) { common.toast('请输入想搜索的景点或城市'); return; }
-        window.location.href = 'search.html?kw=' + encodeURIComponent(keyword);
+    const homePanel = document.getElementById('liu_search_panel');
+    const homeSummary = document.getElementById('liu_search_summary');
+    const homeGroups = document.getElementById('liu_search_groups');
+    const homeEmpty = document.getElementById('liu_search_empty');
+    // 分组配置：接口字段名 / 展示标题 / 副标题 / 价格字段与单位 / 结果跳转类型
+    const LIU_SEARCH_GROUPS = [
+      { key: 'hotels', label: '酒店住宿', title: 'name', sub: 'city', price: 'price', unit: '起/晚', type: '酒店', extra: function (item) { return item.score + ' 分 · ' + (item.comments || 0) + ' 条评论'; } },
+      { key: 'flights', label: '机票航班', title: 'airline', price: 'price', unit: '元起', type: '机票', sub: function (item) { return item.from + ' → ' + item.to + '　' + item.depart + ' 起飞'; } },
+      { key: 'tickets', label: '门票玩乐', title: 'name', sub: 'city', price: 'price', unit: '元起', type: '门票', extra: function (item) { return item.tag || ''; } },
+      { key: 'trains', label: '火车票', title: 'code', price: 'price', unit: '元起', type: '火车票', sub: function (item) { return item.from + ' → ' + item.to + '　' + item.depart + ' 发车'; } }
+    ];
+    // 结果副标题：字段名或取值函数二选一
+    function liuSubText(item, group) {
+      const sub = group.sub;
+      return typeof sub === 'function' ? sub(item) : (item[sub] || '');
+    }
+    // 渲染分组结果；每张卡片点击跳 detail.html?id=xx&type=xx（详情页按类型渲染）
+    function liuRenderSearchPanel(data) {
+      let html = '';
+      LIU_SEARCH_GROUPS.forEach(function (group) {
+        const list = data[group.key] || [];
+        if (!list.length) return;
+        html += '<div class="liu_search_group"><h3>' + group.label + '（' + list.length + '）</h3>';
+        list.forEach(function (item) {
+          const extra = group.extra ? group.extra(item) : '';
+          html += '<button type="button" class="liu_search_item" data-id="' + esc(item.id) + '" data-type="' + group.type + '">' +
+            '<span class="liu_item_main"><b>' + esc(item[group.title] || '') + '</b>' +
+            '<small>' + esc(liuSubText(item, group)) + (extra ? '　' + esc(extra) : '') + '</small></span>' +
+            '<span class="liu_item_price">¥' + item[group.price] + '<i>' + group.unit + '</i></span></button>';
+        });
+        html += '</div>';
       });
+      homeGroups.innerHTML = html;
+      // 卡片点击 → 详情页
+      Array.prototype.forEach.call(homeGroups.querySelectorAll('.liu_search_item'), function (card) {
+        card.addEventListener('click', function () {
+          window.location.href = 'detail.html?id=' + encodeURIComponent(card.dataset.id) + '&type=' + encodeURIComponent(card.dataset.type);
+        });
+      });
+    }
+    // 执行搜索：空关键词仅提示；结果面板展示在搜索框正下方，点击页面其他区域收起
+    function liuDoHomeSearch(keyword) {
+      keyword = (keyword || '').trim();
+      if (!keyword) { common.toast('请输入想搜索的景点或城市'); return; }
+      fetch('/api/search?kw=' + encodeURIComponent(keyword))
+        .then(function (response) { return response.json(); })
+        .then(function (result) {
+          if (result.code !== 0 || !result.data) { common.toast(result.msg || '搜索失败'); return; }
+          const data = result.data;
+          homePanel.hidden = false;
+          homeEmpty.hidden = data.total > 0;
+          homeSummary.textContent = '找到 ' + data.total + ' 条与「' + data.kw + '」相关的内容';
+          homeSummary.hidden = false;
+          liuRenderSearchPanel(data);
+        })
+        .catch(function () {
+          common.toast('连接不上搜索服务，请先启动 node backend/server.js');
+        });
+    }
+    if (homeSearch) {
+      homeSearch.addEventListener('click', function () { liuDoHomeSearch(homeInput ? homeInput.value : ''); });
       homeInput.addEventListener('keydown', function (event) {
-        if (event.key === 'Enter') homeSearch.click();
+        if (event.key === 'Enter') liuDoHomeSearch(homeInput.value);
+      });
+      // 输入防抖 300ms 实时搜索（与看世界页顶部搜索框交互一致）
+      let homeSearchTimer = null;
+      homeInput.addEventListener('input', function () {
+        clearTimeout(homeSearchTimer);
+        homeSearchTimer = setTimeout(function () { liuDoHomeSearch(homeInput.value); }, 300);
+      });
+      // 点击页面其他区域收起结果面板
+      document.addEventListener('click', function (event) {
+        if (!homePanel.hidden && !homePanel.contains(event.target) && event.target !== homeInput) homePanel.hidden = true;
       });
     }
 
-    // 行程页顶部两个标签
-    const tripTabs = document.querySelectorAll('.liu_trip_tabs button');
-    tripTabs.forEach(function (tab) {
-      tab.addEventListener('click', function () {
-        tripTabs.forEach(function (item) { item.classList.remove('liu_active'); });
-        tab.classList.add('liu_active');
-        if (tab.textContent === '全部订单') {
-          common.toast('已切换到全部订单');
-          setTimeout(function () { location.href = 'user.html'; }, 500);
-        } else {
-          common.toast('当前显示我的行程');
-        }
-      });
-    });
+    // 行程页页签（我的行程 / 全部订单）由 trip.html 内联脚本接管：渲染真实订单并按状态过滤
 
     // 看世界月份胶囊
     const chips = document.querySelectorAll('.liu_chip');

@@ -19,6 +19,12 @@
   <div class="liu_home_top">
     <div class="liu_search_pill"><span class="liu_search_icon">🔍</span><input id="liu_home_search" placeholder="看世界" autocomplete="off" aria-label="搜索看世界灵感"><button type="button" id="liu_home_search_btn">搜索</button></div>
     <a class="liu_home_fav" href="user.html"><i class="liu_tab_icon"><svg viewBox="0 0 24 24"><path d="M8 4c0 5-2 9-5 11M16 4c0 5 2 9 5 11M8.5 11.5h7M9 19l-2 2M15 19l2 2"/></svg></i><span>足迹收藏</span></a>
+    <!-- 全站搜索结果内联面板：调用 /api/search，按酒店/机票/门票/火车票分组展示（原独立 search.html 页面已并入此处） -->
+    <div class="liu_search_panel" id="liu_search_panel" hidden>
+      <p class="liu_search_summary" id="liu_search_summary"></p>
+      <div id="liu_search_groups"></div>
+      <div class="liu_search_empty" id="liu_search_empty" hidden><p>没有找到相关内容，换个关键词试试～</p></div>
+    </div>
   </div>
   <div class="liu_home_brand">去哪儿旅行 <i>|</i> 趣向世界</div>
   <div class="liu_home_hero_text"><strong>游视界</strong><em>玩转地球</em><small>TRAVEL VISTA · EXPLORE THE WORLD</small></div>

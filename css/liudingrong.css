@@ -451,6 +451,18 @@ body { margin: 0; }
   display: flex; align-items: flex-start; gap: 10px;
 }
 .liu_home_top .liu_search_pill { flex: 1; }
+/* 首页搜索结果内联面板：悬浮于搜索框正下方（原独立 search.html 页面已并入首页） */
+.liu_home_top { z-index: 40; }
+.liu_search_panel {
+  position: absolute; top: calc(100% + 8px); left: 0; right: 52px;
+  max-height: 330px; overflow-y: auto;
+  background: #ffffff; border-radius: 14px; padding: 12px 14px 4px;
+  box-shadow: 0 10px 30px rgba(23, 43, 77, 0.18);
+  animation: liuFadeUp 0.25s ease both;
+}
+.liu_search_panel .liu_search_summary { margin: 0 2px 8px; }
+.liu_search_panel .liu_search_empty { padding: 4px 0 10px; }
+.liu_search_panel .liu_search_empty p { margin: 0; font-size: 13px; color: #98a2ae; text-align: center; }
 .liu_home_fav {
   display: flex; flex-direction: column; align-items: center; gap: 2px;
   color: #fff; font-size: 11px; text-shadow: 0 1px 5px rgba(0,0,0,.5);
