@@ -26,7 +26,6 @@
   <aside class="liu_ad_side">
     <nav>
       <button type="button" class="liu_ad_nav liu_active" data-view="overview">仪表盘</button>
-      <button type="button" class="liu_ad_nav" data-view="notes">笔记管理</button>
       <button type="button" class="liu_ad_nav" data-view="users">用户管理</button>
       <button type="button" class="liu_ad_nav" data-view="site">页面配置</button>
       <button type="button" class="liu_ad_nav" data-view="flight">机票航班</button>
@@ -101,21 +100,7 @@
       </div>
     </section>
 
-    <!-- 实体管理视图（表格/卡片由 JS 渲染）：笔记 / 用户 / 商品四类 / 订单，与前台内容一一对应 -->
-    <section class="liu_ad_view" id="liu_ad_view_notes">
-      <h2>笔记管理</h2>
-      <p class="liu_ad_sub">管理前台「行程」页旅行灵感列表与笔记详情内容</p>
-      <div class="liu_ad_toolbar">
-        <input type="search" class="liu_ad_search" id="liu_ad_search_notes" placeholder="搜索笔记标题 / 副标题 / 作者">
-        <button type="button" class="liu_ad_btn" data-search="notes">搜索</button>
-        <button type="button" class="liu_ad_btn_ghost liu_ad_btn" data-reset="notes">重置</button>
-        <button type="button" class="liu_ad_btn liu_ad_btn_primary" data-add="notes">+ 新增笔记</button>
-        <span class="liu_ad_toolbar_info" id="liu_ad_info_notes"></span>
-      </div>
-      <!-- 笔记列表：卡片板块布局（与页面配置一致的卡片风格），编辑/删除按钮内嵌卡片底部 -->
-      <div class="liu_ad_note_cards" id="liu_ad_note_cards"></div>
-      <div class="liu_ad_pager" id="liu_ad_pager_notes"></div>
-    </section>
+    <!-- 实体管理视图（表格/卡片由 JS 渲染）：用户 / 商品四类 / 订单；笔记管理并入下方「页面配置」视图 -->
 
     <section class="liu_ad_view" id="liu_ad_view_users">
       <h2>用户管理</h2>
@@ -136,10 +121,10 @@
       <div class="liu_ad_pager" id="liu_ad_pager_users"></div>
     </section>
 
-    <!-- 页面配置：首页宫格文字 / 节日优惠横幅 / 看世界灵感卡（GET /api/admin/site 读取，PUT 全量保存） -->
+    <!-- 页面配置：首页宫格文字 / 节日优惠横幅 / 看世界灵感卡（GET /api/admin/site 读取，PUT 全量保存）＋ 笔记管理（GET/POST/PUT/DELETE /api/admin/notes） -->
     <section class="liu_ad_view" id="liu_ad_view_site">
       <h2>页面配置</h2>
-      <p class="liu_ad_sub">修改前台首页宫格文字、节日优惠横幅（节日名/文案/插画）与「看世界」灵感卡，保存后前台立即显示</p>
+      <p class="liu_ad_sub">修改前台首页宫格文字、节日优惠横幅（节日名/文案/插画）与「看世界」灵感卡，保存后前台立即显示；下方同时管理旅行笔记</p>
       <h3 class="liu_ad_group_title">① 首页宫格入口文字</h3>
       <div class="liu_ad_site_cards" id="liu_ad_site_grid"></div>
       <h3 class="liu_ad_group_title">② 节日优惠横幅</h3>
@@ -150,6 +135,19 @@
         <button type="button" class="liu_ad_btn liu_ad_btn_primary" id="liu_ad_site_save">保存页面配置</button>
         <span class="liu_ad_toolbar_info" id="liu_ad_site_info"></span>
       </div>
+
+      <!-- ④ 旅行笔记管理（原独立「笔记管理」视图并入）：卡片/搜索/新增/编辑/删除，接口为 /api/admin/notes -->
+      <h3 class="liu_ad_group_title">④ 旅行笔记管理（前台「行程」页灵感列表与笔记详情）</h3>
+      <div class="liu_ad_toolbar">
+        <input type="search" class="liu_ad_search" id="liu_ad_search_notes" placeholder="搜索笔记标题 / 副标题 / 作者">
+        <button type="button" class="liu_ad_btn" data-search="notes">搜索</button>
+        <button type="button" class="liu_ad_btn_ghost liu_ad_btn" data-reset="notes">重置</button>
+        <button type="button" class="liu_ad_btn liu_ad_btn_primary" data-add="notes">+ 新增笔记</button>
+        <span class="liu_ad_toolbar_info" id="liu_ad_info_notes"></span>
+      </div>
+      <!-- 笔记列表：卡片板块布局（与页面配置一致的卡片风格），编辑/删除按钮内嵌卡片底部 -->
+      <div class="liu_ad_note_cards" id="liu_ad_note_cards"></div>
+      <div class="liu_ad_pager" id="liu_ad_pager_notes"></div>
     </section>
 
     <!-- 商品管理四视图：list 页四页签商品与 detail 页机票/火车票信息卡的数据源，改动前台立即显示 -->
