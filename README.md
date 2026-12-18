@@ -89,12 +89,12 @@
 
 ### 方式一：直接打开（最简单）
 
-双击 `index.html` 即可浏览：首页宫格「酒店/机票/门票/火车票」入口进入商品列表页，列表卡片点击进入详情页（可立即预订下单）；首页搜索框输入关键词回车进入搜索结果页；行程页旅行灵感卡片点击进入 `note-detail.html` 详情页；客服页顶部入口进入知识库管理页；行程页「专业定制师」、客服页「投诉建议」、我的页「登录/注册」进入功能页，看世界悬浮球点击后进入发笔记页。此时数据来自 `js/fallback-data.js`，收藏等操作保存在浏览器本地。
+双击 `index.html` 即可浏览：首页宫格「酒店/机票/门票/火车票」入口进入商品列表页，列表卡片点击进入详情页（可立即预订下单）；首页搜索框输入关键词实时搜索，结果在搜索框下方内联面板按类型分组展示，点击结果卡片进入详情页；行程页旅行灵感卡片点击进入 `note-detail.html` 详情页；客服页顶部入口进入知识库管理页；行程页「专业定制师」、客服页「投诉建议」、我的页「登录/注册」进入功能页，看世界悬浮球点击后进入发笔记页。此时数据来自 `js/fallback-data.js`，收藏等操作保存在浏览器本地。
 
 ### 方式二：启动本地后端服务（推荐，可体验完整接口）
 
 ```bash
-cd D:\去哪儿旅行网页
+cd d:\qunaerlvxing
 npm install        # 首次运行安装依赖（express + pdf-parse）
 node backend/server.js
 ```
@@ -180,7 +180,7 @@ AI 接口清单：
 
 ## 八、Git 与托管说明
 
-本项目已初始化本地 Git 仓库并保留分阶段提交记录，commit message 采用 `feat / fix / docs / chore` 规范前缀，已推送至 Gitee（课程仓库 `neusoft_wangyao_jsj/webproject`，subtree 前缀 `24002120516+刘丁荣/去哪儿旅行网页`）与 GitHub（`ldrrdl/liudingrong333`，项目位于根目录，`index.html` 为站点入口）。
+本项目已初始化本地 Git 仓库并保留分阶段提交记录，commit message 采用 `feat / fix / docs / chore` 规范前缀，已推送至 Gitee（课程仓库 `neusoft_wangyao_jsj/webproject`，subtree 前缀 `24002120516+刘丁荣/qunaerlvxing`）与 GitHub（`ldrrdl/liudingrong333`，项目位于根目录，`index.html` 为站点入口）。
 
 ## 九、免责声明
 

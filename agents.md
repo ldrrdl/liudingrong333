@@ -2,7 +2,7 @@
 
 > 项目：去哪儿旅行移动端仿制网页 + RAG 知识库智能客服（三级项目）
 > 作者：刘丁荣　学号：24002120516
-> 更新日期：2026-12-11
+> 更新日期：2026-12-18
 > 本文件用于约束任何人（含 AI 编程助手）在本项目中生成代码的方式。修改代码前请先阅读本文件。
 
 ## 一、项目概述
@@ -24,7 +24,6 @@
 ├── js/common.js           公共交互（导航高亮、登录态显示、返回顶部等）
 ├── js/app.js              首页等页面逻辑
 ├── js/forms.js            表单页逻辑（登录/注册/定制/投诉/发笔记）
-├── js/app.js              首页等页面逻辑
 ├── js/kk.js               AI 悬浮球客服组件
 ├── js/admin.js            后台管理前端逻辑
 ├── js/echarts.min.js      ECharts 本地库（禁止 CDN）
@@ -78,7 +77,7 @@
 ## 七、Git 工作流
 
 - 提交信息格式：`feat|fix|docs|chore: 中文描述`，每完成一个功能提交一次（指导书要求提交粒度与功能对应）。
-- 远程仓库：`github`（https://github.com/ldrrdl/liudingrong333.git，master，项目位于仓库根目录，index.html 为入口）、`gitee`（https://gitee.com/neusoft_wangyao_jsj/webproject.git，master，课程仓库，本项目以 `24002120516+刘丁荣/去哪儿旅行网页/` 子目录 subtree 合并）。
+- 远程仓库：`github`（https://github.com/ldrrdl/liudingrong333.git，master，项目位于仓库根目录，index.html 为入口）、`gitee`（https://gitee.com/neusoft_wangyao_jsj/webproject.git，master，课程仓库，本项目以 `24002120516+刘丁荣/qunaerlvxing/` 子目录 subtree 合并）。
 - 提交前必须确认暂存区不含：`.env`、`data/tokens.json`、`node_modules/`、`uploads/`、`.uploads/`。
 - 禁止 force push；Gitee master 是课程作业仓库，只能 subtree 合并，不能覆盖。
 
