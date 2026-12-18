@@ -2602,7 +2602,7 @@ input, select, textarea { font-family: inherit; outline: none; }
   display: block;
 }
 
-/* 笔记管理：卡片板块布局（与页面配置卡片风格一致） */
+/* 笔记管理：卡片板块布局（与页面配置①②③区块同风格：浅灰底白边框圆角卡片，无封面大图） */
 .liu_ad_note_cards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
@@ -2611,23 +2611,14 @@ input, select, textarea { font-family: inherit; outline: none; }
 .liu_ad_note_card {
   display: flex;
   flex-direction: column;
-  background: #ffffff;
+  background: #f8fafc;
   border: 1px solid #e8edf4;
   border-radius: 10px;
-  overflow: hidden;
+  padding: 10px 12px 0;
   transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
 .liu_ad_note_card:hover { box-shadow: 0 6px 18px rgba(22, 119, 255, 0.12); transform: translateY(-2px); }
-.liu_ad_note_cover { width: 100%; height: 110px; object-fit: cover; display: block; border-bottom: 1px solid #eef2f7; }
-.liu_ad_note_cover_empty {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #9aa7bd;
-  font-size: 12px;
-  background: #f6f8fb;
-}
-.liu_ad_note_body { flex: 1; padding: 10px 12px 6px; display: flex; flex-direction: column; gap: 6px; }
+.liu_ad_note_body { flex: 1; padding: 0 0 8px; display: flex; flex-direction: column; gap: 6px; }
 .liu_ad_note_title { font-size: 14px; color: #2a3550; line-height: 1.4; }
 .liu_ad_note_sub { font-size: 12px; color: #55688a; }
 .liu_ad_note_meta { display: flex; gap: 10px; font-size: 12px; color: #8a97ad; flex-wrap: wrap; }

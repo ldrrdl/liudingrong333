@@ -375,7 +375,7 @@
     }).join('') + '<th>操作</th>';
   }
 
-  /* 笔记卡片：封面图 + 标题/副标题 + 作者与数据 + 话题标签 + 编辑/删除，板块式纵向排布 */
+  /* 笔记卡片：紧凑卡片（无封面大图，与页面配置①②③区块同风格）——标题/副标题 + 作者与数据 + 话题标签 + 编辑/删除 */
   function liuRenderNoteCards(list) {
     var wrap = document.getElementById('liu_ad_note_cards');
     if (!wrap) return;
@@ -387,11 +387,7 @@
       var tags = (row.tags || []).map(function (tag) {
         return '<span class="liu_tag">' + liuEscape(tag) + '</span>';
       }).join('');
-      var cover = row.image
-        ? '<img class="liu_ad_note_cover" src="' + liuEscape(row.image) + '" alt="封面">'
-        : '<div class="liu_ad_note_cover liu_ad_note_cover_empty">暂无封面</div>';
       return '<div class="liu_ad_note_card" data-id="' + liuEscape(row.id) + '">' +
-        cover +
         '<div class="liu_ad_note_body">' +
         '<b class="liu_ad_note_title">' + liuEscape(row.title || '未命名笔记') + '</b>' +
         (row.subtitle ? '<span class="liu_ad_note_sub">' + liuEscape(row.subtitle) + '</span>' : '') +
