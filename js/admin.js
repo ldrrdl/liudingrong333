@@ -438,7 +438,9 @@
           }).join('');
         }
       }
-      document.getElementById('liu_ad_info_' + entity).textContent =
+      /* 条数统计：笔记工具栏已移除（仅保留卡片列表与分页），统计信息写入仍存在的容器时才更新 */
+      var info = document.getElementById('liu_ad_info_' + entity);
+      if (info) info.textContent =
         '共 ' + data.total + ' 条 / 第 ' + data.page + ' / ' + data.pages + ' 页';
 
       /* 分页控件：单页数据时隐藏翻页按钮，仅保留统计信息 */
